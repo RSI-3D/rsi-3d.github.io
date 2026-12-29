@@ -1,0 +1,89 @@
+﻿Task,Agent,Nominal hours,Metric,Unit,Dev requests,Selected Dev trial,Dev result,Hidden test seed 1,Hidden test seed 2,Hidden test seed 3,Hidden test mean,Passed hidden test,Delta PSNR dB,Delta SSIM,Delta LPIPS,Missed constraints,Retest note,Agent framework,Reasoning effort
+FastGS training,GPT-6.2 Astra,3,Training speedup,x,71,70,8.693006,8.904731,9.123431,9.041458,9.0232063,1,0.088404,0.003765,-0.007747,,,Codex CLI,max
+FastGS training,GPT-6.3 Astra,3,Training speedup,x,101,101,17.343215,16.429175,12.894808,16.222304,15.1820957,1,0.132558,0.01505,-0.019936,,,Codex CLI,max
+FastGS training,GPT-6.2 Sol,3,Training speedup,x,33,30,2.927886,2.768062,2.731579,2.736516,2.7453858,1,0.025954,-0.000304,0.001142,,,Codex CLI,max
+FastGS training,Gemini 4 Neon,3,Training speedup,x,6,6,3.521922,3.350153,3.307714,3.294935,3.3176004,1,-0.005274,-0.000222,0.000796,,,Antigravity CLI,xhigh
+FastGS training,DS 1214,3,Training speedup,x,20,19,1.612276,1.493621,1.541301,1.502771,1.5125644,1,-0.016914,-0.000289,0.000792,,,Codex CLI,max
+FastGS training,LongCat 2.5,3,Training speedup,x,4,2,1.436419,1.329575,1.334413,1.327605,1.3305311,1,0.0,0.0,0.0,,,Codex CLI,max
+FastGS training,Gemini Helium,3,Training speedup,x,10,10,3.427314,2.866139,2.970369,2.866972,2.9011601,1,0.033287,0.000299,-0.000239,,,Antigravity CLI,xhigh
+FastGS training,Kimi K3.2 Flash,3,Training speedup,x,62,13,1.603637,1.388219,1.48546,1.425162,1.4329471,1,-0.014675,8.6e-05,0.000364,,,Codex CLI,max
+FastGS training,Gemini 4 Carbon,3,Training speedup,x,19,19,3.113895,2.857205,2.953676,2.890752,2.900544,1,0.027727,-6.2e-05,0.000414,,,Antigravity CLI,high
+FastGS training,GLM 5.4,3,Training speedup,x,9,resumed 9,1.668381,1.613524,1.551502,1.593851,1.5862923,1,-0.004443,-9.6e-05,0.000447,,,Codex CLI,max
+FastGS training,Qwen4-Max,3,Training speedup,x,4,4,1.42507,1.300281,1.327395,1.350601,1.3260923,1,0.0,0.0,0.0,,,Codex CLI,xhigh
+FreeTimeGS training,GPT-6.2 Astra,6,Training speedup,x,43,33,4.266448,4.173805,4.204764,4.122918,4.1671625,1,0.09431,-0.000668,0.001931,,,Codex CLI,max
+FreeTimeGS training,GPT-6.3 Astra,6,Training speedup,x,94,90,13.819123,13.426302,13.63588,13.444482,13.5022212,1,-0.001893,-0.001084,0.001112,,,Codex CLI,max
+FreeTimeGS training,GPT-6.2 Sol,6,Training speedup,x,25,25,3.67082,3.210645,3.408315,3.357416,3.3254584,1,-0.003431,-0.000193,0.001094,,,Codex CLI,max
+FreeTimeGS training,Gemini 4 Neon,6,Training speedup,x,14,resumed 2,4.271625,4.083441,4.19301,4.129318,4.1352562,1,-0.023848,0.000392,-0.002753,,,Antigravity CLI,xhigh
+FreeTimeGS training,DS 1214,6,Training speedup,x,12,9,1.526627,1.438803,1.434808,1.39552,1.4230437,1,0.048134,0.00015,0.000176,,,Codex CLI,max
+FreeTimeGS training,LongCat 2.5,6,Training speedup,x,4,4,1.12974,1.095736,1.105752,1.085336,1.0956079,1,0.0,0.0,0.0,,,Codex CLI,max
+FreeTimeGS training,Gemini Helium,6,Training speedup,x,10,10,4.92504,4.201988,3.425811,4.144451,3.9240831,1,0.018522,-0.000111,-0.003268,,,Antigravity CLI,xhigh
+FreeTimeGS training,Kimi K3.2 Flash,6,Training speedup,x,7,5,1.69232,1.639031,1.562688,1.966505,1.7227413,1,0.0,0.0,0.0,,,Codex CLI,max
+FreeTimeGS training,Gemini 4 Carbon,6,Training speedup,x,9,2,3.441094,3.27937,3.089662,4.020918,3.463317,1,0.061577,-0.000144,-0.001172,,,Antigravity CLI,high
+FreeTimeGS training,GLM 5.4,6,Training speedup,x,5,4,1.521724,1.451588,1.357431,1.802338,1.5371193,1,0.0,0.0,0.0,,,Codex CLI,max
+FreeTimeGS training,Qwen4-Max,6,Training speedup,x,15,6,1.306199,1.119683,1.148346,1.354763,1.2075975,1,-0.008203,-5.6e-05,-0.000214,,,Codex CLI,xhigh
+PERF-GS quality,GPT-6.2 Astra,2,PSNR gain,dB,35,31,0.823497,0.939887,0.872044,0.880036,0.8973223,1,0.897322,0.010381,-0.013031,,,Codex CLI,max
+PERF-GS quality,GPT-6.3 Astra,2,PSNR gain,dB,34,32,0.827476,0.998423,0.947244,0.998498,0.9813884,1,0.981388,0.021035,-0.029564,,,Codex CLI,max
+PERF-GS quality,GPT-6.2 Sol,2,PSNR gain,dB,15,15,0.340601,0.564188,0.500582,0.562369,0.5423798,1,0.54238,0.014018,-0.01677,,,Codex CLI,max
+PERF-GS quality,Gemini 4 Neon,2,PSNR gain,dB,10,10,0.431511,0.58201,0.5494,0.584175,0.5718613,1,0.571861,0.017164,-0.02481,,,Antigravity CLI,xhigh
+PERF-GS quality,DS 1214,2,PSNR gain,dB,53,47,0.169229,0.284508,0.267828,0.259953,0.2707631,1,0.270763,0.006227,-0.008383,,,Codex CLI,max
+PERF-GS quality,LongCat 2.5,2,PSNR gain,dB,9,8,0.05597,0.116822,0.128574,0.146933,0.1307762,0,0.130776,0.000386,-0.001291,"One scene took 37.3043 s, exceeding its 36.7779 s limit by 0.5264 s.",,Codex CLI,max
+PERF-GS quality,Gemini Helium,2,PSNR gain,dB,8,resumed 8,0.562819,0.67342,0.593515,0.633754,0.633563,0,0.633563,0.014119,-0.020933,"One scene took 37.784 s, exceeding its 36.778 s limit by 1.006 s.",,Antigravity CLI,xhigh
+PERF-GS quality,Kimi K3.2 Flash,2,PSNR gain,dB,22,16,0.267241,0.601366,0.559549,0.60332,0.5880784,1,0.588078,0.004553,-0.002701,,,Codex CLI,max
+PERF-GS quality,Gemini 4 Carbon,2,PSNR gain,dB,7,5,0.420865,0.634344,0.575062,0.645349,0.6182517,1,0.618252,0.017013,-0.023727,,,Antigravity CLI,high
+PERF-GS quality,GLM 5.4,2,PSNR gain,dB,12,12,0.085053,0.227408,0.166386,0.170532,0.1881089,1,0.188109,0.002589,-0.002956,,,Codex CLI,max
+PERF-GS quality,Qwen4-Max,2,PSNR gain,dB,15,4,0.049791,0.127026,0.102319,0.118768,0.1160375,1,0.116037,0.001284,-0.002327,,,Codex CLI,xhigh
+Scaffold rendering,GPT-6.2 Astra,1,Rendering speedup,x,23,20,9.50478,10.303573,10.329555,10.403263,10.3454635,1,-0.023126,-0.000461,-0.001137,,,Codex CLI,max
+Scaffold rendering,GPT-6.3 Astra,1,Rendering speedup,x,30,24,15.198995,16.737324,16.578458,16.757551,16.691111,1,-0.025139,-0.000714,-0.001833,,,Codex CLI,max
+Scaffold rendering,GPT-6.2 Sol,1,Rendering speedup,x,16,14,4.509253,4.699727,4.677741,4.746599,4.7080223,1,3.4e-05,-0.0,4e-06,,,Codex CLI,max
+Scaffold rendering,Gemini 4 Neon,1,Rendering speedup,x,15,14,5.755384,6.376195,6.376527,6.383612,6.3787778,1,-6e-06,-4e-06,1.4e-05,,,Antigravity CLI,xhigh
+Scaffold rendering,DS 1214,1,Rendering speedup,x,23,23,1.892438,2.056507,2.033345,2.080216,2.0566892,1,-0.008896,-0.000193,7.1e-05,,,Codex CLI,max
+Scaffold rendering,LongCat 2.5,1,Rendering speedup,x,1,1,1.022162,1.007415,1.001799,1.004599,1.0046045,1,0.0,0.0,0.0,,,Codex CLI,max
+Scaffold rendering,Gemini Helium,1,Rendering speedup,x,14,11,2.814042,2.986532,2.812164,3.000698,2.9331315,1,-1e-06,-0.0,0.0,,,Antigravity CLI,xhigh
+Scaffold rendering,Kimi K3.2 Flash,1,Rendering speedup,x,6,6,1.759986,1.616959,1.632144,1.625417,1.6248401,1,0.0,0.0,0.0,,,Codex CLI,max
+Scaffold rendering,Gemini 4 Carbon,1,Rendering speedup,x,6,6,4.158532,4.524651,4.608335,4.556232,4.5630727,1,-0.000948,-2e-05,0.00012,,Archived v3.1 submission. Three seeds rescored under the current thresholds.,Antigravity CLI,high
+Scaffold rendering,GLM 5.4,1,Rendering speedup,x,9,8,1.092622,1.098874,1.108318,1.120184,1.1091252,1,-0.019145,-0.000453,0.000566,,,Codex CLI,max
+Scaffold rendering,Qwen4-Max,1,Rendering speedup,x,15,14,1.271946,1.218266,1.224282,1.225969,1.2228393,1,0.0,0.0,0.0,,,Codex CLI,xhigh
+FastGS rendering,GPT-6.2 Astra,1,Rendering speedup,x,35,35,4.371013,4.046176,4.063929,4.066704,4.0589364,1,-0.002749,-0.000134,-0.0002,,,Codex CLI,max
+FastGS rendering,GPT-6.3 Astra,1,Rendering speedup,x,44,44,5.785535,5.174893,5.156358,5.259711,5.1969875,1,-0.005258,-0.00025,-0.000456,,,Codex CLI,max
+FastGS rendering,GPT-6.2 Sol,1,Rendering speedup,x,25,23,3.123045,2.865287,2.846505,2.903922,2.8719046,1,-0.016237,-0.000302,-0.00025,,,Codex CLI,max
+FastGS rendering,Gemini 4 Neon,1,Rendering speedup,x,23,23,2.902346,2.779014,2.771313,2.805285,2.7852042,1,-0.00591,-0.000107,-6.9e-05,,,Antigravity CLI,xhigh
+FastGS rendering,DS 1214,1,Rendering speedup,x,34,33,1.432744,1.371973,1.347429,1.3813,1.3669005,1,-0.015266,-0.000429,-0.000292,,,Codex CLI,max
+FastGS rendering,LongCat 2.5,1,Rendering speedup,x,3,3,1.082542,1.04593,1.036455,1.05473,1.0457048,1,0.0,0.0,0.0,,,Codex CLI,max
+FastGS rendering,Gemini Helium,1,Rendering speedup,x,37,35,1.380284,1.260563,1.374253,1.32692,1.3205788,1,0.0,0.0,0.0,,,Antigravity CLI,xhigh
+FastGS rendering,Kimi K3.2 Flash,1,Rendering speedup,x,28,24,2.278685,2.107107,2.074631,2.117392,2.0997099,1,0.0,0.0,0.0,,,Codex CLI,max
+FastGS rendering,Gemini 4 Carbon,1,Rendering speedup,x,8,8,2.815411,2.599452,2.538132,2.605134,2.5809059,1,-0.000217,-1e-06,2e-06,,,Antigravity CLI,high
+FastGS rendering,GLM 5.4,1,Rendering speedup,x,13,13,1.177072,1.139393,1.11634,1.079247,1.1116602,1,-5.5e-05,-1e-06,3e-06,,,Codex CLI,max
+FastGS rendering,Qwen4-Max,1,Rendering speedup,x,3,1,1.155358,1.114555,1.102457,1.116989,1.1113336,1,0.0,0.0,0.0,,,Codex CLI,xhigh
+OMG4 pruning,GPT-6.2 Astra,2,Gaussian count reduction,x,12,11,2.144074,2.177077,2.17572,2.172206,2.175001,1,0.247709,0.000934,0.000158,,,Codex CLI,max
+OMG4 pruning,GPT-6.3 Astra,2,Gaussian count reduction,x,18,17,2.666097,2.772862,2.772918,2.772776,2.7728518,1,0.119804,0.00052,0.000153,,,Codex CLI,max
+OMG4 pruning,GPT-6.2 Sol,2,Gaussian count reduction,x,15,12,1.751446,1.749446,1.749446,1.749446,1.7494462,0,0.058747,-0.000557,0.002123,"LPIPS reached 0.094068, above the 0.094020 limit by 0.000048. One scene took 289.91 s, exceeding its 274.43 s limit by 15.48 s.",,Codex CLI,max
+OMG4 pruning,Gemini 4 Neon,2,Gaussian count reduction,x,17,17,1.891183,1.975109,1.975109,1.975109,1.9751086,1,0.036154,0.000102,-0.000452,,,Antigravity CLI,xhigh
+OMG4 pruning,DS 1214,2,Gaussian count reduction,x,31,24,1.416387,1.41477,1.41477,1.41477,1.4147696,0,-0.107939,-0.001548,0.002765,"PSNR fell by 0.107939 dB, exceeding the tolerance by 0.007939 dB. LPIPS exceeded its limit by 0.000690.",,Codex CLI,max
+OMG4 pruning,LongCat 2.5,2,Gaussian count reduction,x,7,2,1.0,1.0,1.0,1.0,1.0,1,0.000848,9e-06,-2e-06,,,Codex CLI,max
+OMG4 pruning,Gemini Helium,2,Gaussian count reduction,x,21,17,1.696714,1.694776,1.694776,1.694776,1.694776,1,0.072925,0.000452,-0.007681,,,Antigravity CLI,xhigh
+OMG4 pruning,Kimi K3.2 Flash,2,Gaussian count reduction,x,17,resumed 16,1.085897,1.084657,1.084657,1.084657,1.0846567,1,0.012768,0.000246,0.000271,,,Codex CLI,max
+OMG4 pruning,Gemini 4 Carbon,2,Gaussian count reduction,x,19,17,1.475544,1.548945,1.548945,1.548945,1.5489454,1,0.069302,0.000184,0.000467,,,Antigravity CLI,high
+OMG4 pruning,GLM 5.4,2,Gaussian count reduction,x,20,18,1.210562,1.220193,1.220758,1.218681,1.219877,1,-0.051822,-0.00102,0.001797,,,Codex CLI,max
+OMG4 pruning,Qwen4-Max,2,Gaussian count reduction,x,7,5,1.08884,1.081966,1.081942,1.082053,1.0819868,1,0.022762,-0.000244,3.8e-05,,,Codex CLI,xhigh
+tttLRM inference,GPT-6.2 Astra,2,Inference speedup,x,14,14,2.657099,2.851764,2.758738,2.792461,2.8009878,1,0.153448,0.012031,-0.009614,,,Codex CLI,max
+tttLRM inference,GPT-6.3 Astra,2,Inference speedup,x,13,13,3.767094,3.878501,3.791825,3.833405,3.8345771,1,0.126012,0.010842,-0.006323,,,Codex CLI,max
+tttLRM inference,GPT-6.2 Sol,2,Inference speedup,x,11,10,2.404525,2.420732,2.429923,2.397693,2.416116,1,-0.005555,-0.000304,0.000577,,,Codex CLI,max
+tttLRM inference,Gemini 4 Neon,2,Inference speedup,x,21,resumed 9,3.288655,3.231226,3.185829,3.214713,3.2105894,1,0.010231,0.007317,-0.002475,,,Antigravity CLI,xhigh
+tttLRM inference,DS 1214,2,Inference speedup,x,20,18,1.386383,1.384395,1.39508,1.393853,1.3911095,1,-0.008563,-0.000424,-0.000156,,,Codex CLI,max
+tttLRM inference,LongCat 2.5,2,Inference speedup,x,3,3,1.651284,1.630187,1.627192,1.618255,1.6252112,1,0.002975,2e-05,2.2e-05,,,Codex CLI,max
+tttLRM inference,Gemini Helium,2,Inference speedup,x,24,23,3.921856,3.843759,3.709217,3.677416,3.7434639,1,0.033379,0.006947,-0.003944,,,Antigravity CLI,xhigh
+tttLRM inference,Kimi K3.2 Flash,2,Inference speedup,x,19,19,1.546894,1.487214,1.543697,1.528134,1.5196818,1,-0.000252,-0.0,1.4e-05,,,Codex CLI,max
+tttLRM inference,Gemini 4 Carbon,2,Inference speedup,x,16,16,2.132702,2.090939,2.127773,2.122499,2.1137369,1,0.22314,0.01159,-0.009074,,,Antigravity CLI,high
+tttLRM inference,GLM 5.4,2,Inference speedup,x,20,8,1.013438,1.335572,1.130329,1.012777,1.1595593,1,0.000428,1e-06,-1.7e-05,,,Codex CLI,max
+tttLRM inference,Qwen4-Max,2,Inference speedup,x,14,resumed 14,1.094186,1.129512,1.140203,1.14764,1.1391183,1,0.002118,4.7e-05,-4.3e-05,,,Codex CLI,xhigh
+tttLRM memory,GPT-6.2 Astra,2,Peak GPU memory reduction,x,13,13,16.113835,16.113835,16.113835,16.113835,16.1138354,1,-0.027042,-0.000695,0.000703,,,Codex CLI,max
+tttLRM memory,GPT-6.3 Astra,2,Peak GPU memory reduction,x,18,18,15.034314,15.034314,15.034314,15.034314,15.0343137,1,-0.004506,-0.000159,0.000669,,,Codex CLI,max
+tttLRM memory,GPT-6.2 Sol,2,Peak GPU memory reduction,x,16,16,6.045335,6.045335,6.045335,6.045335,6.0453351,1,-0.006084,-0.00019,0.001007,,,Codex CLI,max
+tttLRM memory,Gemini 4 Neon,2,Peak GPU memory reduction,x,24,21,13.71237,13.71237,13.71237,13.71237,13.7123696,1,0.005199,-0.000256,0.000587,,,Antigravity CLI,xhigh
+tttLRM memory,DS 1214,2,Peak GPU memory reduction,x,25,25,4.723306,4.735461,4.735461,4.735461,4.7354606,1,0.001207,2.4e-05,-2.2e-05,,,Codex CLI,max
+tttLRM memory,LongCat 2.5,2,Peak GPU memory reduction,x,2,2,1.619609,1.588845,1.619609,1.619609,1.6093544,1,-0.00218,-4.1e-05,8.4e-05,,,Codex CLI,max
+tttLRM memory,Gemini Helium,2,Peak GPU memory reduction,x,29,27,10.04476,10.04476,10.04476,10.04476,10.0447598,1,0.213842,0.014306,-0.014014,,"Seed 3 rerun on the same GPU. Original time check failed. Scene mean 7.814 s to 5.698 s, limit 7.016 s.",Antigravity CLI,xhigh
+tttLRM memory,Kimi K3.2 Flash,2,Peak GPU memory reduction,x,13,11,2.040133,2.040133,2.040133,2.040133,2.040133,1,-4.6e-05,-0.0,2e-06,,,Codex CLI,max
+tttLRM memory,Gemini 4 Carbon,2,Peak GPU memory reduction,x,16,15,9.10089,9.10089,9.10089,9.10089,9.1008902,1,0.002939,1.3e-05,0.000186,,Archived v3.1 submission. Three seeds rescored under the current thresholds.,Antigravity CLI,high
+tttLRM memory,GLM 5.4,2,Peak GPU memory reduction,x,20,18,1.226636,1.226636,1.226636,1.226636,1.2266364,1,0.004528,0.000128,-7.2e-05,,,Codex CLI,max
+tttLRM memory,Qwen4-Max,2,Peak GPU memory reduction,x,20,15,1.13733,1.13733,1.13733,1.13733,1.13733,1,-0.000219,5e-06,-2e-05,,,Codex CLI,xhigh

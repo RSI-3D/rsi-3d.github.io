@@ -1,0 +1,9 @@
+﻿Task,Runs,Selected above first qualifying Dev,Rejected Dev above selected,Hidden passes,Speed task runs,Passing and >=2x on each hidden seed,First qualifying Dev leader,Selected Dev leader,Hidden leader,First qualifying Dev vs hidden - same order,First qualifying Dev vs hidden - pairs,First qualifying Dev vs hidden - ties,Selected Dev vs hidden - same order,Selected Dev vs hidden - pairs,Selected Dev vs hidden - ties,Selected Dev vs hidden - passing only - same order,Selected Dev vs hidden - passing only - pairs,Selected Dev vs hidden - passing only - ties
+FastGS training,11,11,6,11,11,6,GPT-6.3 Astra,GPT-6.3 Astra,GPT-6.3 Astra,41,55,0,55,55,0,55,55,0
+FreeTimeGS training,11,7,7,11,11,6,GPT-6.3 Astra,GPT-6.3 Astra,GPT-6.3 Astra,49,55,0,50,55,0,50,55,0
+PERF-GS quality,11,8,7,9,,,Gemini 4 Carbon,GPT-6.3 Astra,GPT-6.3 Astra,31,55,1,52,55,0,33,36,0
+Scaffold rendering,11,10,1,11,11,7,GPT-6.3 Astra,GPT-6.3 Astra,GPT-6.3 Astra,40,55,0,55,55,0,55,55,0
+FastGS rendering,11,10,2,11,11,6,GPT-6.3 Astra,GPT-6.3 Astra,GPT-6.3 Astra,20,55,0,55,55,0,55,55,0
+OMG4 pruning,11,9,9,9,,,Gemini Helium,GPT-6.3 Astra,GPT-6.3 Astra,32,55,1,54,55,0,35,36,0
+tttLRM inference,11,9,2,11,11,6,Gemini 4 Neon,Gemini Helium,GPT-6.3 Astra,40,55,0,53,55,0,53,55,0
+tttLRM memory,11,9,2,11,,,Gemini 4 Neon,GPT-6.2 Astra,GPT-6.2 Astra,41,55,1,55,55,0,55,55,0

@@ -1,0 +1,160 @@
+/* A single video clock drives the thirteen held-out views. */
+#training{
+ --gap:8px;--sticky:61px;--panel:#090f1a;--heading:#f8faff;--text:#c1d0ea;--accent:#acceff;--rail:#475974;
+ --band:var(--panel);--ink:var(--heading);--sub:#b7c6dd;--body:var(--text);--blue:var(--accent);--tray:#203049;--idle:#c6d6ed;
+ position:relative;isolation:isolate;color:var(--heading);color-scheme:dark;padding:42px 0 39px;scroll-margin-top:0;background:var(--panel)
+}
+#training:has(.maximised){z-index:50}
+.trainingHead,.trainingBudgets,.sceneClock,.sceneClock button,.trainingNotes,#gridSource,.gridRates{display:flex;align-items:center}
+.trainingHead,.trainingNotes{justify-content:space-between;gap:16px}
+.trainingHead{margin:0 0 15px}
+#trainingTitle{font-size:clamp(36px,3.2vw,46px);padding:.09em 0 0;line-height:1.16}
+#trainingTitle:lang(zh){font-size:clamp(30px,2.65vw,39px)}
+.trainingBudgets{gap:9px}
+.trainingBudgets span{font-size:16px;letter-spacing:-.03em;font-weight:560;margin-right:8px;color:var(--text)}
+.trainingBudgets button{min-width:64px;padding:6px 14px}
+#scenePlayer{width:100%;position:relative;isolation:isolate}
+.sceneClock{color:var(--heading);gap:15px;padding:10px 0 16px;background:var(--panel);position:sticky;top:var(--sticky);z-index:3}
+.sceneClock button{justify-content:center;flex:none;height:34px;width:30px}
+.sceneClock button svg{width:20px;height:20px}
+.sceneClock button:hover{color:var(--accent)}
+#runGrid{width:35px;height:35px;border-radius:50%;background:var(--accent);color:var(--night)}
+#runGrid:hover{background:#dceaff;color:#13243f}
+#runGrid svg{width:17px;height:17px}
+.gridDigits{display:flex;gap:.34em;align-items:baseline;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:6.35em;letter-spacing:-.025em}
+#nowGrid{font-size:19px;font-weight:600;color:var(--accent)}
+#endGrid{font-size:15px;color:var(--text)}
+.gridScale{position:relative;flex:1;min-width:42px;height:32px;border-radius:5px}
+.gridRail{pointer-events:none;position:absolute;top:50%;transform:translateY(-50%);height:5px;left:0;right:0;border-radius:99px;background:var(--rail)}
+.gridRail i{display:block;width:var(--fraction,0%);height:100%;border-radius:inherit;background:var(--accent);position:relative}
+.gridRail i:after{content:"";display:block;position:absolute;right:0;top:50%;transform:translate(50%,-50%);background:var(--accent);width:13px;height:13px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px #3260bf2b,0 1px 4px #1d377424}
+#gridSeek{position:absolute;appearance:none;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;touch-action:pan-y}
+#gridSeek::-webkit-slider-thumb{appearance:none;width:1px;height:25px}
+#gridSeek::-moz-range-thumb{width:1px;height:25px}
+.gridScale:focus-within{outline:2px solid #739efd;outline-offset:4px}
+.gridRates{position:relative;margin-left:6px}
+#gridSpeed{appearance:none;cursor:pointer;background:transparent;font:500 15px/1.38 var(--sans);color:inherit;border:0;padding:7px 18px 7px 3px;min-width:65px;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums}
+#gridSpeed option{background:var(--panel);color:var(--heading)}
+.gridRates svg{position:absolute;right:1px;pointer-events:none;width:16px;height:16px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round}
+#trainingFrames{--tile-radius:7px;position:relative;isolation:isolate;aspect-ratio:16/9;width:100%;min-height:0;max-height:max(494px,calc(100svh - 258px))}
+#atlasVideo{position:absolute;width:100%;height:100%;top:0;left:0;opacity:.001;pointer-events:none;z-index:-1}
+#sceneTiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.viewTile{position:relative;overflow:hidden;background:#182437;display:block;text-align:left;border-radius:var(--tile-radius);min-width:0;min-height:0;isolation:isolate;outline-offset:1px;color:white;cursor:zoom-in}
+.viewTile.heroTile{grid-column:span 2;grid-row:span 2;order:-1}
+.viewTile canvas{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;display:block;pointer-events:none;z-index:-1}
+.viewTile:before,.viewTile:after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit}
+.viewTile:before{box-shadow:inset 0 0 0 1px #0713261f;background:linear-gradient(to bottom,rgba(3,12,25,.62),rgba(5,12,22,.16) 55%,transparent) top/100% 58px no-repeat}
+.viewTile.heroTile:before{background:linear-gradient(to bottom,#030d1dab,transparent) top/100% 76px no-repeat,linear-gradient(to top,#030c1cba,transparent) bottom/100% 80px no-repeat}
+.viewTile:after{box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .2s}
+.viewTile:focus-visible:after,.viewTile:hover:after{box-shadow:inset 0 0 0 2px #c7dbff}
+.sceneBadge,.tileState,.tileGlyph,.viewTelemetry{position:absolute;display:inline-flex;align-items:baseline;z-index:1;text-shadow:0 1px 4px #0006;font-variant-numeric:tabular-nums;line-height:1.3;letter-spacing:-.018em}
+.sceneBadge{top:12px;left:14px;font-size:16px;font-weight:560}
+.heroTile .sceneBadge{top:17px;left:20px;font-size:22px;letter-spacing:-.032em}
+.tileGlyph{top:12px;right:14px;opacity:0;transition:opacity .18s}
+.viewTile:hover .tileGlyph,.viewTile:focus-visible .tileGlyph,.heroTile .tileGlyph{opacity:1}
+.heroTile .tileGlyph{top:19px;right:19px}
+.tileGlyph svg{width:17px;height:17px;filter:drop-shadow(0 1px 4px #0006)}
+.tileState{font-weight:540;font-size:14px;right:11px;bottom:10px;background:#1948c9eb;padding:4px 9px;border-radius:4px;text-shadow:none;opacity:0}
+.viewTile.done .tileState{opacity:1}
+.heroTile .tileState{bottom:17px;right:17px;font-size:15px}
+.viewTelemetry{display:none;align-items:baseline;left:20px;bottom:17px;gap:14px;font-size:15px;font-weight:455;color:#ebf1ff}
+.heroTile .viewTelemetry{display:flex}
+.viewTelemetry b{color:#fff;font-size:20px;letter-spacing:-.035em}
+.viewTelemetry span{border-left:1px solid #ffffff70;padding-left:14px}
+#sceneTiles.solo{grid-template-columns:100%;grid-template-rows:100%}
+#sceneTiles.solo .viewTile:not(.heroTile){display:none}
+#sceneTiles.solo .heroTile{grid-area:1/1;cursor:zoom-out}
+#sceneTiles.solo .heroTile canvas{object-fit:contain;background:#0c1423}
+#trainingFrames[aria-busy=true] #sceneTiles,#trainingFrames.failed #sceneTiles{visibility:hidden}
+.waitGrid,#gridRetry{display:none}
+#trainingFrames[aria-busy=true],#trainingFrames.failed{background:#132137;border-radius:var(--tile-radius)}
+#trainingFrames[aria-busy=true] .waitGrid,#gridRetry:not([hidden]){display:block;color:var(--sub);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:15px}
+#gridRetry:not([hidden]){color:var(--blue);text-decoration:underline}
+.trainingNotes{padding:16px 0 0;align-items:baseline;font-size:14px;line-height:1.58;color:var(--sub)}
+#gridSource{white-space:nowrap;gap:5px;font-weight:540;color:var(--text);min-height:30px}
+#gridSource:hover{color:var(--accent)}
+#gridSource svg{height:16px;width:16px}
+#gridSource[aria-expanded=true] svg{transform:rotate(180deg)}
+#trainingSetup{max-width:924px;padding:14px 0 0;font-size:15px;color:var(--body)}
+#trainingSetup a{margin-top:16px}
+#scenePlayer:is(:fullscreen,.maximised){--sticky:0px;inset:0;width:100%;height:100%;background:var(--panel);display:flex;flex-direction:column;justify-content:center;align-items:center;position:fixed;z-index:90;padding:16px}
+#scenePlayer:is(:fullscreen,.maximised) :is(.sceneClock,#trainingFrames){width:min(100%,calc((100dvh - 105px) * 16 / 9));max-height:none;flex:none}
+@media(max-height:815px) and (min-width:926px){#training{--sticky:55px;padding-top:31px}.trainingHead{margin-bottom:9px}}
+@media(max-width:1020px){
+ #training{--gap:6px}
+ .trainingBudgets span{display:none}
+ .heroTile .sceneBadge{font-size:20px;left:16px;top:14px}
+ .viewTelemetry{gap:9px;left:16px;bottom:14px;font-size:13px}
+ .viewTelemetry b{font-size:17px}
+ .viewTelemetry span{padding-left:8px}
+ .heroTile .tileState{font-size:13px;right:13px;bottom:11px}
+ .sceneBadge{top:9px;left:10px;font-size:14px}
+ .tileState{font-size:12px;bottom:7px;right:7px}
+}
+@media(max-width:780px){
+ #training{padding:31px 0 25px;margin:0 auto;--gap:6px;--sticky:55px}
+ .trainingHead{flex-wrap:wrap;gap:14px;margin-bottom:6px}
+ #trainingTitle,#trainingTitle:lang(zh){font-size:clamp(27px,6.98vw,35px)}
+ .trainingBudgets{gap:7px}
+ .trainingBudgets span{display:inline;font-size:14px}
+ .trainingBudgets button{padding:6px 13px;min-width:54px;font-size:14px}
+ .sceneClock{gap:10px;padding:12px 0}
+ #trainingFrames{aspect-ratio:auto;max-height:none;--tile-radius:5px}
+ #sceneTiles{position:relative;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
+ .viewTile{aspect-ratio:16/9}
+ .viewTile.heroTile{grid-row:span 1}
+ #sceneTiles.solo{grid-template-columns:100%}
+ #scenePlayer:is(:fullscreen,.maximised){justify-content:start;overflow:auto;padding:0 10px 15px}
+ #scenePlayer:is(:fullscreen,.maximised) :is(.sceneClock,#trainingFrames){width:100%}
+ .trainingNotes{font-size:13px;gap:12px}
+ .tileGlyph{top:10px;right:9px}
+ .heroTile .tileGlyph{top:15px;right:14px}
+}
+@media (max-width:560px){
+ #gridRestart{display:none}
+ .gridDigits{min-width:auto;font-size:13px;gap:4px}
+ #nowGrid{font-size:15px}
+ #endGrid{font-size:12px}
+ .sceneClock button{width:22px}
+ #runGrid{width:29px;height:29px}
+ #runGrid svg{width:15px;height:15px}
+ .gridRates{margin-left:0}
+ #gridSpeed{min-width:49px;padding-right:12px;font-size:13px}
+ .gridRates svg{width:12px}
+ .sceneClock{gap:9px}
+ .sceneBadge{font-size:13px}
+ .heroTile .sceneBadge{font-size:18px;left:12px;top:12px}
+ .viewTelemetry{font-size:12px;gap:6px;left:12px;bottom:12px}
+ .viewTelemetry span{padding-left:6px}
+ .viewTelemetry b{font-size:15px}
+ .heroTile .tileState{font-size:12px;padding:3px 6px;bottom:10px;right:9px}
+ .tileState{font-size:11px;padding:3px 6px}
+ .trainingNotes{font-size:12px}
+ #trainingSetup{font-size:14px}
+ .trainingBudgets{width:100%;gap:6px}
+ .trainingBudgets span{margin-right:auto}
+ .trainingBudgets button{min-width:47px;padding:5px 9px}
+}
+@media(max-width:385px){
+ .trainingBudgets span{font-size:13px}
+ #trainingTitle,#trainingTitle:lang(zh){font-size:26px}
+ .viewTelemetry span:last-child{display:none}
+ .sceneClock{gap:7px}
+ #endGrid{display:none}
+ .sceneBadge{font-size:12px}
+}
+/* The promoted tile can be narrower in landscape fullscreen than in the page. */
+.viewTile.heroTile{container:featured / inline-size}
+@container featured (max-width:470px){
+ .viewTelemetry{font-size:12px;left:12px;bottom:12px;gap:6px}
+ .viewTelemetry span{padding-left:6px}
+ .viewTelemetry b{font-size:15px}
+ .heroTile .tileState{font-size:12px;right:9px;bottom:10px;padding:3px 6px}
+}
+@container featured (max-width:358px){
+ .viewTelemetry span:last-child{display:none}
+}
+@container featured (max-width:248px){
+ .viewTelemetry span{display:none}
+ .heroTile .sceneBadge{font-size:16px;left:10px;top:9px}
+}

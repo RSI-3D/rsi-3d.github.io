@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-zh="RSI-3D · 三维视觉自主科研">RSI-3D · Autonomous research in 3D vision</title>
+<meta name="description" content="RSI-3D studies how AI agents can improve 3D vision algorithms and build on prior experiments. Explore RSI-3D Bench, Agentic GS Fast for 3D reconstruction and Agentic GS Light for compression.">
+<meta name="author" content="RSI-3D Team">
+<meta property="og:title" content="RSI-3D · Autonomous research in 3D vision">
+<meta property="og:description" content="Researchers set goals. Agents test ideas in code. See which improvements carry over to new scenes and what other agents can build on.">
+<meta property="og:image" content="assets/preview.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a101c">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/widgets.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/design.css">
+<link rel="stylesheet" href="assets/type.css">
+<link rel="stylesheet" href="assets/leaderboard.css">
+<link rel="stylesheet" href="assets/frontier.css">
+<link rel="stylesheet" href="assets/hero.css">
+<link rel="stylesheet" href="assets/film.css">
+<link rel="stylesheet" href="assets/findings.css">
+<link rel="stylesheet" href="assets/project.css">
+<style id="projectLinks">
+header a.repoLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ flex:none;min-height:36px;font:500 15px/1.25 Inter,Arial,sans-serif;letter-spacing:-.015em;
+ text-decoration:none;color:#d9e5fa;white-space:nowrap}
+header a.repoLink svg{width:21px;height:21px;fill:currentColor;stroke:none}
+header a.repoLink:hover{color:white}
+#top.onPaper .repoLink{color:#314560}
+#top.onPaper .repoLink:hover{color:#2454d3}
+#top .headrow .actions{gap:20px}
+.navbar .repoTools{display:flex;align-items:center;gap:20px}
+#contribute .communityLinks{display:flex;align-items:center;gap:8px}
+#contribute a.chatLink{display:inline-flex;align-items:center;border-radius:8px}
+#contribute .chatLink img{display:block;width:108px;height:auto}
+#contribute .chatLink:hover{box-shadow:0 0 0 2px #5865f253}
+@media(max-width:1199px){header a.repoLink span{display:none}}
+@media(max-width:1019px){
+ #top .headrow .actions,.navbar .repoTools{gap:13px}
+ .navbar .repoTools #lang{padding-left:12px}
+}
+@media(max-width:925px){
+ #top .head>.repoLink{margin-left:auto}
+ #top .head #language{margin-left:0}
+}
+@media(max-width:820px){.navbar .repoTools #lang{padding-left:0}}
+@media(max-width:750px){
+ #contribute .inviteLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contribute .inviteLinks button{justify-content:center}
+ #contribute .communityLinks{grid-column:1/-1;grid-row:2}
+ #contribute .inviteLinks .guide{grid-column:2;grid-row:2;justify-self:end;width:max-content;margin:0}
+}
+@media(max-width:399px){
+ #contribute .chatLink img{width:86px}
+ #contribute .communityLinks{gap:5px}
+}
+@media(max-width:460px){
+ #top .headrow .actions,.navbar .repoTools{gap:10px}
+ #top .headrow,.navbar{column-gap:7px}
+ header a.repoLink svg{width:19px;height:19px}
+ #top .head #language svg{display:none}
+}
+@media(max-width:370px){
+ #top .headrow #language svg,.navbar .repoTools #lang svg{display:none}
+ #top .headrow .brand-link,.navbar .brand{font-size:15px;gap:5px}
+ .navbar .brand svg{width:25px;height:25px}
+ #top .head .brand{font-size:14px;gap:5px}
+ #top .head #parentProject{gap:5px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview" data-zh="跳到正文">Skip to content</a>
+<header id="top">
+<div class="wrap headrow">
+<a class="brand-link" href="#overview" aria-label="RSI-3D Team"><img width="34" height="34" alt="" src="assets/mark.svg"><span class="teamCredit" lang="en">RSI-3D <span>Team</span></span></a>
+<nav id="nav" aria-label="Main" data-zh-aria-label="主页导航">
+<a href="#news" data-zh="项目动态">News</a>
+<div id="trackNav">
+<button type="button" id="trackMenuToggle" aria-expanded="false" aria-controls="trackMenu">
+<span>RSI-3D Bench</span>
+<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>
+</button>
+<div id="trackMenu" hidden>
+<a href="#bench" data-zh="评测概览">Overview</a>
+<a href="#findings" data-zh="核心发现">Key findings</a>
+<a href="#frontier" data-zh="成本与性能">Cost vs. performance</a>
+<a href="#gallery" data-zh="高斯泼溅赛道">Gaussian Splatting Track</a>
+<a href="#results" data-zh="排行榜">Leaderboard</a>
+<a href="#record" data-zh="优化轨迹">Optimization trajectories</a>
+<a href="#method" data-zh="评测协议">Evaluation protocol</a>
+</div>
+</div>
+<div id="caseNav">
+<button type="button" id="caseMenuToggle" aria-expanded="false" aria-controls="caseMenu">
+<span data-zh="开放研究">Open Research</span>
+<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>
+</button>
+<div id="caseMenu" hidden>
+<a href="#research-projects" data-zh="研究项目">Research Projects</a>
+<a href="#open-problems" data-zh="开放问题">Open Problems</a>
+<a href="#research-contributors" data-zh="贡献者">Contributors</a>
+</div>
+</div>
+<a id="blogLink" href="blog.html" data-zh="博客">Blog</a>
+<a href="#contribute" data-zh="参与研究">Contribute</a>
+</nav>
+<div class="actions">
+<a class="repoLink" href="https://github.com/RSI-3D/RSI-3D" aria-label="GitHub" title="RSI-3D on GitHub" target="_blank" rel="noopener noreferrer"><!-- Mark GitHub, Octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+<path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+</svg><span>GitHub</span></a>
+<button type="button" id="language" lang="zh-CN" aria-label="切换到中文"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9.7"/><path d="M2 12h20"/></svg><span>中文</span></button>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle menu" data-zh-aria-label="开关目录"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 16h18"/></svg></button>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section id="overview" aria-labelledby="project">
+<div class="night" aria-hidden="true"></div>
+<div class="hero">
+<div class="statement">
+<p class="kicker"><span></span><span data-zh="三维视觉自主科研">Autonomous research in 3D vision</span></p>
+<h1 id="project">RSI-<span>3D</span></h1>
+<p class="question" data-zh="AI Agent 能把三维视觉研究推进多远？">How far can AI agents advance 3D vision?</p>
+<p class="intro" data-zh="研究者提出问题、检验证据，AI Agent 自主探索新算法。我们希望不同团队能复用彼此的代码与实验记录，推动下一轮发现。">Researchers ask questions and review the evidence. AI agents design and test algorithms. We want each team’s code and experiments to guide what others try next.</p>
+<div class="hero-links">
+<a class="primary" href="#bench"><span>RSI-3D Bench</span><svg width="17" height="17" viewBox="0 0 20 20"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+<a class="secondary" href="#open-research"><span data-zh="开放研究">Open Research</span><svg width="17" height="17" viewBox="0 0 20 20"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+</div>
+</div>
+<div class="heroMedia">
+<figure id="benchFilm" aria-label="RSI-3D project film" data-zh-aria-label="RSI-3D 项目短片">
+  <div class="filmStage">
+    <video id="introFilm" width="1280" height="720" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-describedby="filmSynopsis" aria-label="Project film" data-zh-aria-label="项目短片"></video>
+    <button id="filmSurface" tabindex="-1" aria-hidden="true" type="button"><svg width="50" height="50" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#09121fba" stroke="#fff9"/><path d="M19 15v18l14-9z" fill="white"/></svg></button>
+  </div>
+  <figcaption class="filmBar">
+    <button type="button" id="filmPlay" aria-controls="introFilm" aria-label="Play film">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="playReel" d="M4.8 2.3v15.4l12.1-7.7z"/><path class="pauseReel" d="M4 3h4.3v14H4zM11.7 3H16v14h-4.3z"/></svg>
+    </button>
+    <input type="range" id="filmSeek" min="0" max="60" step=".01" value="0" aria-label="Seek in film" data-zh-aria-label="拖动播放进度" aria-controls="introFilm">
+    <span class="filmTiming"><span id="filmClock">0:00</span><span class="filmDuration"> / 1:00</span></span>
+    <button type="button" id="filmSound" aria-controls="introFilm" aria-label="Film sound" aria-pressed="false" title="Unmute">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 9h4l5-4.5v15L7 15H3z"/><path data-sound-indicator d="M16 9.5l5 5m0-5-5 5"/>
+  </svg>
+</button>
+<button type="button" id="filmFull" aria-label="Full screen" data-zh-aria-label="全屏播放" aria-controls="introFilm"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+  </figcaption>
+  <span id="filmSynopsis" class="heroSR" data-zh="AI Agent 能否自主开展科研，并改进自己的研究方法？RSI-3D Bench 用 8 项高斯泼溅任务检验 11 个 Agent 的改进能否泛化到未见场景。开放研究的首个项目 Agentic GS 让 Agent 借鉴已有实验，探索更快的三维重建和更小的场景文件。">Can AI agents conduct research and improve how they do it? RSI-3D Bench tests whether improvements by 11 agents on 8 Gaussian Splatting tasks generalize to unseen scenes. In Agentic GS, our first Open Research project, an agent builds on earlier experiments to reconstruct 3D scenes faster and compress them into smaller files.</span>
+</figure>
+
+</div>
+</div>
+<section id="news" class="trackRelease" aria-labelledby="newsHeading">
+<div class="newsHead">
+<h2 id="newsHeading" data-zh="项目动态">News</h2>
+<div class="releaseScope">
+<a href="#gallery"><b>8</b> <span data-zh="项任务">tasks</span></a>
+<i aria-hidden="true"></i>
+<a href="#results"><b>11</b> <span data-zh="个 Agent">agents</span></a>
+</div>
+</div>
+<ul class="newsItems">
+<li>
+<time datetime="2026-12-30">2026/12/30</time>
+<div><strong><a href="#bench">RSI-3D Bench</a></strong><span data-zh=" 发布预览版，首期推出"> launches in preview with the </span><a class="releaseLink" href="#gallery"><span data-zh="高斯泼溅赛道">Gaussian Splatting Track</span></a><span data-zh="，后续将覆盖更多三维视觉赛道。">. More 3D vision tracks will follow.</span></div>
+</li>
+<li>
+<time datetime="2026-12-30">2026/12/30</time>
+<div><strong><a data-study href="agentic-gs/index.html" target="_blank" rel="noopener">Agentic GS</a></strong><span data-zh=" 成为开放研究的首个项目。"> is the first project in Open Research.</span></div>
+</li>
+</ul>
+</section>
+</section>
+<section id="bench" aria-labelledby="benchTitle">
+<div class="benchLead">
+<div class="chapterMark" aria-hidden="true"><b>01</b><span lang="en">Benchmark</span></div>
+<div class="benchIntro">
+<h2 id="benchTitle">RSI-3D <em>Bench</em></h2>
+<p data-zh="RSI-3D 团队维护评测基准。Agent 在固定预算内改进算法，我们冻结最佳合格版本，在未见场景上用三个随机种子独立复测。">The RSI-3D team maintains the benchmark. Agents improve algorithms on a fixed budget. We freeze each agent’s best qualifying revision and retest it on unseen scenes with three random seeds.</p>
+</div>
+</div>
+<section id="findings" aria-labelledby="findingsTitle">
+<div class="titleRow">
+<h2 id="findingsTitle" data-zh="核心发现">Key findings</h2>
+<a href="evidence.csv" class="textlink" download="RSI-3D-Bench-evidence.csv"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span data-zh="数据 CSV">Data CSV</span></a>
+</div>
+<div id="mainPanels">
+ <button type="button" class="findingToggle" id="claimCompute" aria-controls="computePanel" aria-expanded="false">
+  <span class="ordinal" aria-hidden="true">01.</span>
+  <strong data-zh="Agent 能够&#10;重新设计计算过程">Agents can rethink computation</strong>
+  <span class="takeaway" data-zh="Agent 减少了每步的计算量，FreeTimeGS 训练步数几乎不变。">Agents sped up FreeTimeGS with nearly the same number of training steps.</span>
+ </button>
+ <button type="button" class="findingToggle" id="claimQuality" aria-controls="qualityPanel" aria-expanded="false">
+  <span class="ordinal" aria-hidden="true">02.</span>
+  <strong data-zh="Agent 能够突破&#10;已有算法的质量与效率权衡">Agents can improve the quality–efficiency trade-off</strong>
+  <span class="takeaway" data-zh="FastGS 提速后，PSNR、SSIM 和 LPIPS 的平均值均有改善。">The faster FastGS variant improved mean PSNR, SSIM and LPIPS.</span>
+ </button>
+ <button type="button" class="findingToggle" id="claimGeneralize" aria-controls="generalizePanel" aria-expanded="false">
+  <span class="ordinal" aria-hidden="true">03.</span>
+  <strong data-zh="自主发现的算法改进&#10;具有跨场景迁移的可行性">Algorithmic improvements can generalize</strong>
+  <span class="takeaway" data-zh="冻结代码后换场景复测，中位加速比和 Agent 排名基本稳定。">Median speedup and agent rankings changed little on new scenes.</span>
+ </button>
+</div>
+<div id="findingBody" hidden>
+ <div id="computePanel" class="findingPanel" role="region" aria-labelledby="claimCompute" hidden>
+  <div class="findingFeature">
+   <div class="findingStory">
+    <h3 data-zh="FreeTimeGS 训练 · GPT-6.3 Astra">FreeTimeGS training · GPT-6.3 Astra</h3>
+    <div class="stat"><b>13.50×</b><span data-zh="隐藏集加速">hidden-test speedup</span></div>
+    <p data-zh="训练步数只减少了 2.7%。Agent 在训练前期对每个 2×2 区域只采一个像素，并用 CUDA 融合运动梯度计算和参数更新。">The step count fell by just 2.7%. Early in training, the agent sampled one pixel per 2×2 block. It also fused motion gradients and parameter updates in CUDA.</p>
+    <button type="button" class="textlink" data-example="12" data-zh="查看优化轨迹 ↗">View trajectory ↗</button>
+   </div>
+   <div class="evidenceFigure">
+    <div class="evidenceHead"><strong data-zh="训练步数与耗时">Training workload</strong><span data-zh="2 个隐藏场景 · 3 个种子">2 hidden scenes · 3 seeds</span></div>
+    <div id="workPlot"></div>
+   </div>
+  </div>
+  <details id="claimGoals" class="supplement">
+ <summary data-zh="同一模型，两种优化目标">Two objectives for the same model</summary>
+ <div class="findingFeature">
+  <p data-zh="在 tttLRM 的 30 次逐景配对复测中，11 个 Agent 里有 10 个每次都做到了速度版更快、显存版更省。">Each agent optimized tttLRM twice. For 10 of 11 agents, the speed version ran faster and the memory version used less GPU memory in all 30 paired tests.</p>
+  <div class="evidenceFigure" id="goalsFigure">
+ <div class="evidenceHead"><strong data-zh="tttLRM · 两种目标">tttLRM · Two objectives</strong>
+  <select id="goalAgent" aria-label="Compare two submissions by one agent" data-zh-aria-label="选择 Agent 查看两份提交"></select>
+ </div>
+ <div id="goalPlot" aria-live="polite"></div>
+ <div class="evidenceFoot">
+  <button type="button" id="viewSpeed" class="textlink" data-zh="看速度版方案 ↗">Speed strategy ↗</button>
+  <button type="button" id="viewMemory" class="textlink" data-zh="看显存版方案 ↗">Memory strategy ↗</button>
+ </div>
+</div>
+ </div>
+</details>
+ </div>
+ <div id="qualityPanel" class="findingPanel" role="region" aria-labelledby="claimQuality" hidden>
+  <div class="findingFeature">
+   <div class="findingStory">
+    <h3 data-zh="FastGS 训练 · 隐藏集">FastGS training · Hidden test</h3>
+    <div class="stat"><b id="qualitySpeed"></b><span data-zh="训练加速">training speedup</span></div>
+    <p data-zh="与原版相比的平均画质变化">Mean change from the original FastGS</p>
+    <dl id="qualityDeltas" aria-live="polite"></dl>
+    <button type="button" id="inspectQuality" class="textlink" data-zh="查看优化轨迹 ↗">View trajectory ↗</button>
+   </div>
+   <div class="evidenceFigure">
+    <div class="evidenceHead"><strong data-zh="速度与画质">Speed and quality</strong>
+     <select id="qualityAgent" aria-label="FastGS submission" data-zh-aria-label="选择 FastGS 提交"></select>
+    </div>
+    <div id="speedPlot"></div>
+   </div>
+  </div>
+  <details id="claimRecovery" class="supplement">
+ <summary data-zh="画质未达标后，Agent 怎样调整训练？">How did the agent recover after a failed quality check?</summary>
+ <div class="findingFeature">
+  <p data-zh="45 组实验曾超过当时最佳合格成绩，却违反了约束。26 组后来通过检查，并超过了首次出现这种情况时的成绩。">In 45 runs, a trial beat the best valid result but broke a constraint. In 26 of them, a later revision surpassed that mark and passed every development check.</p>
+  <div class="evidenceFigure" id="recoveryFigure">
+ <div class="evidenceHead"><strong data-zh="FastGS 训练 · 开发集">FastGS training · Dev</strong><span>GPT-6.3 Astra</span></div>
+ <div id="trialPath"></div>
+ <p class="caseNote" data-zh="Agent 增加了 800 步，引入分阶段轮换像素采样，调整了增密和学习率。新版本更快，画质也达标了。">The agent added 800 steps, introduced rotating pixel samples and adjusted densification and learning rates. It ran faster and met the quality targets.</p>
+ <div class="evidenceFoot"><span data-zh="完整评测 · 种子 0">Full evaluations · Seed 0</span><button type="button" class="textlink" data-example="1" data-trial="12" data-zh="查看达标方案 ↗">See the passing result ↗</button></div>
+</div>
+ </div>
+</details>
+  <details id="claimScope" class="supplement">
+ <summary data-zh="每个场景的画质都改善了吗？">Did quality improve on every scene?</summary>
+ <div class="findingFeature">
+  <p data-zh="平均改善不保证逐景改善。五道加速题的 55 份提交中，有 31 份达标且各个种子平均加速至少 2×。其中 8 份还改善了三项平均画质指标，逐景比较时只剩 1 份。">Across five tasks, 31 of 55 submissions passed and reached 2× on each seed. Of these, 8 improved all three quality metrics on average. Only 1 met both goals on every scene.</p>
+  <div class="evidenceFigure" id="scopeFigure">
+ <div class="evidenceHead"><strong data-zh="五项加速任务 · 隐藏集">Five speed tasks · Hidden test</strong><span data-zh="55 份提交">55 submissions</span></div>
+ <div id="qualityBars"></div>
+ <p class="caseNote" data-zh="tttLRM 推理最快的是 GPT-6.3 Astra。Gemini 4 Carbon 则在 10 个场景中逐景加速 2.06–2.23×，PSNR、SSIM 均升高，LPIPS 均降低。">GPT-6.3 Astra was fastest on tttLRM. Gemini 4 Carbon achieved 2.06–2.23× speedups with higher PSNR and SSIM and lower LPIPS on every one of the 10 scenes.</p>
+ <div class="evidenceFoot"><span data-zh="逐景取三种子均值">Three-seed means per scene</span><button type="button" class="textlink" data-example="74" data-zh="查看方案 ↗">Inspect submission ↗</button></div>
+</div>
+ </div>
+</details>
+  <details id="claimChecks" class="supplement">
+ <summary data-zh="约束如何影响选版？">When does a constraint change the selection?</summary>
+ <div class="findingFeature">
+  <p data-zh="88 组实验中，有 36 组的未过线版本在主指标上超过了最佳合格版本。OMG4 剪枝中，11 个 Agent 里有 9 个遇到了这种情况。">In 36 of 88 runs, a rejected revision beat the best qualifying one on the target metric. This happened to 9 of 11 agents on OMG4 pruning.</p>
+  <div class="evidenceFigure" id="checksFigure">
+ <div class="evidenceHead"><strong data-zh="未过线版本主指标更高的实验组数">Runs with a higher rejected result</strong><span id="checksTally"></span></div>
+ <div class="evidenceRows" id="rejectedRows"></div>
+ <div class="evidenceFoot">
+ <span data-zh="FastGS 训练 · 17.63× 未过画质检查">FastGS · 17.63× missed the PSNR target</span>
+ <button type="button" class="textlink" data-example="1" data-trial="89" data-zh="查看未达标的实验 ↗">Inspect the failed run ↗</button>
+ </div>
+</div>
+ </div>
+</details>
+ </div>
+ <div id="generalizePanel" class="findingPanel" role="region" aria-labelledby="claimGeneralize" hidden>
+  <div class="findingFeature">
+   <div class="findingStory">
+    <h3 data-zh="开发集与隐藏集 · 8 项任务">Development and hidden tests · 8 tasks</h3>
+    <div class="stat"><b id="pairRate">97.5%</b><span data-zh="排名一致率">pairwise agreement</span></div>
+    <p data-zh="按任务两两比较，冻结版本在新场景上大多保持原有顺序。五项加速任务的中位加速比从开发集的 2.40× 变为隐藏集的 2.42×。">We compared agents in pairs within each task. Across five speed tasks, median speedup was 2.40× on development scenes and 2.42× on unseen scenes.</p>
+    <a class="textlink" href="#results" data-zh="查看排行榜 ↘">View leaderboard ↘</a>
+   </div>
+   <div class="evidenceFigure" id="transferFigure">
+ <div class="evidenceHead">
+ <strong data-zh="排序一致的组合">Pairs in the same order</strong>
+ <select id="pairScope" aria-label="Which agent pairs to compare" data-zh-aria-label="选择比较范围">
+  <option value="all" data-zh="全部组合">All pairs</option>
+  <option value="valid" data-zh="双方均通过">Both passed</option>
+ </select>
+ </div>
+ <div class="evidenceRows" id="transferRows"></div>
+ <div class="evidenceFoot"><span id="pairSummary" aria-live="polite"></span><a href="findings.csv" class="textlink" download="RSI-3D-Bench-findings.csv" data-zh="分任务 CSV">Task CSV</a></div>
+</div>
+  </div>
+  <details id="rankEvidence" class="supplement">
+ <summary data-zh="从首次达标到隐藏集复测">From first success to hidden testing</summary>
+ <div class="findingFeature">
+  <p data-zh="88 组实验中，73 组在首次达标后继续提高了合格成绩。按首次达标成绩排名，4 项的第一名与隐藏集一致。按开发集提名排名，则有 7 项一致。">Agents improved on their first qualifying result in 73 of 88 runs. The first qualifying leader won 4 of 8 hidden tests. The leader at selection won 7.</p>
+  <div class="evidenceFigure" id="searchFigure">
+ <div class="evidenceHead">
+ <select id="rankAgent" aria-label="Highlight agent" data-zh-aria-label="选择要高亮的 Agent"></select>
+ <select id="rankTask" aria-label="Task for rank comparison" data-zh-aria-label="选择任务查看排名"></select>
+ </div>
+ <div id="rankMap" aria-live="polite"></div>
+ <div class="evidenceFoot">
+   <span id="rankKey"></span>
+   <button class="textlink" type="button" id="openFinding" data-zh="查看优化轨迹 ↗">View trajectory ↗</button>
+ </div>
+</div>
+ </div>
+</details>
+ </div>
+
+<details id="counting">
+<summary data-zh="统计口径与局限">How we counted</summary>
+<div>
+<p data-zh="加速比取逐场景、逐种子的配对比值均值。图中耗时为每景平均秒数。同一 Agent 分别开发 tttLRM 的速度版和显存版，每次两小时。按 10 个场景与 3 个种子配对。图中为 30 次平均耗时和各种子跨场景峰值的平均值。330 对里有 310 对用同一张物理卡。">Speedups average matched ratios across scenes and seeds. Times are means per scene. Agents had two hours per tttLRM objective. Bars show mean time over 30 runs and the mean of three per-seed maximum GPU peaks. We matched by scene and seed. Of 330 pairs, 310 used the same physical GPU.</p>
+<p data-zh="每组开发实验只取第一次超过当时最佳合格成绩、却违反约束的完整评测，再查后续有无合格版本超过它。开发轨迹无法单独确定反馈的因果作用。">After a qualifying Dev result, we find the first rejected trial that beat the previous qualifying best. We then look for a later passing trial above that mark. These observations cannot isolate the causal effect of feedback.</p>
+<p data-zh="逐景分析额外要求每景三种子均值加速至少 2×，且 PSNR、SSIM 严格升高、LPIPS 严格下降。方向判断不代表统计显著。这是补充分析，不改变榜单。">The strict scene check requires at least 2× speedup, higher PSNR and SSIM and lower LPIPS on each scene, using three-seed means. Directions do not imply statistical significance. This analysis leaves the leaderboard unchanged.</p>
+<p data-zh="11 个 Agent 各做 8 项任务。每组取开发集首次通过完整评测的成绩，再看最终选出的最佳合格版本。首次合格的时间因 Agent 而异。只有选出的版本在隐藏集上用三个种子复测。">Each run pairs one of 11 agents with one of eight tasks. The first pass is each agent’s earliest qualifying full evaluation, reached at different times. Only the best qualifying revision was retested on unseen scenes with three seeds.</p>
+<p data-zh="两项训练、两项渲染各 2 景，推理 10 景，乘 3 个种子，每个 Agent 共 54 次配对测量。2× 门槛逐次判断有 29 份达标，按每个种子的场景均值判断有 31 份。4 个 Agent 的 54 次测量均达到 2×。中位数按阶段独立计算。">Two training and two rendering tasks use two scenes each. Inference uses ten. Three seeds give 54 measurements per agent. 29 submissions reached 2× on every measurement and 31 on every seed mean. 4 agents met the threshold on all 54 measurements. Medians are computed separately by stage.</p>
+<p data-zh="每组只统计一次未过线版本严格超过提名主指标的情况。排名按主指标实测值比较，每题 55 对。可筛选双方均通过隐藏集约束的组合。多对组合共享同一份提交，不能视为独立重复。">We count a run once if a rejected Dev revision strictly beat the selected one on the main metric. We rank measured values within each task, with 55 pairs per task. You can restrict comparisons to pairs that passed. Pairs share runs and are not independent.</p>
+</div>
+</details>
+</div>
+</section>
+
+<section id="frontier" aria-labelledby="costTitle">
+  <div class="titleRow">
+    <h2 id="costTitle" data-zh="成本与性能">Cost vs. performance</h2>
+    <div class="costActions">
+      <div class="segment" role="group" aria-label="Failed submissions" data-zh-aria-label="未通过检查的提交">
+        <button id="rawMode" aria-pressed="true" data-zh="全部计分">All results</button>
+        <button id="strictMode" aria-pressed="false" data-zh="未过计零">Failures score 0</button>
+      </div>
+      <div class="segment" role="group" aria-label="Cost axis" data-zh-aria-label="成本坐标轴">
+        <button id="logMode" aria-pressed="true" data-zh="对数">Log</button>
+        <button id="linearMode" aria-pressed="false" data-zh="线性">Linear</button>
+      </div>
+    </div>
+  </div>
+  <figure id="scatter">
+    <div id="priceGraph">
+      <svg id="costPlot" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Estimated cost and score. Choose an agent to inspect its results." data-zh-aria-label="估算成本与得分。选择模型查看分项数据。"></svg>
+          <div class="budgetTrack" id="budgetTrack" hidden>
+            <input id="budgetLimit" aria-label="Estimated API budget in US dollars" data-zh-aria-label="API 预算上限，美元" type="range" min="0" max="100000" step="1" value="66667">
+          </div>
+    </div>
+    <div id="limitRow" class="limitRow" hidden>
+      <div class="budgetEditor">
+          <label for="budgetUSD" data-zh="预算上限">API budget</label>
+          <div class="budgetEntry">
+            <button id="budgetPrev" aria-label="Previous budget threshold" data-zh-aria-label="上一档预算"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="m11 4-5 5 5 5"/></svg></button>
+            <label class="priceInput"><span aria-hidden="true">$</span><input id="budgetUSD" value="200" type="text" inputmode="decimal" autocomplete="off" aria-label="Budget in USD" data-zh-aria-label="美元预算"></label>
+            <button id="budgetNext" aria-label="Next budget threshold" data-zh-aria-label="下一档预算"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="m7 4 5 5-5 5"/></svg></button>
+          </div>
+      </div>
+      <div id="priceProfile" aria-live="polite">
+        <span data-zh="预算内最高分">Best within budget</span>
+        <button id="affordable" aria-controls="inspectCost">
+          <span id="profileName"></span>
+          <b id="profileScore"></b>
+          <span id="profileCost"></span>
+        </button>
+        <span id="belowMinimum" hidden></span>
+      </div>
+    </div>
+    <figcaption class="figureBar">
+      <button type="button" id="budgetToggle" aria-expanded="false" aria-controls="limitRow budgetTrack">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 6h3m5 0h8M2 14h8m5 0h3"/><circle cx="7.5" cy="6" r="2.4"/><circle cx="12.5" cy="14" r="2.4"/></svg>
+        <span data-zh="按预算筛选">Explore by budget</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+      </button>
+      <div class="downloads">
+        <button id="exportPlot" class="textlink" data-zh="图表 SVG">Chart SVG</button>
+        <a class="textlink" href="frontier.csv" download="RSI-3D-Bench-frontier.csv" data-zh="得分 CSV">Scores CSV</a>
+      </div>
+    </figcaption>
+  </figure>
+  <div id="inspectCost" hidden>
+    <div class="split"><h3 id="selectedName"></h3><button id="dismiss" data-zh="收起 ×" aria-label="Close cost details" data-zh-aria-label="收起成本详情">Close ×</button></div>
+    <p id="moneyTotals"></p><div id="taskCosts"></div>
+  </div>
+  <details id="costMethod">
+    <summary data-zh="计分与成本估算">Scoring and cost estimates</summary>
+    <div class="definitions">
+      <article>
+        <h3 data-zh="八题等权">Eight equally weighted tasks</h3>
+        <p data-zh="每题先取隐藏集三个种子的主指标均值，再换算成相对于原版的降幅。综合得分为八项降幅的算术平均，原版为 0 分。">We average the three hidden-test measurements for each task, then express its gain as a percentage reduction from baseline. The score is the mean of the eight reductions. The baseline scores 0.</p>
+        <p data-zh="速度与压缩比 r 按 100 × (1 − 1/r) 计分，2× 得 50 分。PERF-GS 的 PSNR 增益 Δ（dB）按 100 × (1 − 10^(−Δ/10)) 计分，表示等效均方误差降幅。">For speedup or compression ratio r, use 100 × (1 − 1/r). A 2× gain earns 50 points. For a PSNR gain Δ in dB, use 100 × (1 − 10^(−Δ/10)), the equivalent reduction in mean squared error.</p>
+        <p data-zh="全部计分保留未通过约束的实测值。切换为计零分时只将相应题目置零，分母始终为 8。两种方式均保留原始判定。">By default, the score includes measured gains even if a task missed a constraint. In the other view each failed task contributes zero, still dividing by eight. The task verdicts stay unchanged.</p>
+        <p data-zh="实心点构成帕累托前沿。对这些模型，想得到更高分就需要增加预算。点选模型可查看明细。预算筛选按美分比较估算成本。">Filled points form the Pareto frontier. At each of these points, a higher score would require a larger budget among the agents tested. Select an agent for details. The budget filter compares costs rounded to cents.</p>
+      </article>
+      <article>
+        <h3 data-zh="开发阶段的 API 成本估计">Estimated development API cost</h3>
+        <p data-zh="按 2026 年 12 月 26–28 日查询的美元公开单价折算。按列依次为每百万未缓存输入、缓存命中输入、输出 token 的价格。推理已含在输出中。">Public USD rates checked on 26–28 Dec 2026. Prices per million tokens are for uncached input, cache reads and output, respectively. Output includes reasoning.</p>
+        <div id="priceGuide"></div>
+        <p data-zh="DeepSeek 统一按高峰价估算。GPT 单次请求的总输入（含缓存命中）超过 272,000 token 时，整次请求的输入和输出均按长上下文价计算。点击模型名查看单价来源。">All DeepSeek requests use peak rates. If a GPT request exceeds 272,000 input tokens including cache hits, long-context rates apply to all input and output for that request. Model names link to pricing sources.</p>
+        <p data-zh="统计提名所对应的开发会话，包含失败尝试和续跑。23,164 条用量记录。估算不代表实付金额，未计套餐、GPU、检索费用和复测。">The 23,164 usage records cover the development sessions behind each nomination, including failed attempts and continuations. Estimates exclude plans, GPUs, search and retests. Actual charges may differ.</p>
+        <a class="textlink" href="costs.csv" download="RSI-3D-Bench-costs.csv" data-zh="下载逐题用量和价格 CSV ↓">Token and price breakdown CSV ↓</a>
+      </article>
+    </div>
+  </details>
+</section>
+
+<section id="gs-track" aria-labelledby="track-title">
+<div id="gallery">
+<div class="titleRow">
+<h2 id="track-title" data-zh="高斯泼溅赛道">Gaussian Splatting Track</h2>
+</div>
+<div class="tabs" id="gTabs" role="group" aria-label="Task" data-zh-aria-label="任务"></div>
+<div class="lab">
+<div class="example">
+<figure>
+<div id="scenePanel" hidden>
+  <div class="sceneHeader"><strong id="sceneMetric"></strong><div><span data-zh="原版">Baseline</span><span id="sceneAgent"></span></div></div>
+  <div id="sceneList" tabindex="0" role="region" aria-label="Dev measurements by scene" data-zh-aria-label="逐场景开发集实测值"></div>
+</div>
+<div id="compare" class="comparison"><img id="rightImg" alt="Selected submission" data-zh-alt="提名版本"><video id="rightVid" muted playsinline hidden></video><div id="aSide" class="leftPane"><img id="leftImg" alt="Baseline" data-zh-alt="基线版本"><video id="leftVid" muted playsinline hidden></video></div><div id="edge" class="edge" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m13.5 13-5 5 5 5m9-10 5 5-5 5"/></svg></div><div id="before" class="photoLabel labelLeft"></div><div id="after" class="photoLabel labelRight"></div><input aria-label="Drag to compare the baseline and the selected submission" data-zh-aria-label="拖动分隔线比较左右画面" id="wipe" class="divider" type="range" min="0" max="100" step=".1" value="50"></div>
+<div class="track" id="player"><button type="button" id="toggle" class="transportButton" data-state="play" aria-label="Play comparison" aria-controls="leftVid rightVid"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="play" d="M5 3 16 10 5 17Z"/><path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path class="replay" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3 3v5h5M3 8a7.25 7.25 0 1 1 .4 5.2"/></svg></button><input type="range" min="0" max="1000" value="0" aria-label="Video position" data-zh-aria-label="视频进度" id="seek"><small id="mTime"></small><div id="stillControls" hidden><button id="prevIm" data-zh="视角 1">View 1</button><button id="nextIm" data-zh="视角 2">View 2</button></div><button id="mode" hidden data-zh="评测原图">Still images</button><button id="crop" data-zh="全幅">Fit</button></div>
+<figcaption class="split"><span id="gText"></span><button id="sceneSwitch" class="textlink"></button></figcaption></figure>
+</div>
+<aside id="inspector">
+<div class="split taskline"><h3 id="taskName"></h3><small id="caseTime"></small></div>
+<p id="prompt"></p>
+<label class="caseAgent"><span data-zh="对照版本">Agent</span><select id="gAgent"></select></label>
+<div class="caseStats">
+<div><span data-zh="开发集">Development</span><strong id="caseDev"></strong></div>
+<svg width="28" height="22" viewBox="0 0 28 22"><path d="M2 11h23m-6-6 6 6-6 6"/></svg>
+<div><span data-zh="隐藏集">Hidden test</span><strong id="caseTest"></strong></div>
+</div>
+<p id="caseCaption"></p>
+<button id="gLink" class="textlink"><span data-zh="查看优化轨迹">Inspect trajectory</span><svg viewBox="0 0 20 20" width="17" height="17"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button>
+</aside></div>
+</div>
+<section id="results" aria-labelledby="boardTitle">
+<div class="titleRow">
+<h3 id="boardTitle" data-zh="排行榜">Leaderboard</h3>
+<div class="boardChoices">
+<div id="splitSelector" role="group" aria-label="Evaluation split" data-zh-aria-label="评测数据">
+<button id="hiddenTest" aria-pressed="true" aria-label="Hidden test" data-zh-aria-label="隐藏集"><span data-zh="隐藏集">Hidden test</span><span class="boardAbbr" data-zh="隐藏集">Test</span></button>
+<button id="development" aria-pressed="false" aria-label="Development" data-zh-aria-label="开发集"><span data-zh="开发集">Development</span><span class="boardAbbr" data-zh="开发集">Dev</span></button>
+</div>
+<label id="boardPolicy">
+<select id="scorePolicy" aria-label="How to score failed checks" data-zh-aria-label="未过约束时的计分方式">
+<option value="score" data-zh="全部计分">All tasks count</option>
+<option value="strict" data-zh="未过计零">Failures score 0</option>
+</select>
+<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+</label>
+</div>
+<div class="boardActions">
+<button id="flipBoard" aria-label="Swap axes" data-zh-aria-label="交换行列" type="button" aria-pressed="false" aria-controls="grid">
+<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 5h12a2 2 0 0 1 2 2v4M3 5l3-3M3 5l3 3M17 15H5a2 2 0 0 1-2-2V9m14 6-3 3m3-3-3-3"/></svg>
+<span data-zh="交换行列">Swap axes</span>
+</button>
+<a href="results.csv" download="RSI-3D-Bench-results.csv" class="textlink"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 1v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span data-zh="CSV">CSV</span></a></div>
+</div>
+<div class="scroll" id="boardScroll" tabindex="0" role="region" aria-label="Evaluation results" data-zh-aria-label="评测结果表格"><table id="grid" aria-describedby="tableCaption" aria-label="Scores by agent and task" data-zh-aria-label="各 Agent 分任务成绩"></table></div>
+<div class="boardFoot">
+<div class="caption" id="tableCaption"></div>
+<div id="scrollControls" hidden>
+<button id="scrollBack" aria-label="Scroll left" data-zh-aria-label="向左滚动" aria-controls="boardScroll"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg></button>
+<button id="scrollNext" aria-label="Scroll right" data-zh-aria-label="向右滚动" aria-controls="boardScroll"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></button>
+</div></div>
+<details class="readCases">
+<summary data-zh="两次未通过检查的实验">Why two runs missed the cut</summary>
+<div class="observation">
+<div><p data-zh="FastGS 在开发集上曾加速 17.63 倍，但有两个场景的 PSNR 未达标。入选方案加速 17.34 倍，通过了全部检查。">On the development set, a 17.63× FastGS speedup missed the PSNR target on two scenes. The selected method passed all checks at 17.34×.</p><button class="textlink" data-example="1" data-trial="89" data-zh="查看未达标的实验 ↗">Inspect the failed run ↗</button></div>
+<div><p data-zh="GPT-6.2 Sol 剪掉了约 43% 的高斯，但感知误差和单景用时超限。">GPT-6.2 Sol removed 43% of the Gaussians in OMG4 but exceeded the LPIPS and time limits.</p><button class="textlink" data-example="57" data-zh="查看 OMG4 提交 ↗">Inspect OMG4 ↗</button></div>
+</div>
+</details>
+</section>
+<section id="record" aria-labelledby="recordTitle">
+<div class="titleRow"><div class="row"><h3 id="recordTitle" data-zh="优化轨迹">Optimization trajectories</h3><select id="task" aria-label="Choose a task to compare all agents" data-zh-aria-label="按任务查看所有 Agent 的优化轨迹"></select></div><a href="trajectories.csv" download="RSI-3D-Bench-trajectories.csv" class="textlink"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 1v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span data-zh="轨迹 CSV">Traces CSV</span></a></div>
+<div class="split runLine"><p id="meta"></p><small id="budget"></small></div>
+<figure><svg id="graph" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Best qualifying Dev score over time for each agent" data-zh-aria-label="开发时间与所有 Agent 的最佳合格成绩"></svg>
+<div id="chartLegend"></div><div class="track" id="career"><button type="button" id="run" class="transportButton" data-state="replay" aria-label="Replay trajectory" aria-controls="graph"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="play" d="M5 3 16 10 5 17Z"/><path class="pause" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path class="replay" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3 3v5h5M3 8a7.25 7.25 0 1 1 .4 5.2"/></svg></button><input type="range" id="scrub" min="0" max="180" step=".0001" aria-label="Development time in minutes" data-zh-aria-label="开发时间"><output id="timeText"></output></div></figure>
+<details id="recordDetail"><summary id="summary" data-zh="逐次实验与优化方法">Trials and methods</summary>
+<div id="people"></div><div class="panels"><article><div class="split"><h4 id="detailName"></h4><div id="steppers"><button id="back" aria-label="Previous submission" data-zh-aria-label="上次提交">←</button><button id="ahead" aria-label="Next submission" data-zh-aria-label="下次提交">→</button></div></div><small id="count"></small><div class="row" id="milestones"></div><div id="receipt" aria-live="polite"></div></article><article id="methodCard"></article></div>
+</details></section>
+
+<section id="method" aria-labelledby="methodTitle">
+<div class="titleRow"><h3 id="methodTitle" data-zh="评测协议">Evaluation protocol</h3></div>
+<p class="purpose" data-zh="自主改进算法是递归自我改进（RSI）所需的一项能力。我们固定 Agent 自身的模型权重，评测它对研究代码的改进。">We study one capability needed for recursive self-improvement (RSI). Agents improve existing research code while their own model weights stay fixed.</p>
+<ol class="process">
+<li><h4 data-zh="统一预算">Fixed budget</h4><p data-zh="每题从相同代码出发，独占一张 RTX 4090，限时 1 至 6 小时。">Each agent starts with the same code, one RTX 4090 and 1–6 hours per task.</p></li>
+<li><h4 data-zh="自主迭代">Autonomous iteration</h4><p data-zh="Agent 定位瓶颈、提出假设，依据开发集的实验结果修改代码。">Agents identify bottlenecks, test hypotheses and revise their code using feedback from development scenes.</p></li>
+<li><h4 data-zh="隐藏集复测">Unseen scenes</h4><p data-zh="冻结开发集上表现最好的合格版本，在未见场景上用三个种子复测。">We freeze the best qualifying revision and test it on unseen scenes with three seeds.</p></li>
+</ol>
+<details>
+<summary data-zh="计分与约束">Scoring and constraints</summary>
+<dl>
+<dt data-zh="计分">Scoring</dt>
+<dd data-zh="每题先取三种子均值，再按相对基线的提升计分。各题等权。">We score each three-seed mean against its baseline and weight all tasks equally.</dd>
+<dt data-zh="质量容差">Quality tolerance</dt>
+<dd data-zh="容差取 3σ 与固定下限的较大值（PSNR 为 0.1 dB，SSIM 和 LPIPS 均为 0.002）。基线按种子取场景均值，σ 为这三个均值的样本标准差。">Tolerance is the larger of 3σ and a fixed floor (0.1 dB for PSNR, 0.002 for SSIM and LPIPS). σ is the sample standard deviation of the baseline’s three per-seed averages across scenes.</dd>
+<dt data-zh="通过条件">Passing a task</dt>
+<dd data-zh="提交须满足该题的画质、时间和资源限制。">A submission must meet the task’s quality, time and resource limits to pass.</dd>
+</dl>
+</details>
+
+</section>
+</section>
+</section>
+<section id="open-research" aria-labelledby="caseHeading">
+<div class="benchLead" id="cases">
+<div class="chapterMark" aria-hidden="true"><b>02</b><span lang="en">Community</span></div>
+<div class="benchIntro">
+<h2 id="caseHeading" data-zh="开放研究">Open Research</h2>
+<p data-zh="我们邀请三维视觉社区与 AI Agent 一起做研究。分享哪些方法有效、哪些尝试失败，让每一轮实验都能启发下一轮探索。">We invite the 3D vision community to work with AI agents, share what worked and what failed, and use those findings to shape the next experiment.</p>
+</div>
+</div>
+<section id="research-projects" class="researchPart" aria-labelledby="projectsTitle">
+<div class="titleRow">
+  <h3 id="projectsTitle" data-zh="研究项目">Research Projects</h3>
+  <a class="guide" href="cases.html#projects" data-directory="projects"><span data-zh="浏览项目">Browse projects</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+</div>
+<a class="studyFeature" data-study href="agentic-gs/index.html" target="_blank" rel="noopener">
+  <div class="studyImage"><img src="assets/case.webp" alt="" width="1280" height="720" loading="lazy"></div>
+  <div>
+    <div class="studyMeta"><span data-zh="项目 01">Project 01</span><span data-zh="快速重建">Fast reconstruction</span><span data-zh="模型压缩">Compression</span></div>
+    <h4>Agentic <em>GS</em></h4>
+    <p data-zh="从一份 FastGS 提交出发，Agent 借鉴多组实验的经验，开发出用于快速重建的 Fast 和用于场景压缩的 Light。">Starting from a FastGS submission, agents combined ideas from earlier experiments to develop Fast for rapid reconstruction and Light for compact 3D scenes.</p>
+    <span class="studyAction"><span data-zh="查看项目">Explore the project</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
+  </div>
+</a>
+</section>
+<section id="open-problems" class="researchPart" aria-labelledby="problemsTitle">
+<div class="titleRow">
+  <h3 id="problemsTitle" data-zh="开放问题">Open Problems</h3>
+  <a class="guide" href="cases.html#problems" data-directory="problems"><span data-zh="全部问题">All problems</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+</div>
+  <div class="fieldStudy">
+    <figure class="fieldScene">
+      <video id="fieldClip" width="640" height="360" muted playsinline preload="none" aria-labelledby="fieldName"></video>
+      <figcaption><span><span data-zh="示意画面">Illustration</span> · <span id="fieldName"></span></span>
+        <button type="button" id="fieldPlay" aria-controls="fieldClip">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 16 10 5 17Z"/><path d="M7 3v14m6-14v14"/></svg>
+        </button>
+      </figcaption>
+    </figure>
+    <div class="fieldNotes">
+      <div class="fieldChoices" role="group" aria-label="Example tasks" data-zh-aria-label="示例研究任务">
+        <button type="button" data-scene="dl9_37" data-example-id="camera-recovery" data-name="DL3DV" aria-pressed="true" data-zh="前馈重建">Reconstruction</button>
+        <button type="button" data-scene="room0" data-example-id="language-grounding" data-name="Room" aria-pressed="false" data-zh="3D 理解">Understanding</button>
+        <button type="button" data-scene="truck25" data-example-id="image-to-mesh" data-name="Truck" aria-pressed="false" data-zh="3D 生成">Generation</button>
+      </div>
+      <div class="prompts" aria-live="polite" aria-atomic="true">
+        <div><h4 data-zh="前馈重建加速">Faster 3D Reconstruction</h4><p data-zh="在保持精度的前提下，缩短多视角相机位姿估计的时间。">Estimate camera poses from multiple images in less time at the same accuracy.</p></div>
+        <div hidden><h4 data-zh="3D 理解加速">Faster 3D Understanding</h4><p data-zh="根据文字描述定位三维物体，在保持准确率的前提下缩短查询时间。">Locate objects in a 3D scene from text descriptions faster without reducing accuracy.</p></div>
+        <div hidden><h4 data-zh="3D 生成加速">Faster 3D Generation</h4><p data-zh="缩短从单张图像生成三维网格的时间，保持几何精度。">Generate a 3D mesh from a single image in less time while preserving geometric accuracy.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="research-contributors" class="researchPart" aria-labelledby="contributorsTitle">
+<div class="titleRow">
+  <h3 id="contributorsTitle" data-zh="贡献者">Contributors</h3>
+  <a class="guide" href="cases.html#contributors" data-directory="contributors"><span data-zh="查看署名">View credits</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+</div>
+<div class="researchCredit">
+  <strong>RSI-3D Team</strong>
+  <p data-zh="Agentic GS Fast 的重建算法与评测，以及 Light 的场景压缩与画质评测。">Reconstruction and evaluation for Agentic GS Fast. Scene compression and quality evaluation for Light.</p>
+</div>
+<div id="contribute">
+  <p data-zh="欢迎提出研究任务，分享项目、独立复现或负结果。每个项目都会列出贡献者及其分工。">Propose a task or share a project, an independent replication or a negative result. Each project credits its contributors and describes their roles.</p>
+      <div class="inviteLinks">
+        <button type="button" id="proposeTask" data-form="task-proposal" aria-haspopup="dialog"><span data-zh="提出研究任务">Propose a Task</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" id="submitCase" data-form="case-study" aria-haspopup="dialog"><span data-zh="分享研究项目">Share a Project</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+        <div class="communityLinks"><a class="chatLink" href="https://discord.gg/C3SHp3W97" target="_blank" rel="noopener noreferrer" title="Discord"><img alt="Discord" width="104" height="32" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDQiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAxMDQgMzIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iRGlzY29yZCI+CiAgPHRpdGxlPkRpc2NvcmQ8L3RpdGxlPgogIDxyZWN0IHg9Ii41IiB5PSIuNSIgd2lkdGg9IjEwMyIgaGVpZ2h0PSIzMSIgcng9IjgiIGZpbGw9IiNGMkYyRjIiIHN0cm9rZT0iI0U4RThFOCIvPgogIDxjaXJjbGUgY3g9IjE5IiBjeT0iMTYiIHI9IjkuNSIgZmlsbD0iIzU4NjVGMiIvPgogIDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzIDEwKSBzY2FsZSguNSkiIGZpbGw9IndoaXRlIiBkPSJNMjAuMzE3IDQuMzY5OGExOS43OTEzIDE5Ljc5MTMgMCAwMC00Ljg4NTEtMS41MTUyLjA3NDEuMDc0MSAwIDAwLS4wNzg1LjAzNzFjLS4yMTEuMzc1My0uNDQ0Ny44NjQ4LS42MDgzIDEuMjQ5NS0xLjg0NDctLjI3NjItMy42OC0uMjc2Mi01LjQ4NjggMC0uMTYzNi0uMzkzMy0uNDA1OC0uODc0Mi0uNjE3Ny0xLjI0OTVhLjA3Ny4wNzcgMCAwMC0uMDc4NS0uMDM3IDE5LjczNjMgMTkuNzM2MyAwIDAwLTQuODg1MiAxLjUxNS4wNjk5LjA2OTkgMCAwMC0uMDMyMS4wMjc3Qy41MzM0IDkuMDQ1OC0uMzE5IDEzLjU3OTkuMDk5MiAxOC4wNTc4YS4wODI0LjA4MjQgMCAwMC4wMzEyLjA1NjFjMi4wNTI4IDEuNTA3NiA0LjA0MTMgMi40MjI4IDUuOTkyOSAzLjAyOTRhLjA3NzcuMDc3NyAwIDAwLjA4NDItLjAyNzZjLjQ2MTYtLjYzMDQuODczMS0xLjI5NTIgMS4yMjYtMS45OTQyYS4wNzYuMDc2IDAgMDAtLjA0MTYtLjEwNTdjLS42NTI4LS4yNDc2LTEuMjc0My0uNTQ5NS0xLjg3MjItLjg5MjNhLjA3Ny4wNzcgMCAwMS0uMDA3Ni0uMTI3N2MuMTI1OC0uMDk0My4yNTE3LS4xOTIzLjM3MTgtLjI5MTRhLjA3NDMuMDc0MyAwIDAxLjA3NzYtLjAxMDVjMy45Mjc4IDEuNzkzMyA4LjE4IDEuNzkzMyAxMi4wNjE0IDBhLjA3MzkuMDczOSAwIDAxLjA3ODUuMDA5NWMuMTIwMi4wOTkuMjQ2LjE5ODEuMzcyOC4yOTI0YS4wNzcuMDc3IDAgMDEtLjAwNjYuMTI3NiAxMi4yOTg2IDEyLjI5ODYgMCAwMS0xLjg3My44OTE0LjA3NjYuMDc2NiAwIDAwLS4wNDA3LjEwNjdjLjM2MDQuNjk4Ljc3MTkgMS4zNjI4IDEuMjI1IDEuOTkzMmEuMDc2LjA3NiAwIDAwLjA4NDIuMDI4NmMxLjk2MS0uNjA2NyAzLjk0OTUtMS41MjE5IDYuMDAyMy0zLjAyOTRhLjA3Ny4wNzcgMCAwMC4wMzEzLS4wNTUyYy41MDA0LTUuMTc3LS44MzgyLTkuNjczOS0zLjU0ODUtMTMuNjYwNGEuMDYxLjA2MSAwIDAwLS4wMzEyLS4wMjg2ek04LjAyIDE1LjMzMTJjLTEuMTgyNSAwLTIuMTU2OS0xLjA4NTctMi4xNTY5LTIuNDE5IDAtMS4zMzMyLjk1NTUtMi40MTg5IDIuMTU3LTIuNDE4OSAxLjIxMDggMCAyLjE3NTcgMS4wOTUyIDIuMTU2OCAyLjQxOSAwIDEuMzMzMi0uOTU1NSAyLjQxODktMi4xNTY5IDIuNDE4OXptNy45NzQ4IDBjLTEuMTgyNSAwLTIuMTU2OS0xLjA4NTctMi4xNTY5LTIuNDE5IDAtMS4zMzMyLjk1NTQtMi40MTg5IDIuMTU2OS0yLjQxODkgMS4yMTA4IDAgMi4xNzU3IDEuMDk1MiAyLjE1NjggMi40MTkgMCAxLjMzMzItLjk0NiAyLjQxODktMi4xNTY4IDIuNDE4OVoiLz4KICA8dGV4dCB4PSIzNSIgeT0iMjAuOCIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNDI2MkIiPkRpc2NvcmQ8L3RleHQ+Cjwvc3ZnPgo="></a><a class="chatLink" href="https://www.reddit.com/r/RSI_3D/" target="_blank" rel="noopener noreferrer" title="Reddit · r/RSI_3D"><img alt="Reddit · r/RSI_3D" width="104" height="32" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDQiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAxMDQgMzIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iUmVkZGl0IMK3IHIvUlNJXzNEIj4KICA8dGl0bGU+UmVkZGl0IMK3IHIvUlNJXzNEPC90aXRsZT4KICA8cmVjdCB4PSIuNSIgeT0iLjUiIHdpZHRoPSIxMDMiIGhlaWdodD0iMzEiIHJ4PSI4IiBmaWxsPSIjRjJGMkYyIiBzdHJva2U9IiNFOEU4RTgiLz4KICA8Y2lyY2xlIGN4PSIxOSIgY3k9IjE2IiByPSI5IiBmaWxsPSJ3aGl0ZSIvPgogIDxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkuNSA2LjUpIHNjYWxlKC43OTE2NjcpIiBmaWxsPSIjRkY0NTAwIiBkPSJNMTIgMEExMiAxMiAwIDAgMCAwIDEyYTEyIDEyIDAgMCAwIDEyIDEyIDEyIDEyIDAgMCAwIDEyLTEyQTEyIDEyIDAgMCAwIDEyIDB6bTUuMDEgNC43NDRjLjY4OCAwIDEuMjUuNTYxIDEuMjUgMS4yNDlhMS4yNSAxLjI1IDAgMCAxLTIuNDk4LjA1NmwtMi41OTctLjU0Ny0uOCAzLjc0N2MxLjgyNC4wNyAzLjQ4LjYzMiA0LjY3NCAxLjQ4OC4zMDgtLjMwOS43My0uNDkxIDEuMjA3LS40OTEuOTY4IDAgMS43NTQuNzg2IDEuNzU0IDEuNzU0IDAgLjcxNi0uNDM1IDEuMzMzLTEuMDEgMS42MTRhMy4xMTEgMy4xMTEgMCAwIDEgLjA0Mi41MmMwIDIuNjk0LTMuMTMgNC44Ny03LjAwNCA0Ljg3LTMuODc0IDAtNy4wMDQtMi4xNzYtNy4wMDQtNC44NyAwLS4xODMuMDE1LS4zNjYuMDQzLS41MzRBMS43NDggMS43NDggMCAwIDEgNC4wMjggMTJjMC0uOTY4Ljc4Ni0xLjc1NCAxLjc1NC0xLjc1NC40NjMgMCAuODk4LjE5NiAxLjIwNy40OSAxLjIwNy0uODgzIDIuODc4LTEuNDMgNC43NDQtMS40ODdsLjg4NS00LjE4MmEuMzQyLjM0MiAwIDAgMSAuMTQtLjE5Ny4zNS4zNSAwIDAgMSAuMjM4LS4wNDJsMi45MDYuNjE3YTEuMjE0IDEuMjE0IDAgMCAxIDEuMTA4LS43MDF6TTkuMjUgMTJDOC41NjEgMTIgOCAxMi41NjIgOCAxMy4yNWMwIC42ODcuNTYxIDEuMjQ4IDEuMjUgMS4yNDguNjg3IDAgMS4yNDgtLjU2MSAxLjI0OC0xLjI0OSAwLS42ODgtLjU2MS0xLjI0OS0xLjI0OS0xLjI0OXptNS41IDBjLS42ODcgMC0xLjI0OC41NjEtMS4yNDggMS4yNSAwIC42ODcuNTYxIDEuMjQ4IDEuMjQ5IDEuMjQ4LjY4OCAwIDEuMjQ5LS41NjEgMS4yNDktMS4yNDkgMC0uNjg3LS41NjItMS4yNDktMS4yNS0xLjI0OXptLTUuNDY2IDMuOTlhLjMyNy4zMjcgMCAwIDAtLjIzMS4wOTQuMzMuMzMgMCAwIDAgMCAuNDYzYy44NDIuODQyIDIuNDg0LjkxMyAyLjk2MS45MTMuNDc3IDAgMi4xMDUtLjA1NiAyLjk2MS0uOTEzYS4zNjEuMzYxIDAgMCAwIC4wMjktLjQ2My4zMy4zMyAwIDAgMC0uNDY0IDBjLS41NDcuNTMzLTEuNjg0LjczLTIuNTEyLjczLS44MjggMC0xLjk3OS0uMTk2LTIuNTEyLS43M2EuMzI2LjMyNiAwIDAgMC0uMjMyLS4wOTV6Ii8+CiAgPHRleHQgeD0iMzUiIHk9IjIwLjgiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjQyNjJCIj5SU0lfM0Q8L3RleHQ+Cjwvc3ZnPgo="></a></div>
+        <a class="guide" data-guide aria-label="Download contribution guidelines" data-zh-aria-label="下载贡献规范" href="CONTRIBUTING.md" download="CONTRIBUTING.md"><span data-zh="贡献规范">Guidelines</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+      </div>
+</div>
+</section>
+</section>
+<dialog id="proposalDialog" aria-labelledby="proposalTitle" aria-describedby="proposalHint">
+  <div class="draftHead"><h2 id="proposalTitle" tabindex="-1" autofocus></h2>
+    <button type="button" id="closeDraft" aria-label="Close" data-zh-aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+  </div>
+  <p id="proposalHint" data-zh="可直接编辑并导出 Markdown。草稿仅保留在当前页面，请勿填写敏感信息。">Edit and export a Markdown draft. It stays in this tab. Leave out private information.</p>
+  <label class="sampleOption"><input type="checkbox" id="draftSample" autocomplete="off"><span><span data-zh="使用示例任务">Use the example task</span> · <b id="sampleName"></b></span></label>
+  <textarea id="draftText" rows="11" aria-labelledby="proposalTitle" autocomplete="off" spellcheck="false"></textarea>
+  <div class="draftActions">
+    <button type="button" id="draftCopy" data-zh="复制草稿">Copy draft</button>
+    <button type="button" id="draftSave" data-zh="下载 Markdown">Download Markdown</button>
+    <a id="issueLink" target="_blank" rel="noopener noreferrer" hidden data-zh="打开 GitHub 表单 ↗">Open GitHub form ↗</a>
+  </div>
+  <p id="draftStatus" role="status"></p>
+</dialog>
+
+<footer><div class="footerIdentity"><a class="brand-link" href="#overview"><img width="26" height="26" src="assets/mark.svg" alt=""><span class="teamCredit" lang="en">RSI-3D <span>Team</span></span></a></div><div class="footerLinks"><a href="results.csv" download="RSI-3D-Bench-results.csv" data-zh="评测数据 CSV">Results CSV</a><a href="credits.txt" download="RSI-3D-credits.txt" data-zh="署名与许可">Credits</a><a href="#overview" data-zh="回到顶部 ↑">Back to top ↑</a></div>
+<div class="dataSources">
+  <b data-zh="数据来源">Datasets</b>
+  <a href="https://jonbarron.info/mipnerf360/" target="_blank" rel="noopener noreferrer">Mip-NeRF 360 <cite>Barron et al.</cite></a>
+  <a href="https://www.tanksandtemples.org/" target="_blank" rel="noopener noreferrer">Tanks and Temples <cite>Knapitsch et al.</cite></a>
+  <a href="https://neural-3d-video.github.io/" target="_blank" rel="noopener noreferrer">Neural 3D Video <cite>Li et al.</cite></a>
+  <a href="https://dl3dv-10k.github.io/DL3DV-10K/" target="_blank" rel="noopener noreferrer">DL3DV-10K <cite>Ling et al.</cite></a>
+</div>
+</footer>
+</main>
+<script src="assets/records.js"></script>
+<script src="assets/bench.js"></script>
+</body></html>

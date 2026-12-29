@@ -1,0 +1,152 @@
+﻿dataset,method,size_MB,psnr,ssim,lpips,source,setting,reference
+All 13 scenes,Agentic GS Light,0.39126315384615384,27.0123637691814,0.7568148769837102,0.34059403857327764,"Development, seed 0",0.4,
+All 13 scenes,Agentic GS Light,0.48814207692307693,27.292950308962773,0.7689064067082467,0.3258780287069034,"Development, seed 0",0.5,
+All 13 scenes,Agentic GS Light,0.6904398461538461,27.72045853498341,0.7869575687879901,0.3029380609125884,"Development, seed 0",0.707107,
+All 13 scenes,Agentic GS Light,0.974967923076923,28.079935568594376,0.803916898476974,0.2806441016926047,"Development, seed 0",1.0,
+All 13 scenes,Agentic GS Light,1.3868221538461538,28.416653161245044,0.8201994955306577,0.25848492179471766,"Development, seed 0",1.414214,
+All 13 scenes,Agentic GS Light,1.9509204615384617,28.700332130922874,0.8334464751402078,0.2384826637222481,"Development, seed 0",2.0,
+All 13 scenes,Agentic GS Light,2.7598655384615385,28.92382520165875,0.844968112378164,0.21928903781461587,"Development, seed 0",2.828427,
+All 13 scenes,Agentic GS Light,3.8423336153846153,29.10425229187484,0.854419331897075,0.20174794096337856,"Development, seed 0",4.0,
+All 13 scenes,Agentic GS Light,5.499609384615384,29.208174984530274,0.8607836377934478,0.18768140076913425,"Development, seed 0",5.656854,
+All 13 scenes,Agentic GS Light,7.814319384615384,29.263026203967705,0.8644525862933061,0.17775112733066542,"Development, seed 0",8.0,
+All 13 scenes,Agentic GS Light,9.546157923076922,29.248466630180577,0.8647710648420724,0.17628569763029403,"Development, seed 0",10.0,
+All 13 scenes,KISS-GS,0.494811,25.002861538461538,0.7125297692307693,0.39508046153846155,Official per-scene results,XXS,https://fraunhoferhhi.github.io/KISS-GS/#results
+All 13 scenes,KISS-GS,1.0064887692307694,25.929692307692306,0.7452589230769231,0.35449853846153845,Official per-scene results,XS,https://fraunhoferhhi.github.io/KISS-GS/#results
+All 13 scenes,KISS-GS,1.9440466153846154,26.6896,0.7870815384615385,0.3025452307692308,Official per-scene results,S,https://fraunhoferhhi.github.io/KISS-GS/#results
+All 13 scenes,KISS-GS,3.814658,27.28593076923077,0.8147228461538462,0.261582,Official per-scene results,M,https://fraunhoferhhi.github.io/KISS-GS/#results
+All 13 scenes,KISS-GS,7.538228307692308,27.593946153846154,0.8327906153846154,0.2282573076923077,Official per-scene results,L,https://fraunhoferhhi.github.io/KISS-GS/#results
+All 13 scenes,KISS-GS,13.396101615384616,27.73959230769231,0.8431209230769231,0.20281807692307693,Official per-scene results,XL,https://fraunhoferhhi.github.io/KISS-GS/#results
+All 13 scenes,KISS-GS,23.86241830769231,27.779484615384614,0.8454233846153846,0.19266192307692306,Official per-scene results,XXL,https://fraunhoferhhi.github.io/KISS-GS/#results
+All 13 scenes,SplatTok,3.4699799630769235,27.624615384615385,0.8224615384615385,0.2431538461538461,"Published means, weighted 9/2/2",256/6,https://arxiv.org/html/2611.32202v1#S5.T4
+All 13 scenes,SplatTok,5.006547101538461,27.783846153846152,0.8293846153846154,0.2369230769230769,"Published means, weighted 9/2/2",256/8,https://arxiv.org/html/2611.32202v1#S5.T4
+All 13 scenes,SplatTok,6.386634436923076,27.774615384615387,0.832076923076923,0.22353846153846152,"Published means, weighted 9/2/2",128/6,https://arxiv.org/html/2611.32202v1#S5.T4
+All 13 scenes,SplatTok,9.333132996923078,27.92538461538462,0.8392307692307692,0.21576923076923077,"Published means, weighted 9/2/2",128/8,https://arxiv.org/html/2611.32202v1#S5.T4
+All 13 scenes,COSA-GS,1.4285799424,26.801315384615386,0.7832923076923077,0.30933846153846156,"Published, reaggregated",0.008,https://arxiv.org/html/2609.30245v1#A1.T3
+All 13 scenes,COSA-GS,2.5002810761846153,27.30713846153846,0.8098615384615385,0.27353846153846156,"Published, reaggregated",0.004,https://arxiv.org/html/2609.30245v1#A1.T3
+All 13 scenes,COSA-GS,4.154304858584616,27.653176923076924,0.8264461538461538,0.24484615384615385,"Published, reaggregated",0.002,https://arxiv.org/html/2609.30245v1#A1.T3
+All 13 scenes,COSA-GS,6.299610694892308,27.838223076923075,0.8338,0.22931538461538462,"Published, reaggregated",0.001,https://arxiv.org/html/2609.30245v1#A1.T3
+All 13 scenes,SpeedyGS,1.6523076923076923,26.279230769230768,0.7968615384615385,0.2981846153846154,"Published, reaggregated",0.0002,https://arxiv.org/html/2607.12656v1#A6.T7 https://arxiv.org/html/2607.12656v1#A6.T8 https://arxiv.org/html/2607.12656v1#A6.T9
+All 13 scenes,SpeedyGS,2.6192307692307693,26.72153846153846,0.8160153846153846,0.26466153846153845,"Published, reaggregated",0.0001,https://arxiv.org/html/2607.12656v1#A6.T7 https://arxiv.org/html/2607.12656v1#A6.T8 https://arxiv.org/html/2607.12656v1#A6.T9
+All 13 scenes,SpeedyGS,3.873076923076923,27.00076923076923,0.8268307692307693,0.2431846153846154,"Published, reaggregated",5e-05,https://arxiv.org/html/2607.12656v1#A6.T7 https://arxiv.org/html/2607.12656v1#A6.T8 https://arxiv.org/html/2607.12656v1#A6.T9
+All 13 scenes,SpeedyGS,5.272307692307693,27.14076923076923,0.8324153846153846,0.23096153846153847,"Published, reaggregated",2.5e-05,https://arxiv.org/html/2607.12656v1#A6.T7 https://arxiv.org/html/2607.12656v1#A6.T8 https://arxiv.org/html/2607.12656v1#A6.T9
+All 13 scenes,HAC++,7.356970535384615,27.47153846153846,0.8259230769230769,0.2453076923076923,"Published, reaggregated",0.004,https://arxiv.org/html/2501.12255v4#S0.T4 https://arxiv.org/html/2501.12255v4#S0.T3 https://arxiv.org/html/2501.12255v4#S0.T2
+All 13 scenes,HAC++,8.276491027692307,27.53923076923077,0.8276153846153846,0.24107692307692308,"Published, reaggregated",0.003,https://arxiv.org/html/2501.12255v4#S0.T4 https://arxiv.org/html/2501.12255v4#S0.T3 https://arxiv.org/html/2501.12255v4#S0.T2
+All 13 scenes,HAC++,9.867906756923077,27.606923076923078,0.8301538461538461,0.23507692307692307,"Published, reaggregated",0.002,https://arxiv.org/html/2501.12255v4#S0.T4 https://arxiv.org/html/2501.12255v4#S0.T3 https://arxiv.org/html/2501.12255v4#S0.T2
+All 13 scenes,HAC++,12.93700804923077,27.655384615384616,0.8324615384615385,0.2286153846153846,"Published, reaggregated",0.001,https://arxiv.org/html/2501.12255v4#S0.T4 https://arxiv.org/html/2501.12255v4#S0.T3 https://arxiv.org/html/2501.12255v4#S0.T2
+All 13 scenes,PCGS,10.766455729230769,27.703846153846154,0.8307461538461538,0.23453076923076924,"Published, reaggregated",0.0004,https://arxiv.org/html/2503.08511v1#S2.T4 https://arxiv.org/html/2503.08511v1#S2.T1 https://arxiv.org/html/2503.08511v1#S2.T2
+Mip-NeRF 360,Agentic GS Light,0.39102322222222224,26.753714187284093,0.7129269996245675,0.36974609832510746,"Development, seed 0",0.4,
+Mip-NeRF 360,Agentic GS Light,0.4874975555555556,27.05154151087872,0.7268538009506255,0.3541828215542479,"Development, seed 0",0.5,
+Mip-NeRF 360,Agentic GS Light,0.6892515555555555,27.50805502050031,0.7480522994542825,0.3294989303984916,"Development, seed 0",0.707107,
+Mip-NeRF 360,Agentic GS Light,0.9734226666666667,27.923791451788233,0.7685143382383938,0.30498606517979404,"Development, seed 0",1.0,
+Mip-NeRF 360,Agentic GS Light,1.385491111111111,28.320144242247324,0.7885114521695291,0.28016447924089466,"Development, seed 0",1.414214,
+Mip-NeRF 360,Agentic GS Light,1.9482435555555555,28.65526990559176,0.8049595804740453,0.2574422986259454,"Development, seed 0",2.0,
+Mip-NeRF 360,Agentic GS Light,2.760623888888889,28.936589926664357,0.8195976395657274,0.23519451137491804,"Development, seed 0",2.828427,
+Mip-NeRF 360,Agentic GS Light,3.848002888888889,29.16871604343948,0.8316369160505276,0.21454855438896261,"Development, seed 0",4.0,
+Mip-NeRF 360,Agentic GS Light,5.501258555555555,29.31809037038188,0.839997648070315,0.19722318353955906,"Development, seed 0",5.656854,
+Mip-NeRF 360,Agentic GS Light,7.813277222222222,29.390377874285672,0.8451213510144506,0.1839985593072529,"Development, seed 0",8.0,
+Mip-NeRF 360,Agentic GS Light,9.532830333333333,29.381204679243048,0.845902682220765,0.1811259063903444,"Development, seed 0",10.0,
+Mip-NeRF 360,KISS-GS,0.4932755555555556,24.85342222222222,0.6684608888888889,0.42051355555555553,Official per-scene results,XXS,https://fraunhoferhhi.github.io/KISS-GS/#results
+Mip-NeRF 360,KISS-GS,1.000962,25.836077777777778,0.7040433333333334,0.3786922222222222,Official per-scene results,XS,https://fraunhoferhhi.github.io/KISS-GS/#results
+Mip-NeRF 360,KISS-GS,1.9343863333333333,26.69,0.7538093333333333,0.3221386666666667,Official per-scene results,S,https://fraunhoferhhi.github.io/KISS-GS/#results
+Mip-NeRF 360,KISS-GS,3.7957344444444443,27.363133333333334,0.7870208888888889,0.2775638888888889,Official per-scene results,M,https://fraunhoferhhi.github.io/KISS-GS/#results
+Mip-NeRF 360,KISS-GS,7.515699444444444,27.75111111111111,0.8091234444444444,0.23938022222222222,Official per-scene results,L,https://fraunhoferhhi.github.io/KISS-GS/#results
+Mip-NeRF 360,KISS-GS,13.381669111111112,27.94227777777778,0.8225643333333333,0.208432,Official per-scene results,XL,https://fraunhoferhhi.github.io/KISS-GS/#results
+Mip-NeRF 360,KISS-GS,23.907288444444443,27.969966666666668,0.8255478888888889,0.195789,Official per-scene results,XXL,https://fraunhoferhhi.github.io/KISS-GS/#results
+Mip-NeRF 360,SplatTok,4.23624704,27.76,0.802,0.243,Published,256/6,https://arxiv.org/html/2611.32202v1#S5.T4
+Mip-NeRF 360,SplatTok,6.1341696,27.93,0.81,0.236,Published,256/8,https://arxiv.org/html/2611.32202v1#S5.T4
+Mip-NeRF 360,SplatTok,7.82237696,27.93,0.813,0.222,Published,128/6,https://arxiv.org/html/2611.32202v1#S5.T4
+Mip-NeRF 360,SplatTok,11.41899264,28.09,0.82,0.215,Published,128/8,https://arxiv.org/html/2611.32202v1#S5.T4
+Mip-NeRF 360,COSA-GS,1.4347665408,26.6699,0.7457,0.3348,Published,0.008,https://arxiv.org/html/2609.30245v1#A1.T3
+Mip-NeRF 360,COSA-GS,2.6222788608,27.2716,0.7796,0.2924,Published,0.004,https://arxiv.org/html/2609.30245v1#A1.T3
+Mip-NeRF 360,COSA-GS,4.5318406144,27.7153,0.8013,0.2567,Published,0.002,https://arxiv.org/html/2609.30245v1#A1.T3
+Mip-NeRF 360,COSA-GS,7.0861717504,27.9336,0.8109,0.2373,Published,0.001,https://arxiv.org/html/2609.30245v1#A1.T3
+Mip-NeRF 360,COSA-GS,9.2213870592,28.0353,0.814,0.2299,Published,0.0006,https://arxiv.org/html/2609.30245v1#A1.T3
+Mip-NeRF 360,SpeedyGS,2.01,26.47,0.777,0.3002,Published,0.0002,https://arxiv.org/html/2607.12656v1#A6.T7
+Mip-NeRF 360,SpeedyGS,3.23,26.92,0.7981,0.2635,Published,0.0001,https://arxiv.org/html/2607.12656v1#A6.T7
+Mip-NeRF 360,SpeedyGS,4.8,27.19,0.8098,0.2403,Published,5e-05,https://arxiv.org/html/2607.12656v1#A6.T7
+Mip-NeRF 360,SpeedyGS,6.51,27.32,0.8155,0.2281,Published,2.5e-05,https://arxiv.org/html/2607.12656v1#A6.T7
+Mip-NeRF 360,HAC++,8.74512384,27.6,0.803,0.253,Published,0.004,https://arxiv.org/html/2501.12255v4#S0.T4
+Mip-NeRF 360,HAC++,9.8041856,27.65,0.805,0.249,Published,0.003,https://arxiv.org/html/2501.12255v4#S0.T4
+Mip-NeRF 360,HAC++,11.72307968,27.74,0.808,0.242,Published,0.002,https://arxiv.org/html/2501.12255v4#S0.T4
+Mip-NeRF 360,HAC++,15.44552448,27.8,0.81,0.234,Published,0.001,https://arxiv.org/html/2501.12255v4#S0.T4
+Mip-NeRF 360,HAC++,19.37768448,27.82,0.811,0.231,Published,0.0005,https://arxiv.org/html/2501.12255v4#S0.T4
+Mip-NeRF 360,PCGS,12.78214144,27.81,0.8079,0.2404,Published,0.0004,https://arxiv.org/html/2503.08511v1#S2.T4
+Mip-NeRF 360,PCGS,16.92401664,27.93,0.8103,0.2377,Published,0.00025,https://arxiv.org/html/2503.08511v1#S2.T4
+Mip-NeRF 360,PCGS,21.55872256,27.95,0.8109,0.2366,Published,0.0001,https://arxiv.org/html/2503.08511v1#S2.T4
+Mip-NeRF 360,PCGS,26.57091584,27.96,0.8111,0.2361,Published,2e-05,https://arxiv.org/html/2503.08511v1#S2.T4
+Tanks & Temples,Agentic GS Light,0.3918965,24.95152356906941,0.8091222002219998,0.2726223405671159,"Development, seed 0",0.4,
+Tanks & Temples,Agentic GS Light,0.489253,25.223949355514428,0.8213120668048137,0.25605746831646875,"Development, seed 0",0.5,
+Tanks & Temples,Agentic GS Light,0.693972,25.67989793890401,0.8383739059300799,0.23119438407746584,"Development, seed 0",0.707107,
+Tanks & Temples,Agentic GS Light,0.9830004999999999,25.976948642417007,0.8525064271923743,0.2080738390673344,"Development, seed 0",1.0,
+Tanks & Temples,Agentic GS Light,1.3932285,26.25570239832527,0.8654408466659094,0.18522553950989323,"Development, seed 0",1.414214,
+Tanks & Temples,Agentic GS Light,1.961549,26.465293725854472,0.8750683559398902,0.165859953377788,"Development, seed 0",2.0,
+Tanks & Temples,Agentic GS Light,2.7762135,26.595915166955244,0.8826366671802182,0.14802189209302397,"Development, seed 0",2.828427,
+Tanks & Temples,Agentic GS Light,3.85458,26.688714214061434,0.8887113102368618,0.131963398914147,"Development, seed 0",4.0,
+Tanks & Temples,Agentic GS Light,5.5018484999999995,26.69223581176055,0.8921311362401435,0.1216084226157124,"Development, seed 0",5.656854,
+Tanks & Temples,Agentic GS Light,7.8030095,26.70683637418245,0.8929912771931605,0.11843602773488353,"Development, seed 0",8.0,
+Tanks & Temples,Agentic GS Light,9.489612999999999,26.60086703771039,0.8909883132008345,0.12212812211241965,"Development, seed 0",10.0,
+Tanks & Temples,KISS-GS,0.4997925,22.4658,0.752309,0.3330705,Official per-scene results,XXS,https://fraunhoferhhi.github.io/KISS-GS/#results
+Tanks & Temples,KISS-GS,1.0251125,23.2933,0.7910535,0.2859675,Official per-scene results,XS,https://fraunhoferhhi.github.io/KISS-GS/#results
+Tanks & Temples,KISS-GS,1.9721695,23.9237,0.828263,0.2287225,Official per-scene results,S,https://fraunhoferhhi.github.io/KISS-GS/#results
+Tanks & Temples,KISS-GS,3.8048575,24.4804,0.85338,0.18329299999999998,Official per-scene results,M,https://fraunhoferhhi.github.io/KISS-GS/#results
+Tanks & Temples,KISS-GS,7.5151355,24.72355,0.86796,0.15112799999999998,Official per-scene results,L,https://fraunhoferhhi.github.io/KISS-GS/#results
+Tanks & Temples,KISS-GS,13.313142,24.8596,0.8741345,0.134093,Official per-scene results,XL,https://fraunhoferhhi.github.io/KISS-GS/#results
+Tanks & Temples,KISS-GS,24.0375995,24.8948,0.875829,0.1291315,Official per-scene results,XXL,https://fraunhoferhhi.github.io/KISS-GS/#results
+Tanks & Temples,SplatTok,2.2439526400000003,24.57,0.836,0.206,Published,256/6,https://arxiv.org/html/2611.32202v1#S5.T4
+Tanks & Temples,SplatTok,3.17718528,24.75,0.843,0.2,Published,256/8,https://arxiv.org/html/2611.32202v1#S5.T4
+Tanks & Temples,SplatTok,4.1313894399999995,24.67,0.847,0.183,Published,128/6,https://arxiv.org/html/2611.32202v1#S5.T4
+Tanks & Temples,SplatTok,5.9244544,24.77,0.854,0.177,Published,128/8,https://arxiv.org/html/2611.32202v1#S5.T4
+Tanks & Temples,COSA-GS,1.0697572352,23.5543,0.8127,0.2561,Published,0.016,https://arxiv.org/html/2609.30245v1#A1.T3
+Tanks & Temples,COSA-GS,1.7563648,24.0663,0.8347,0.2213,Published,0.008,https://arxiv.org/html/2609.30245v1#A1.T3
+Tanks & Temples,COSA-GS,2.7705475072,24.2998,0.8483,0.1959,Published,0.004,https://arxiv.org/html/2609.30245v1#A1.T3
+Tanks & Temples,COSA-GS,4.0471887872,24.4219,0.855,0.1799,Published,0.002,https://arxiv.org/html/2609.30245v1#A1.T3
+Tanks & Temples,COSA-GS,5.4323576832,24.578,0.8591,0.1715,Published,0.001,https://arxiv.org/html/2609.30245v1#A1.T3
+Tanks & Temples,SpeedyGS,0.99,22.7,0.7968,0.2739,Published,0.0002,https://arxiv.org/html/2607.12656v1#A6.T8
+Tanks & Temples,SpeedyGS,1.49,22.99,0.8158,0.2431,Published,0.0001,https://arxiv.org/html/2607.12656v1#A6.T8
+Tanks & Temples,SpeedyGS,2.12,23.26,0.8274,0.222,Published,5e-05,https://arxiv.org/html/2607.12656v1#A6.T8
+Tanks & Temples,SpeedyGS,2.9,23.39,0.8344,0.2084,Published,2.5e-05,https://arxiv.org/html/2607.12656v1#A6.T8
+Tanks & Temples,HAC++,5.43162368,24.22,0.849,0.19,Published,0.004,https://arxiv.org/html/2501.12255v4#S0.T3
+Tanks & Temples,HAC++,6.17611264,24.28,0.851,0.186,Published,0.003,https://arxiv.org/html/2501.12255v4#S0.T3
+Tanks & Temples,HAC++,7.25614592,24.33,0.853,0.181,Published,0.002,https://arxiv.org/html/2501.12255v4#S0.T3
+Tanks & Temples,HAC++,9.04921088,24.32,0.854,0.178,Published,0.001,https://arxiv.org/html/2501.12255v4#S0.T3
+Tanks & Temples,PCGS,5.94542592,24.5,0.8521,0.1857,Published,0.0008,https://arxiv.org/html/2503.08511v1#S2.T1
+Tanks & Temples,PCGS,7.88529152,24.58,0.8554,0.1823,Published,0.0004,https://arxiv.org/html/2503.08511v1#S2.T1
+Tanks & Temples,PCGS,10.34944512,24.59,0.8561,0.1813,Published,5e-05,https://arxiv.org/html/2503.08511v1#S2.T1
+Deep Blending,Agentic GS Light,0.3917095,30.237127087831247,0.9020030018615623,0.2773814676962053,"Development, seed 0",0.4,
+Deep Blending,Agentic GS Light,0.48993149999999996,30.44829085378936,0.9057374725209757,0.26832702128428776,"Development, seed 0",0.5,
+Deep Blending,Agentic GS Light,0.6922550000000001,30.716834946236766,0.9106149436475839,0.25515782506114637,"Development, seed 0",0.707107,
+Deep Blending,Agentic GS Light,0.973889,30.88557102039939,0.914638890835185,0.24367552862552266,"Development, seed 0",1.0,
+Deep Blending,Agentic GS Light,1.3864055,31.011894059654566,0.9175543395204853,0.23418629557174575,"Development, seed 0",1.414214,
+Deep Blending,Agentic GS Light,1.9523380000000001,31.13815054998129,0.9200156203382566,0.2257870170000703,"Development, seed 0",2.0,
+Deep Blending,Agentic GS Light,2.740105,31.194293973837027,0.9214666852320748,0.21898155251484802,"Development, seed 0",2.828427,
+Deep Blending,Agentic GS Light,3.8045755,31.229703487647363,0.9226482248667515,0.21392972259748194,"Development, seed 0",4.0,
+Deep Blending,Agentic GS Light,5.489949,31.229494920967763,0.9229730931008497,0.21081635645564445,"Development, seed 0",5.656854,
+Deep Blending,Agentic GS Light,7.830319,31.24613351732212,0.9229044541483016,0.2089527830318037,"Development, seed 0",8.0,
+Deep Blending,Agentic GS Light,9.662677,31.29874500186964,0.9234615382791935,0.20866233372794174,"Development, seed 0",10.0,
+Deep Blending,KISS-GS,0.496739,28.2124,0.8710605,0.3426415,Official per-scene results,XXS,https://fraunhoferhhi.github.io/KISS-GS/#results
+Deep Blending,KISS-GS,1.0127355,28.98735,0.8849345,0.314158,Official per-scene results,XS,https://fraunhoferhhi.github.io/KISS-GS/#results
+Deep Blending,KISS-GS,1.959395,29.453699999999998,0.895625,0.2881975,Official per-scene results,S,https://fraunhoferhhi.github.io/KISS-GS/#results
+Deep Blending,KISS-GS,3.9096145,29.74405,0.9007244999999999,0.26795250000000004,Official per-scene results,M,https://fraunhoferhhi.github.io/KISS-GS/#results
+Deep Blending,KISS-GS,7.662701,29.7571,0.9041235,0.2553335,Official per-scene results,L,https://fraunhoferhhi.github.io/KISS-GS/#results
+Deep Blending,KISS-GS,13.5440075,29.707500000000003,0.904612,0.2462805,Official per-scene results,XL,https://fraunhoferhhi.github.io/KISS-GS/#results
+Deep Blending,KISS-GS,23.4853215,29.807,0.9044575,0.24212050000000002,Official per-scene results,XXL,https://fraunhoferhhi.github.io/KISS-GS/#results
+Deep Blending,SplatTok,1.24780544,30.07,0.901,0.281,Published,256/6,https://arxiv.org/html/2611.32202v1#S5.T4
+Deep Blending,SplatTok,1.76160768,30.16,0.903,0.278,Published,256/8,https://arxiv.org/html/2611.32202v1#S5.T4
+Deep Blending,SplatTok,2.18103808,30.18,0.903,0.271,Published,128/6,https://arxiv.org/html/2611.32202v1#S5.T4
+Deep Blending,SplatTok,3.3554432000000003,30.34,0.911,0.258,Published,128/8,https://arxiv.org/html/2611.32202v1#S5.T4
+Deep Blending,COSA-GS,0.6786383872,29.6381,0.8915,0.3031,Published,0.016,https://arxiv.org/html/2609.30245v1#A1.T3
+Deep Blending,COSA-GS,1.0731126784,30.1275,0.9011,0.2827,Published,0.008,https://arxiv.org/html/2609.30245v1#A1.T3
+Deep Blending,COSA-GS,1.6810770432,30.4742,0.9076,0.2665,Published,0.004,https://arxiv.org/html/2609.30245v1#A1.T3
+Deep Blending,COSA-GS,2.5626148864,30.6049,0.911,0.2564,Published,0.002,https://arxiv.org/html/2609.30245v1#A1.T3
+Deep Blending,COSA-GS,3.6272340992,30.6693,0.9116,0.2514,Published,0.001,https://arxiv.org/html/2609.30245v1#A1.T3
+Deep Blending,SpeedyGS,0.7,29.01,0.8863,0.3136,Published,0.0002,https://arxiv.org/html/2607.12656v1#A6.T9
+Deep Blending,SpeedyGS,1.02,29.54,0.8967,0.2916,Published,0.0001,https://arxiv.org/html/2607.12656v1#A6.T9
+Deep Blending,SpeedyGS,1.47,29.89,0.9028,0.2772,Published,5e-05,https://arxiv.org/html/2607.12656v1#A6.T9
+Deep Blending,SpeedyGS,2.09,30.07,0.9066,0.2664,Published,2.5e-05,https://arxiv.org/html/2607.12656v1#A6.T9
+Deep Blending,HAC++,3.05135616,30.16,0.907,0.266,Published,0.004,https://arxiv.org/html/2501.12255v4#S0.T2
+Deep Blending,HAC++,3.50224384,30.28,0.909,0.262,Published,0.003,https://arxiv.org/html/2501.12255v4#S0.T2
+Deep Blending,HAC++,4.1418752,30.26,0.909,0.26,Published,0.002,https://arxiv.org/html/2501.12255v4#S0.T2
+Deep Blending,HAC++,5.53648128,30.34,0.911,0.254,Published,0.001,https://arxiv.org/html/2501.12255v4#S0.T2
+Deep Blending,PCGS,3.41835776,30.19,0.9068,0.2639,Published,0.0008,https://arxiv.org/html/2503.08511v1#S2.T2
+Deep Blending,PCGS,4.5613056,30.34,0.9091,0.2602,Published,0.0004,https://arxiv.org/html/2503.08511v1#S2.T2
+Deep Blending,PCGS,6.09222656,30.38,0.9097,0.2593,Published,5e-05,https://arxiv.org/html/2503.08511v1#S2.T2

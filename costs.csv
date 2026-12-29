@@ -1,0 +1,96 @@
+﻿Agent,Task,Price tier,Uncached input,Cache reads,Output incl. reasoning,Usage records,Uncached USD per M,Cache USD per M,Output USD per M,Estimated tier USD,Rate snapshot,Source
+GPT-6.2 Astra,FastGS training,standard,693153,60459520,396993,421,8,0.4,40,45.608752,2026-12-26,https://developers.openai.com/api/docs/models/gpt-6.2-astra
+GPT-6.2 Astra,FreeTimeGS training,standard,599074,89520512,487498,616,8,0.4,40,60.1007168,2026-12-26,https://developers.openai.com/api/docs/models/gpt-6.2-astra
+GPT-6.2 Astra,PERF-GS quality,standard,475087,64371968,237373,413,8,0.4,40,39.0444032,2026-12-26,https://developers.openai.com/api/docs/models/gpt-6.2-astra
+GPT-6.2 Astra,Scaffold rendering,standard,106671,21252992,131295,152,8,0.4,40,14.6063648,2026-12-26,https://developers.openai.com/api/docs/models/gpt-6.2-astra
+GPT-6.2 Astra,FastGS rendering,standard,122228,21919488,134499,145,8,0.4,40,15.1255792,2026-12-26,https://developers.openai.com/api/docs/models/gpt-6.2-astra
+GPT-6.2 Astra,OMG4 pruning,standard,123760,31328512,199084,260,8,0.4,40,21.4848448,2026-12-26,https://developers.openai.com/api/docs/models/gpt-6.2-astra
+GPT-6.2 Astra,tttLRM inference,standard,211631,44535936,250907,310,8,0.4,40,29.5437024,2026-12-26,https://developers.openai.com/api/docs/models/gpt-6.2-astra
+GPT-6.2 Astra,tttLRM memory,standard,172817,36132224,242473,277,8,0.4,40,25.5343456,2026-12-26,https://developers.openai.com/api/docs/models/gpt-6.2-astra
+GPT-6.3 Astra,FastGS training,standard,332694,85352960,177615,596,8,0.4,40,43.907336,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.3 Astra,FreeTimeGS training,standard,340054,79634688,193386,524,8,0.4,40,42.3097472,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.3 Astra,PERF-GS quality,standard,190549,30217984,41789,207,8,0.4,40,15.2831456,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.3 Astra,Scaffold rendering,standard,208166,37565312,107875,285,8,0.4,40,21.0064528,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.3 Astra,FastGS rendering,standard,222234,47106048,109069,366,8,0.4,40,24.9830512,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.3 Astra,OMG4 pruning,standard,209616,12175872,37270,162,8,0.4,40,8.0380768,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.3 Astra,tttLRM inference,standard,136467,11970304,49310,144,8,0.4,40,7.8522576,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.3 Astra,tttLRM memory,standard,109587,19500160,84038,203,8,0.4,40,12.03828,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,FastGS training,standard,855311,49754112,258636,298,2,0.1,10,9.2723932,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,FastGS training,long,152379,52853760,171797,154,4,0.2,15,13.757223,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,FreeTimeGS training,standard,542714,70983168,276266,410,2,0.1,10,10.9464048,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,FreeTimeGS training,long,133506,148285824,237358,419,4,0.2,15,33.7515588,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,PERF-GS quality,standard,239614,24646528,121988,173,2,0.1,10,4.1637608,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,PERF-GS quality,long,373947,60223488,129354,166,4,0.2,15,15.4807956,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,Scaffold rendering,standard,115514,24818304,160102,151,2,0.1,10,4.3138784,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,FastGS rendering,standard,127227,27971072,155977,166,2,0.1,10,4.6113312,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,FastGS rendering,long,2129,1093376,1890,4,4,0.2,15,0.2555412,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,OMG4 pruning,standard,405720,38846976,156296,236,2,0.1,10,6.2590976,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,OMG4 pruning,long,88389,24759936,33949,83,4,0.2,15,5.8147782,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,tttLRM inference,standard,115904,26352000,170027,163,2,0.1,10,4.567278,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,tttLRM inference,long,67713,70046464,120643,194,4,0.2,15,16.0897898,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,tttLRM memory,standard,129246,36344448,160730,211,2,0.1,10,5.5002368,2026-12-26,https://developers.openai.com/api/docs/pricing
+GPT-6.2 Sol,tttLRM memory,long,32304,24046464,36846,81,4,0.2,15,5.4911988,2026-12-26,https://developers.openai.com/api/docs/pricing
+Gemini 4 Neon,FastGS training,standard,2479243,54526810,567689,191,3,0.15,15,24.1320855,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-4-neon
+Gemini 4 Neon,FreeTimeGS training,standard,1808811,102377500,938526,375,3,0.15,15,34.860948,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-4-neon
+Gemini 4 Neon,PERF-GS quality,standard,1204835,71033170,335918,253,3,0.15,15,19.3082505,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-4-neon
+Gemini 4 Neon,Scaffold rendering,standard,548937,21164337,342735,89,3,0.15,15,9.96248655,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-4-neon
+Gemini 4 Neon,FastGS rendering,standard,647468,22363038,367409,102,3,0.15,15,10.8079947,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-4-neon
+Gemini 4 Neon,OMG4 pruning,standard,405982,12073323,242940,85,3,0.15,15,6.67304445,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-4-neon
+Gemini 4 Neon,tttLRM inference,standard,849967,33577756,450867,170,3,0.15,15,14.3495694,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-4-neon
+Gemini 4 Neon,tttLRM memory,standard,886876,27699000,272479,141,3,0.15,15,10.902663,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-4-neon
+DS 1214,FastGS training,peak,287545,117015296,215366,433,0.3,0.006,1.2,1.046794476,2026-12-27,https://api-docs.deepseek.com/quick_start/pricing/
+DS 1214,FreeTimeGS training,peak,478389,389975552,340493,859,0.3,0.006,1.2,2.891961612,2026-12-27,https://api-docs.deepseek.com/quick_start/pricing/
+DS 1214,PERF-GS quality,peak,372310,136919296,173071,401,0.3,0.006,1.2,1.140893976,2026-12-27,https://api-docs.deepseek.com/quick_start/pricing/
+DS 1214,Scaffold rendering,peak,269367,82026496,186432,284,0.3,0.006,1.2,0.796687476,2026-12-27,https://api-docs.deepseek.com/quick_start/pricing/
+DS 1214,FastGS rendering,peak,239138,88804352,241563,331,0.3,0.006,1.2,0.894443112,2026-12-27,https://api-docs.deepseek.com/quick_start/pricing/
+DS 1214,OMG4 pruning,peak,168172,56733440,171364,324,0.3,0.006,1.2,0.59648904,2026-12-27,https://api-docs.deepseek.com/quick_start/pricing/
+DS 1214,tttLRM inference,peak,185189,52434176,159248,275,0.3,0.006,1.2,0.561259356,2026-12-27,https://api-docs.deepseek.com/quick_start/pricing/
+DS 1214,tttLRM memory,peak,235610,80551040,217579,336,0.3,0.006,1.2,0.81508404,2026-12-27,https://api-docs.deepseek.com/quick_start/pricing/
+LongCat 2.5,FastGS training,standard,365416,38218880,178691,195,0.3,0.006,1.2,0.55336728,2026-12-26,https://longcat.com/platform/docs/api-pay-as-you-go
+LongCat 2.5,FreeTimeGS training,standard,511032,72231936,266486,282,0.3,0.006,1.2,0.906484416,2026-12-26,https://longcat.com/platform/docs/api-pay-as-you-go
+LongCat 2.5,PERF-GS quality,standard,205875,19695872,90428,184,0.3,0.006,1.2,0.288451332,2026-12-26,https://longcat.com/platform/docs/api-pay-as-you-go
+LongCat 2.5,Scaffold rendering,standard,186694,12621824,95336,135,0.3,0.006,1.2,0.246142344,2026-12-26,https://longcat.com/platform/docs/api-pay-as-you-go
+LongCat 2.5,FastGS rendering,standard,173543,15335168,86985,144,0.3,0.006,1.2,0.248455908,2026-12-26,https://longcat.com/platform/docs/api-pay-as-you-go
+LongCat 2.5,OMG4 pruning,standard,140001,7836800,85111,107,0.3,0.006,1.2,0.1911543,2026-12-26,https://longcat.com/platform/docs/api-pay-as-you-go
+LongCat 2.5,tttLRM inference,standard,251189,21102976,141519,155,0.3,0.006,1.2,0.371797356,2026-12-26,https://longcat.com/platform/docs/api-pay-as-you-go
+LongCat 2.5,tttLRM memory,standard,637335,26853376,121007,196,0.3,0.006,1.2,0.497529156,2026-12-26,https://longcat.com/platform/docs/api-pay-as-you-go
+Gemini Helium,FastGS training,standard,8458931,60965327,668627,242,1.5,0.075,7.5,22.275498525,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-helium
+Gemini Helium,FreeTimeGS training,standard,8348307,59895641,788090,260,1.5,0.075,7.5,22.925308575,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-helium
+Gemini Helium,PERF-GS quality,standard,9186840,47085482,348613,199,1.5,0.075,7.5,19.92626865,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-helium
+Gemini Helium,Scaffold rendering,standard,976119,38177823,458923,173,1.5,0.075,7.5,7.769437725,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-helium
+Gemini Helium,FastGS rendering,standard,2138161,38244068,514652,163,1.5,0.075,7.5,9.9354366,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-helium
+Gemini Helium,OMG4 pruning,standard,2921788,13375469,235058,92,1.5,0.075,7.5,7.148777175,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-helium
+Gemini Helium,tttLRM inference,standard,3196327,32799295,553571,170,1.5,0.075,7.5,11.406220125,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-helium
+Gemini Helium,tttLRM memory,standard,5519531,31938933,341322,144,1.5,0.075,7.5,13.234631475,2026-12-26,https://aistudio.google.com/docs/pricing#gemini-helium
+Kimi K3.2 Flash,FastGS training,standard,3268459,101860096,445120,322,0.3,0.006,1.2,2.125842276,2026-12-27,https://platform.kimi.ai/docs/pricing/chat
+Kimi K3.2 Flash,FreeTimeGS training,standard,10418362,119712256,518285,339,0.3,0.006,1.2,4.465724136,2026-12-27,https://platform.kimi.ai/docs/pricing/chat
+Kimi K3.2 Flash,PERF-GS quality,standard,584954,82206976,303409,287,0.3,0.006,1.2,1.032818856,2026-12-27,https://platform.kimi.ai/docs/pricing/chat
+Kimi K3.2 Flash,Scaffold rendering,standard,465525,42868736,322953,180,0.3,0.006,1.2,0.784413516,2026-12-27,https://platform.kimi.ai/docs/pricing/chat
+Kimi K3.2 Flash,FastGS rendering,standard,458955,45328640,303985,183,0.3,0.006,1.2,0.77444034,2026-12-27,https://platform.kimi.ai/docs/pricing/chat
+Kimi K3.2 Flash,OMG4 pruning,standard,1525228,19631360,190314,141,0.3,0.006,1.2,0.80373336,2026-12-27,https://platform.kimi.ai/docs/pricing/chat
+Kimi K3.2 Flash,tttLRM inference,standard,1856353,38264064,274899,202,0.3,0.006,1.2,1.116369084,2026-12-27,https://platform.kimi.ai/docs/pricing/chat
+Kimi K3.2 Flash,tttLRM memory,standard,1877792,35835648,291508,192,0.3,0.006,1.2,1.128161088,2026-12-27,https://platform.kimi.ai/docs/pricing/chat
+Gemini 4 Carbon,FastGS training,standard,1464656,63586146,663681,250,4,0.2,20,31.8494732,2026-12-27,https://aistudio.google.com/docs/pricing#gemini-4-carbon
+Gemini 4 Carbon,FreeTimeGS training,standard,1762589,94549333,722553,343,4,0.2,20,40.4112826,2026-12-27,https://aistudio.google.com/docs/pricing#gemini-4-carbon
+Gemini 4 Carbon,PERF-GS quality,standard,1429249,43316048,288006,171,4,0.2,20,20.1403256,2026-12-27,https://aistudio.google.com/docs/pricing#gemini-4-carbon
+Gemini 4 Carbon,Scaffold rendering,standard,642963,21356450,242579,100,4,0.2,20,11.694722,2026-12-27,https://aistudio.google.com/docs/pricing#gemini-4-carbon
+Gemini 4 Carbon,FastGS rendering,standard,471064,15090632,263808,72,4,0.2,20,10.1785424,2026-12-27,https://aistudio.google.com/docs/pricing#gemini-4-carbon
+Gemini 4 Carbon,OMG4 pruning,standard,385222,10165233,226513,75,4,0.2,20,8.1041946,2026-12-27,https://aistudio.google.com/docs/pricing#gemini-4-carbon
+Gemini 4 Carbon,tttLRM inference,standard,908138,27399256,267745,139,4,0.2,20,14.4673032,2026-12-27,https://aistudio.google.com/docs/pricing#gemini-4-carbon
+Gemini 4 Carbon,tttLRM memory,standard,512311,15419499,209357,99,4,0.2,20,9.3202838,2026-12-27,https://aistudio.google.com/docs/pricing#gemini-4-carbon
+GLM 5.4,FastGS training,standard,1154128,31910144,302940,475,1.4,0.26,4.4,11.24535264,2026-12-27,https://docs.z.ai/guides/overview/pricing
+GLM 5.4,FreeTimeGS training,standard,2365271,49721344,676102,746,1.4,0.26,4.4,19.21377764,2026-12-27,https://docs.z.ai/guides/overview/pricing
+GLM 5.4,PERF-GS quality,standard,801681,31907072,172773,480,1.4,0.26,4.4,10.17839332,2026-12-27,https://docs.z.ai/guides/overview/pricing
+GLM 5.4,Scaffold rendering,standard,629604,25636032,162841,371,1.4,0.26,4.4,8.26331432,2026-12-27,https://docs.z.ai/guides/overview/pricing
+GLM 5.4,FastGS rendering,standard,652796,29460800,165085,399,1.4,0.26,4.4,9.3000964,2026-12-27,https://docs.z.ai/guides/overview/pricing
+GLM 5.4,OMG4 pruning,standard,369189,9799040,180020,167,1.4,0.26,4.4,3.856703,2026-12-27,https://docs.z.ai/guides/overview/pricing
+GLM 5.4,tttLRM inference,standard,445259,14668992,99818,217,1.4,0.26,4.4,4.87649972,2026-12-27,https://docs.z.ai/guides/overview/pricing
+GLM 5.4,tttLRM memory,standard,447840,16333248,113298,242,1.4,0.26,4.4,5.37213168,2026-12-27,https://docs.z.ai/guides/overview/pricing
+Qwen4-Max,FastGS training,standard,186945,9552384,122551,105,1.5,0.075,4.5,1.5483258,2026-12-28,https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
+Qwen4-Max,FreeTimeGS training,standard,718106,79108352,144175,356,1.5,0.075,4.5,7.6590729,2026-12-28,https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
+Qwen4-Max,PERF-GS quality,standard,215597,15515648,57109,134,1.5,0.075,4.5,1.7440596,2026-12-28,https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
+Qwen4-Max,Scaffold rendering,standard,287896,34347008,108032,233,1.5,0.075,4.5,3.4940136,2026-12-28,https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
+Qwen4-Max,FastGS rendering,standard,209729,11090944,125925,106,1.5,0.075,4.5,1.7130768,2026-12-28,https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
+Qwen4-Max,OMG4 pruning,standard,193010,15572480,84242,155,1.5,0.075,4.5,1.83654,2026-12-28,https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
+Qwen4-Max,tttLRM inference,standard,212290,9333248,67134,102,1.5,0.075,4.5,1.3205316,2026-12-28,https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806
+Qwen4-Max,tttLRM memory,standard,325820,54431488,137422,301,1.5,0.075,4.5,5.1894906,2026-12-28,https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806

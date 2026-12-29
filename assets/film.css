@@ -1,0 +1,49 @@
+.heroMedia{min-width:0;align-self:center;position:relative}
+#benchFilm{margin:0 0 0 auto;width:95%;color:#c3d3ea;position:relative}
+.filmStage{position:relative;isolation:isolate;aspect-ratio:16/9;background:#101b2e;overflow:hidden;border-radius:12px;box-shadow:0 15px 42px -19px #000b,0 4px 10px #02081440}
+.filmStage:after{content:"";position:absolute;inset:0;border:1px solid #daeaff29;border-top-color:#daeaff5c;border-radius:inherit;pointer-events:none}
+#introFilm{display:block;width:100%;height:100%;object-fit:contain}
+#filmSurface{position:absolute;inset:0;width:100%;height:100%;padding:0;display:grid;place-items:center;cursor:pointer}
+#filmSurface svg{display:none}
+#benchFilm.needsPlay #filmSurface svg{display:block}
+.filmBar{display:flex;gap:15px;align-items:center;margin:0;padding:11px 0 0;border:0;color:#bdcde3;font:460 14px/1.3 var(--sans)}
+.filmBar button{color:#c6d8f5;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;min-height:34px;min-width:24px}
+.filmBar button:hover{color:#fff}
+.filmBar button:focus-visible{outline-offset:3px}
+.filmBar .pauseReel,#benchFilm.isPlaying .playReel{display:none}
+#benchFilm.isPlaying .pauseReel{display:block}
+/* Shared transport geometry for the film, synchronized comparison and trajectory. */
+#filmSeek{--played:#a7caff;--rail:#354860;--knob:#bcdaff;--halo:#b4d3ff26}
+#seek,#scrub{--played:var(--blue);--rail:#d6e1ef;--knob:var(--blue);--halo:#2454d31b}
+:is(#filmSeek,#seek,#scrub){
+ flex:1;min-width:40px;margin:0;height:30px;appearance:none;-webkit-appearance:none;cursor:pointer;background:none;--progress:0%;
+ --track-background:linear-gradient(90deg,var(--played) var(--progress),var(--rail) var(--progress))}
+:is(#filmSeek,#seek,#scrub)::-webkit-slider-runnable-track{height:3px;border-radius:6px;background:var(--track-background)}
+:is(#filmSeek,#seek,#scrub)::-moz-range-track{height:3px;border-radius:6px;background:var(--track-background)}
+:is(#filmSeek,#seek,#scrub)::-webkit-slider-thumb{appearance:none;width:11px;height:11px;background:var(--knob);border-radius:50%;margin-top:-4px}
+:is(#filmSeek,#seek,#scrub)::-moz-range-thumb{width:11px;height:11px;border:none;border-radius:50%;background:var(--knob)}
+:is(#filmSeek,#seek,#scrub):is(:hover,:focus-visible)::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--halo)}
+:is(#filmSeek,#seek,#scrub):is(:hover,:focus-visible)::-moz-range-thumb{box-shadow:0 0 0 4px var(--halo)}
+#filmSeek:focus-visible{outline-color:var(--mist)}
+.filmTiming{white-space:nowrap;color:#d0def3;font-variant-numeric:tabular-nums;letter-spacing:-.02em;font-size:13px}
+.filmDuration{color:#96abc6}
+#overview #benchFilm:is(:fullscreen,.largeFilm){position:fixed;inset:0;z-index:5000;width:100%;height:100%;margin:0;background:#060a12;display:flex;flex-flow:column;justify-content:center;align-items:center;overflow:hidden}
+#benchFilm:is(:fullscreen,.largeFilm) .filmStage:after{display:none}
+#benchFilm:is(:fullscreen,.largeFilm) .filmStage{box-shadow:none;width:min(100vw,calc((100dvh - 60px)*16/9));max-height:calc(100dvh - 60px);border-radius:0}
+#benchFilm:is(:fullscreen,.largeFilm) .filmBar{width:min(94vw,1200px);padding:10px 0}
+@media(max-width:1150px){
+ #benchFilm{width:98%}
+ .filmBar{gap:11px}
+}
+@media(max-width:980px){
+ .filmBar{font-size:13px;gap:9px}
+}
+@media(max-width:750px){
+ .heroMedia{width:100%;max-width:550px;justify-self:center;margin-top:28px}
+ #benchFilm{width:100%}
+ .filmStage{border-radius:9px}
+ .filmBar{padding-top:6px}
+}
+@media(max-width:369px){
+ .filmBar{gap:8px}
+}

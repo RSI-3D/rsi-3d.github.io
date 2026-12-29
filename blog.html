@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f1a">
+<meta name="author" content="RSI-3D Team">
+<meta name="description" content="Research notes on AI agents and 3D vision from the RSI-3D team and community.">
+<title>Blog · RSI-3D</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<style>@font-face{font-family:Inter;src:url(assets/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Newsreader;src:url(assets/fonts/news-roman.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(assets/fonts/news.woff2) format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
+:root{--ink:#132440;--muted:#495f7f;--line:#d9e3ef;--night:#090f1a;--blue:#2756cc;--reading:Newsreader,Georgia,"Noto Serif CJK SC","Songti SC",serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:white;color:var(--ink);font:425 16px/1.6 Inter,"PingFang SC","Noto Sans CJK SC",sans-serif;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{display:flex;align-items:center;padding:0;gap:8px;cursor:pointer;border:none;background:none}
+a:focus-visible,button:focus-visible{outline:2px solid #88b8ff;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1216px,88.4%);margin-inline:auto}
+#top,#mast{background:var(--night);color:white}
+#top{position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff24}
+.headrow,.actions,.brand-link,#nav,footer,footer nav{display:flex;align-items:center}
+.headrow{height:70px;gap:35px}
+.brand-link{gap:11px;font-size:21px;font-weight:665;letter-spacing:-.04em;white-space:nowrap}
+.teamCredit span{color:#b9d6ff;font-weight:455;letter-spacing:-.038em}
+#nav{margin-left:auto;gap:clamp(19px,2.15vw,29px);font-size:15px;font-weight:475;line-height:30px;color:#b9c8df;white-space:nowrap}
+#nav button svg{width:14px;flex:none}
+#top button[aria-expanded=true] svg{transform:rotate(180deg)}
+#nav a:hover,#top button:hover,#nav [aria-current]{color:white}
+#nav [aria-current]{position:relative}
+#nav [aria-current]:after{content:"";position:absolute;height:2px;inset:auto 0 -20px;background:#afceff}
+#trackNav,#caseNav{position:relative}
+#trackMenu,#caseMenu{position:absolute;top:43px;left:50%;transform:translateX(-50%);min-width:230px;padding:9px;background:#101d31;border:1px solid #30405b;border-radius:10px;box-shadow:0 12px 32px #0003}
+#nav div div a{display:block;padding:5px 14px;border-radius:5px}
+#nav div div a:hover{background:#ffffff12}
+.actions{gap:18px;color:#e2edff;font-size:15px}
+#language{border-left:1px solid #435064;padding-left:27px;line-height:25px}
+#language svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+#menu{display:none}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(300px,27vw,390px)}
+#pages{position:absolute;z-index:-1;right:-4.5%;width:63%;height:100%;pointer-events:none}
+.title{width:44%;padding:35px 0}
+h1,#empty p,#entries h2{font:465 clamp(78px,7.6vw,112px)/1.04 var(--reading);letter-spacing:-.05em;text-wrap:balance}
+h1:lang(zh){font-size:clamp(58px,6.2vw,82px);letter-spacing:.035em;line-height:1.4}
+.title p{max-width:27em;font-size:clamp(17px,1.45vw,21px);line-height:1.58;color:#c1d2ea;text-wrap:pretty}
+.title p:lang(zh){max-width:18em;margin-top:12px;line-height:1.8}
+main{flex:1}
+#index{padding-block:clamp(35px,5vw,68px) 65px}
+.rule{display:flex;align-items:center;gap:20px;color:#496384;font-size:15px;font-weight:530}
+.rule:after{content:"";height:1px;background:var(--line);flex:auto}
+#empty p{font-size:clamp(30px,3.1vw,45px);line-height:1.23;margin-top:32px;letter-spacing:-.035em}
+#empty p:lang(zh){font-size:clamp(24px,2.2vw,34px);letter-spacing:.01em;line-height:1.5}
+#empty>a{color:var(--blue);display:inline-block;margin-top:15px;font-size:16px}
+footer{justify-content:space-between;gap:20px;padding:26px 0 35px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;flex-wrap:wrap}
+footer nav{gap:27px}
+footer a:hover,main a:hover{text-decoration:underline;text-underline-offset:4px}
+#entries section{display:grid;grid-template-columns:21% 1fr;gap:20px;padding:35px 0;border-bottom:1px solid var(--line)}
+#entries section:first-child{padding-top:0}
+#entries section:last-child{border:0}
+.by{font-size:15px;color:var(--muted);line-height:1.6}
+#entries h2{font-size:clamp(29px,3vw,42px);letter-spacing:-.03em;line-height:1.2}
+#entries h2:lang(zh){font-size:clamp(24px,2.4vw,33px);letter-spacing:.01em;line-height:1.4}
+#entries p{max-width:70ch;font-size:17px;color:var(--muted);margin-top:10px}
+#article{max-width:750px;padding-block:55px 100px;font-size:18px;line-height:1.78;overflow-wrap:anywhere}
+#article h1{font-size:clamp(38px,4.4vw,62px);line-height:1.17;margin:30px 0 15px;letter-spacing:-.035em}
+#article h1:lang(zh){font-size:clamp(31px,3.2vw,48px);letter-spacing:0;line-height:1.45}
+#article p,#article figure,#article pre{margin-top:1.3em}
+#article h2,#article h3{margin-top:1.7em;line-height:1.4}
+#article a,#entries p a{color:var(--blue)}
+#article img{display:block;max-width:100%;height:auto;margin:auto}
+#article code,#entries code{font-size:.9em;background:#f3f6fb;border-radius:4px;padding:.12em .25em}
+#article pre{overflow:auto;padding:18px;background:#f3f6fb;border-radius:8px}
+#article pre code{padding:0}
+@media (min-width:1020px) and (max-width:1150px){.wrap{width:92%}.headrow{gap:23px}#nav{font-size:14px}#language{padding-left:18px}}
+@media(max-width:1019px){
+ .headrow{height:62px;justify-content:space-between}.brand-link{font-size:18px;gap:8px}.brand-link img{width:31px;height:31px}
+ #menu{display:flex}#nav{display:none}#language{border:0;padding:0}
+ #top.expanded #nav{display:grid;position:absolute;inset:100% 0 auto;background:var(--night);gap:6px;padding:12px 5.8% 20px;max-height:calc(100svh - 64px);overflow:auto;box-shadow:0 9px 20px #0002}
+ #nav [aria-current]:after{display:none}
+ #trackMenu,#caseMenu{position:static;transform:none;border:0;box-shadow:none;margin:8px 0;font-size:14px}
+}
+@media(max-width:700px){
+ .wrap{width:90%}.hero{display:block;min-height:0;padding-bottom:min(51vw,240px)}
+ .title{width:100%;padding:37px 0 0}.title h1{font-size:66px}.title h1:lang(zh){font-size:48px}
+ .title p{font-size:16px;max-width:26em}.title p:lang(zh){max-width:none;margin-top:7px}
+ #pages{inset:auto -3% 0;width:106%;height:min(51vw,240px)}
+ #entries section{grid-template-columns:1fr;gap:10px}#entries time{margin-right:10px}#entries .by br{display:none}
+ footer,footer nav{gap:10px 20px;font-size:14px}footer{padding-block:22px}
+ #index,#article{padding-block:32px 58px}#empty p{margin-top:22px}
+ .headrow{gap:8px}.brand-link{font-size:16px}.actions{gap:12px;font-size:14px}
+}
+
+/* Article figures */
+#article{max-width:785px}
+#article .back{font-size:16px}
+#article h1{letter-spacing:-.028em}
+#article h1:lang(zh){font-size:clamp(32px,3.2vw,45px);letter-spacing:0}
+#article p{line-height:1.84;color:#1c324d;text-wrap:pretty}
+#article h2,#article h3{text-align:left;text-wrap:balance;letter-spacing:-.012em}
+#article h2:lang(zh),#article h3:lang(zh){letter-spacing:.006em}
+#article h2{font-family:var(--reading);font-weight:580;font-size:clamp(29px,3.2vw,39px);line-height:1.24}
+#article h2:lang(zh){font-size:clamp(24px,2.4vw,31px);line-height:1.48}
+#article h3{font-size:1.19em;font-weight:650}
+#story>div:not(.by)>p:first-child{font-size:1.12em;line-height:1.74;color:#142948;margin-top:1.75em}
+#article #story strong{font-weight:680;color:#0d2241}
+#article #story figure{width:min(1160px,92vw);position:relative;left:50%;transform:translateX(-50%);margin:44px 0;box-sizing:border-box;max-width:none}
+#article #story figure[data-id="research"]{width:min(1050px,92vw)}
+#article #story figure[data-id="garden"]{width:min(960px,92vw)}
+#article #story figure>img,#article #story picture img{display:block;width:100%;height:auto;margin:0}
+#article #story figure.enlarge{cursor:zoom-in}
+#article #story .embed{position:absolute;top:0;left:0;width:100%;overflow:hidden;visibility:hidden}
+#article #story figure.ready .embed{position:relative;visibility:visible}
+#article figure.ready>img{display:none!important}
+#article iframe{display:block;width:100%;border:0;background:white;overflow:hidden}
+#article #story li{margin-block:.26em}
+#article #story li::marker{color:var(--blue)}
+#article #story .articleLinks{margin-top:2.1em;border-top:1px solid #d9e3ef;padding-top:1.2em;font-size:16px}
+#zoomAll{width:100vw;height:100dvh;max-width:none;max-height:none;background:white;border:0;padding:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+#zoomAll::backdrop{background:#fff}
+#zoomAll>section{width:max-content;min-width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#zoomAll img{width:min(2090px,max(1140px,99vw));height:auto;display:block}
+#zoomAll button{position:fixed;right:10px;top:10px;width:42px;height:42px;background:#0d203ee6;color:white;border-radius:50%;display:grid;place-items:center;z-index:6;font-size:27px;padding-bottom:3px}
+body:has(#zoomAll[open]){overflow:hidden}
+@media(max-width:700px){
+ #article{font-size:17px}
+ #article #story figure{width:94vw;margin-block:28px}
+ #article h2{margin-top:1.55em}
+ #article p{line-height:1.76}
+ #article #story .by{font-size:14px}
+ #article #story>div:not(.by)>p:first-child{font-size:1.055em}
+ #article #story .articleLinks a{display:block}
+ #article #story .articleLinks{font-size:0;border-top:0}
+ #article #story .articleLinks a{font-size:16px}
+}
+@media print {
+ #top,footer,#article .back,.embed{display:none!important}
+ #article #story figure{width:100%!important;left:auto;transform:none;break-inside:avoid}
+ #article #story figure.ready>img{display:block!important}
+}
+</style>
+<style id="projectLinks">
+header a.repoLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ flex:none;min-height:36px;font:500 15px/1.25 Inter,Arial,sans-serif;letter-spacing:-.015em;
+ text-decoration:none;color:#d9e5fa;white-space:nowrap}
+header a.repoLink svg{width:21px;height:21px;fill:currentColor;stroke:none}
+header a.repoLink:hover{color:white}
+#top.onPaper .repoLink{color:#314560}
+#top.onPaper .repoLink:hover{color:#2454d3}
+#top .headrow .actions{gap:20px}
+.navbar .repoTools{display:flex;align-items:center;gap:20px}
+#contribute .communityLinks{display:flex;align-items:center;gap:8px}
+#contribute a.chatLink{display:inline-flex;align-items:center;border-radius:8px}
+#contribute .chatLink img{display:block;width:108px;height:auto}
+#contribute .chatLink:hover{box-shadow:0 0 0 2px #5865f253}
+@media(max-width:1199px){header a.repoLink span{display:none}}
+@media(max-width:1019px){
+ #top .headrow .actions,.navbar .repoTools{gap:13px}
+ .navbar .repoTools #lang{padding-left:12px}
+}
+@media(max-width:925px){
+ #top .head>.repoLink{margin-left:auto}
+ #top .head #language{margin-left:0}
+}
+@media(max-width:820px){.navbar .repoTools #lang{padding-left:0}}
+@media(max-width:750px){
+ #contribute .inviteLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contribute .inviteLinks button{justify-content:center}
+ #contribute .communityLinks{grid-column:1/-1;grid-row:2}
+ #contribute .inviteLinks .guide{grid-column:2;grid-row:2;justify-self:end;width:max-content;margin:0}
+}
+@media(max-width:399px){
+ #contribute .chatLink img{width:86px}
+ #contribute .communityLinks{gap:5px}
+}
+@media(max-width:460px){
+ #top .headrow .actions,.navbar .repoTools{gap:10px}
+ #top .headrow,.navbar{column-gap:7px}
+ header a.repoLink svg{width:19px;height:19px}
+ #top .head #language svg{display:none}
+}
+@media(max-width:370px){
+ #top .headrow #language svg,.navbar .repoTools #lang svg{display:none}
+ #top .headrow .brand-link,.navbar .brand{font-size:15px;gap:5px}
+ .navbar .brand svg{width:25px;height:25px}
+ #top .head .brand{font-size:14px;gap:5px}
+ #top .head #parentProject{gap:5px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="wrap headrow">
+<a class="brand-link" href="index.html#overview" data-home="overview" aria-label="RSI-3D Team"><img width="34" height="34" alt="" src="assets/mark.svg"><span class="teamCredit" lang="en">RSI-3D <span>Team</span></span></a>
+<nav id="nav" aria-label="Main" data-zh-aria-label="主页导航">
+<a href="index.html#news" data-home="news" data-zh="项目动态">News</a>
+<div id="trackNav">
+<button type="button" id="trackMenuToggle" aria-expanded="false" aria-controls="trackMenu">
+<span>RSI-3D Bench</span>
+<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>
+</button>
+<div id="trackMenu" hidden>
+<a href="index.html#bench" data-home="bench" data-zh="评测概览">Overview</a>
+<a href="index.html#findings" data-home="findings" data-zh="核心发现">Key findings</a>
+<a href="index.html#frontier" data-home="frontier" data-zh="成本与性能">Cost vs. performance</a>
+<a href="index.html#gallery" data-home="gallery" data-zh="高斯泼溅赛道">Gaussian Splatting Track</a>
+<a href="index.html#results" data-home="results" data-zh="排行榜">Leaderboard</a>
+<a href="index.html#record" data-home="record" data-zh="优化轨迹">Optimization trajectories</a>
+<a href="index.html#method" data-home="method" data-zh="评测协议">Evaluation protocol</a>
+</div>
+</div>
+<div id="caseNav">
+<button type="button" id="caseMenuToggle" aria-expanded="false" aria-controls="caseMenu">
+<span data-zh="开放研究">Open Research</span>
+<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>
+</button>
+<div id="caseMenu" hidden>
+<a href="index.html#research-projects" data-home="research-projects" data-zh="研究项目">Research Projects</a>
+<a href="index.html#open-problems" data-home="open-problems" data-zh="开放问题">Open Problems</a>
+<a href="index.html#research-contributors" data-home="research-contributors" data-zh="贡献者">Contributors</a>
+</div>
+</div>
+<a id="blogLink" href="blog.html" data-zh="博客">Blog</a>
+<a href="index.html#contribute" data-home="contribute" data-zh="参与研究">Contribute</a>
+</nav>
+<div class="actions">
+<a class="repoLink" href="https://github.com/RSI-3D/RSI-3D" aria-label="GitHub" title="RSI-3D on GitHub" target="_blank" rel="noopener noreferrer"><!-- Mark GitHub, Octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+<path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+</svg><span>GitHub</span></a>
+<button type="button" id="language" lang="zh-CN" aria-label="切换到中文"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9.7"/><path d="M2 12h20"/></svg><span>中文</span></button>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle menu" data-zh-aria-label="开关目录"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 16h18"/></svg></button>
+</div>
+</div>
+</header>
+<main>
+  <section id="mast">
+    <div class="wrap hero">
+      <canvas id="pages" aria-hidden="true"></canvas>
+      <div class="title"><h1 data-zh="博客">Blog</h1>
+      <p data-zh="记录三维视觉研究中的实验、方法与开放问题。">Notes on experiments, methods and open questions in 3D vision.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="index">
+    <div id="entries"></div>
+    <div id="empty" hidden>
+      <div class="rule"><span data-zh="文章">Posts</span></div>
+      <p data-zh="首篇文章将在这里发布。">Our first post will appear here.</p>
+      <a href="index.html#news" data-home="news" data-zh="查看项目动态 →">Read project news →</a>
+    </div>
+  </section>
+  <article class="wrap" id="article" hidden>
+    <a class="back" href="#blog" data-zh="← 全部文章">← All posts</a>
+    <div id="story"></div>
+  </article>
+</main>
+<footer class="wrap">
+  <span>RSI-3D Team</span>
+  <nav><a data-home="bench" href="index.html#bench">RSI-3D Bench ↗</a><a data-home="open-research" href="index.html#open-research" data-zh="开放研究 ↗">Open Research ↗</a></nav>
+</footer>
+<dialog id="zoomAll" aria-label="RSI-3D">
+  <button type="button" aria-label="Close">×</button>
+  <section><img alt=""></section>
+</dialog>
+<script id="blogFigures" type="application/json">{"article":"2026-12-30-why-rsi-3d","url":"assets/blog/figures-95ef3e5fd7555808.json"}</script>
+<script id="posts" type="application/json">[{"id":"2026-12-30-why-rsi-3d","date":"2026-12-30","en":{"title":"Why we started RSI-3D","author":"RSI-3D Team","summary":"\u003cstrong>RSI-3D is an open research initiative for 3D vision.\u003c/strong> We want to work with researchers around the world to explore how AI agents can conduct scientific research autonomously, what it would take to achieve recursive self-improvement (RSI), and how these capabilities can advance 3D vision.","body":"\u003cp>\u003cstrong>RSI-3D is an open research initiative for 3D vision.\u003c/strong> We want to work with researchers around the world to explore how AI agents can conduct scientific research autonomously, what it would take to achieve recursive self-improvement (RSI), and how these capabilities can advance 3D vision.\u003c/p>\n\u003cp>We envision researchers choosing the questions worth pursuing and deciding what evidence would support an answer. AI agents propose hypotheses, modify algorithms and run experiments on their own. An idea one team has tested, even an experiment that fell short, can help another team decide where to look next.\u003c/p>\n\u003cp>We want that collaboration to continue across teams and models. We are starting with two connected efforts.\u003c/p>\n\u003cp>\u003cstrong>RSI-3D Bench\u003c/strong> is a benchmark our team will build and maintain over time. We use real research problems to evaluate how well agents identify bottlenecks, form hypotheses, improve algorithms and transfer those improvements to unseen data. Our first track focuses on Gaussian Splatting. We plan to expand to a broader range of problems in 3D reconstruction, understanding and generation.\u003c/p>\n\u003cp>\u003cstrong>RSI-3D Open Research\u003c/strong> is an invitation to build that research record together. We welcome new scientific questions, algorithms, experimental histories and accounts of what worked and what failed. Our first project, \u003cstrong>Agentic GS\u003c/strong>, began with a submission to the benchmark and explored how ideas from several agents could inform a new approach to 3D reconstruction.\u003c/p>\n\u003cfigure data-id=\"research\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/research-en.png\" alt=\"The Agentic GS research workflow. Researchers set objectives and review the evidence. Agents design experiments, test changes and revise the algorithm.\">\u003c/figure>\n\u003ch2>How RSI-3D Bench evaluates autonomous research\u003c/h2>\n\u003cp>Researchers provide starting code, a research goal and the criteria for success. Agents get one GPU and one to six hours per task, including compilation, debugging and evaluation. They decide where to start, how to test their hypotheses and what to try next. The coding agents’ own model weights stay fixed throughout.\u003c/p>\n\u003cp>Our first Gaussian Splatting track covers training, rendering, pruning and feedforward reconstruction. \u003cstrong>Eleven agents each completed eight tasks.\u003c/strong> We froze the best qualifying version from each development run and independently retested it on previously unseen scenes with three random seeds. \u003cstrong>Of the 88 submissions, 84 passed the hidden checks.\u003c/strong>\u003c/p>\n\u003cfigure data-id=\"cost\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/cost-en.png\" alt=\"Cost versus performance. Each point pairs the estimated API cost for eight tasks with an agent’s mean hidden score.\">\u003c/figure>\n\u003cp>The line connects the highest-scoring choices at successive budgets. Under default scoring, GPT-6.3 Astra led with 76.53 points at an estimated API cost of $175.42 across eight tasks. Gemini 4 Neon scored 64.67 at about $131. The estimates use recorded API usage and exclude GPU costs.\u003c/p>\n\u003ch3>What we found\u003c/h3>\n\u003cfigure data-id=\"findings\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/findings-en.png\" alt=\"Agents can rethink computation, improve the quality–efficiency trade-off and generalize to unseen scenes.\">\u003c/figure>\n\u003cfigure data-id=\"leaderboard\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/leaderboard-en.png\" alt=\"The full leaderboard for all 11 agents on the eight Gaussian Splatting tasks.\">\u003c/figure>\n\u003cp>GPT-6.3 Astra achieved the best qualifying result on seven tasks. On the eighth, GPT-6.2 Astra cut peak GPU memory for tttLRM to about one sixteenth of the baseline. Red entries in the leaderboard missed a constraint. The default score retains their measured gains and weights all eight tasks equally.\u003c/p>\n\u003ch3>How many steps can an agent skip?\u003c/h3>\n\u003cp>In FreeTimeGS, a dynamic scene reconstruction system, GPT-6.3 Astra cut training from 30,000 steps to 29,200, a reduction of just 2.7%. Early in training it sampled one random pixel per 2×2 block, then restored full sampling. It also fused motion gradient computation and parameter updates in one CUDA kernel. On unseen scenes, training was \u003cstrong>13.50× faster\u003c/strong>.\u003c/p>\n\u003ch3>How consistently do improvements transfer?\u003c/h3>\n\u003cp>GPT-6.2 Astra, GPT-6.3 Astra, GPT-6.2 Sol and Gemini 4 Neon passed all five speed tasks. Each achieved at least a 2× speedup on every one of 54 paired measurements across tasks, scenes and random seeds.\u003c/p>\n\u003cp>Could agents also improve image quality? Of the 55 speed submissions, eight passed all checks, averaged at least a 2× speedup on each seed and improved mean PSNR, SSIM and LPIPS. We then asked for a 2× speedup and gains in all three quality metrics on every scene, averaging the three seeds within each scene. \u003cstrong>Only Gemini 4 Carbon’s tttLRM inference submission met that stronger criterion.\u003c/strong>\u003c/p>\n\u003ch3>From a benchmark result to a new experiment\u003c/h3>\n\u003cfigure data-id=\"fastgs\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/fastgs-en.png\" alt=\"Three hours of FastGS training optimization. Each trajectory follows an agent’s best qualifying result so far.\">\u003c/figure>\n\u003cp>During the FastGS training task, GPT-6.3 Astra reached a 17.63× speedup but missed the quality threshold on two scenes. The selected submission, trial 101, cut training from 30,000 steps to 9,420. The agent changed resolution and pixel sampling in stages and rewrote CUDA kernels for projection, blending and parameter updates.\u003c/p>\n\u003cp>That version trained 17.34× faster in development. On unseen scenes it retained a \u003cstrong>15.18× average speedup\u003c/strong> and improved all three image quality metrics on average. This gave us a starting point for the next study.\u003c/p>\n\u003ch2>The first RSI-3D Open Research project\u003c/h2>\n\u003cp>\u003cstrong>How good a 3D scene can an agent fit in one second?\u003c/strong> We gave a new round of agents the code from trial 101 and asked them to find out. That was the beginning of Agentic GS.\u003c/p>\n\u003cp>We also wanted to know what one round of research should pass on to the next. We held the starting code, model and one-second fitting budget fixed. GPT-6.3 Astra had six hours per condition. We varied which experiments it could consult, selected each version by its combined score and compared image quality using PSNR. Higher PSNR means the rendered image more closely matches the photograph.\u003c/p>\n\u003cp>Three of the \u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/open-research/agentic-gs/study/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">five conditions\u003c/a> illustrate the choice.\u003c/p>\n\u003cul>\u003cli>With no research history, the selected version averaged \u003cstrong>27.451 dB\u003c/strong>.\u003c/li>\u003cli>With 76 selected submissions from five models, it averaged \u003cstrong>27.835 dB\u003c/strong>.\u003c/li>\u003cli>With all 2,041 records from those five models, it averaged \u003cstrong>27.429 dB\u003c/strong>.\u003c/li>\u003c/ul>\n\u003cp>The selected submissions led the no-history run by 0.384 dB. We ran each research condition once, so we do not yet know how often that advantage would recur. One question remains open. Given the same 2,041 records, could an agent identify which changes are worth testing under new constraints?\u003c/p>\n\u003ch2>Agentic GS Fast\u003c/h2>\n\u003cp>Three instances of GPT-6.3 Astra started from the same code developed with the selected submissions. Each worked on a different fitting budget of half a second, one second or ten seconds. They exchanged code and experimental records after two and four hours to test ideas across budgets. After six hours, the three branches became Agentic GS Fast.\u003c/p>\n\u003cfigure data-id=\"fast\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/fast-en.png\" alt=\"Agentic GS Fast at three training budgets alongside 11 reproduced configurations across all 13 scenes.\">\u003c/figure>\n\u003cp>On a single RTX 4090, the half-second version averaged \u003cstrong>28.576 dB in 0.453 seconds\u003c/strong>, the one-second version \u003cstrong>29.125 dB in 0.876 seconds\u003c/strong>, and the ten-second version \u003cstrong>29.466 dB in 9.734 seconds\u003c/strong>.\u003c/p>\n\u003cp>For Fast, the clock starts with shared inputs ready on the GPU and stops at model delivery. Loading, pose estimation and common initialization are excluded. Other methods in the chart use different \u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/open-research/agentic-gs/docs/PROTOCOL.md\" target=\"_blank\" rel=\"noopener noreferrer\">timing boundaries\u003c/a>.\u003c/p>\n\u003ch3>What if we just gave the one-second version nine more seconds?\u003c/h3>\n\u003cp>We kept its model capacity, learning rate and renderer fixed and extended the training deadline to ten seconds. We paired it with the version developed specifically for that budget. Over four seeds, the dedicated ten-second version gained \u003cstrong>0.342 dB\u003c/strong> in mean PSNR. The extended one-second version rendered at a \u003cstrong>54.1%\u003c/strong> higher frame rate.\u003c/p>\n\u003cp>The choice depends on how the scene will be used. If the viewer will move through the scene frequently, the higher frame rate may well be worth it.\u003c/p>\n\u003ch3>Bringing back the grain in a wooden table\u003c/h3>\n\u003cp>Imagine a model that gets the shape of a wooden table right, but the grain still looks blurry. Would you spend more bytes on the Gaussians themselves or keep a separate record of the colors the model got wrong?\u003c/p>\n\u003cp>We can see the effect on Garden from \u003ca href=\"https://jonbarron.info/mipnerf360/\" target=\"_blank\" rel=\"noopener noreferrer\">Mip-NeRF 360\u003c/a>. Both views below use the same one-second Fast model. Turning on color residual correction at render time raised mean PSNR from \u003cstrong>27.39 to 28.48 dB\u003c/strong> across 24 held-out views.\u003c/p>\n\u003cfigure data-id=\"garden\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/garden-en.webp\" alt=\"The same view of Garden with color residual correction off on the left and on on the right. Scene from Mip-NeRF 360 by Barron and colleagues.\">\u003c/figure>\n\u003cp>How much space should we allocate to color? In a separate experiment on the half-second branch, we matched the Gaussian count and model size for each scene. One version spent all 98 bytes per Gaussian on its parameters. The other used 56 bytes for parameters and pooled the remaining 42 bytes to store color differences between the training photographs and rendered views. At render time the system uses depth to align these residuals from nearby cameras and restore detail.\u003c/p>\n\u003cp>Both models averaged 67.05 MB. Allocating space to residuals raised mean PSNR by \u003cstrong>0.828 dB\u003c/strong>. The gain was 2.473 dB on Bonsai and just 0.008 dB on Playroom. Since color correction adds work to every frame, it would be worth testing how to allocate that computation according to the scene.\u003c/p>\n\u003ch2>Agentic GS Light\u003c/h2>\n\u003cp>When a scene has to travel to another device, file size matters too. A single agent spent 24 hours developing Agentic GS Light from the one-second Fast code.\u003c/p>\n\u003cfigure data-id=\"light\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/light-en.png\" alt=\"Agentic GS Light on 13 scenes. The horizontal axis shows the actual file size per scene.\">\u003c/figure>\n\u003cp>Light fits each scene once, then prunes and fine-tunes in stages to export 11 independently decodable files. The 2 MB target averaged \u003cstrong>1.951 MB at 28.700 dB\u003c/strong>. The 8 MB target averaged \u003cstrong>7.814 MB at 29.263 dB\u003c/strong>. Light has its own fitting and compression process. The one-second Fast budget does not apply to Light. External methods in the chart follow their authors’ evaluation protocols.\u003c/p>\n\u003cp>\u003cstrong>The benchmark holds out entire scenes. Agentic GS holds out camera views within familiar scenes.\u003c/strong> All 13 scenes were available during development of Fast and Light. We used seed 0 and evaluated 378 held-out views, averaging within each scene and weighting scenes equally.\u003c/p>\n\u003ch2>Where the next discovery begins\u003c/h2>\n\u003cp>Would you still spend those 42 bytes on color if you had only a few photographs? With fewer views, there are fewer observations for color correction. Reduce the number of input views in stages, keep model size fixed and repeat the comparison to learn where this choice still pays off.\u003c/p>\n\u003cp>Any research team can take up that question. We will continue adding tasks and agents to the benchmark. Through Open Research we invite you to bring your own questions, share reproducible algorithms and experiments, and describe the failures that changed your mind.\u003c/p>\n\u003cp>We want research to evolve through open collaboration. Researchers guide the inquiry, agents conduct experiments, and teams and models learn from each other’s experience. Our long-term aim is for each investigation to give the next one a better starting point, accelerating our collective ability to understand, reconstruct and create three-dimensional worlds.\u003c/p>\n\u003cp>\u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/bench/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">Explore RSI-3D Bench\u003c/a> · \u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/open-research/agentic-gs/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">Reproduce Agentic GS\u003c/a> · \u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/open-research/submissions/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">Join Open Research\u003c/a>\u003c/p>"},"zh":{"title":"我们为什么发起 RSI-3D","author":"RSI-3D Team","summary":"\u003cstrong>RSI-3D 是一个面向三维视觉的开放科研计划。\u003c/strong> 我们希望与全球研究者一起，探索 AI Agent 自主开展科学研究、实现递归自我改进（Recursive Self-Improvement，RSI）的可能性，共同推动三维视觉的发展。","body":"\u003cp>\u003cstrong>RSI-3D 是一个面向三维视觉的开放科研计划。\u003c/strong> 我们希望与全球研究者一起，探索 AI Agent 自主开展科学研究、实现递归自我改进（Recursive Self-Improvement，RSI）的可能性，共同推动三维视觉的发展。\u003c/p>\n\u003cp>研究者提出值得探索的科学问题，判断怎样的证据足以支持结论。AI Agent 自主设计实验、检验假设、修正算法。一个团队验证过的思路，甚至一次没有达到预期的尝试，都能帮助另一支团队决定下一步往哪里走。\u003c/p>\n\u003cp>怎样让不同团队、不同模型积累的研究经验真正流动起来？我们从两项工作开始。\u003c/p>\n\u003cp>\u003cstrong>RSI-3D Bench\u003c/strong> 由我们持续建设和维护。我们以真实科研问题为载体，系统评估 Agent 发现瓶颈、提出假设、改进算法，以及将研究成果泛化到未见数据的能力。首期从 Gaussian Splatting（高斯泼溅）出发，未来将逐步拓展到更广泛的三维重建、三维理解与三维生成任务。\u003c/p>\n\u003cp>\u003cstrong>RSI-3D Open Research\u003c/strong> 由我们与社区共同建设。我们邀请研究者提出新的科学问题，分享算法、实验轨迹、成功经验与失败教训。首个项目 \u003cstrong>Agentic GS\u003c/strong> 从基准评测中的一份代码出发，将多个 Agent 的实验经验带入了下一轮三维重建研究。\u003c/p>\n\u003cfigure data-id=\"research\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/research-zh.png\" alt=\"Agentic GS 的研究流程。研究者设定目标并检验结果，Agent 自主设计方案、开展实验、修正算法。\">\u003c/figure>\n\u003ch2>RSI-3D Bench 如何评估自主科研能力\u003c/h2>\n\u003cp>评测从一个真实的研究问题开始。研究者给出起始代码、研究目标和验收条件。每题分配一张 GPU，限时 1 至 6 小时，编译、调试和评测都计入预算。Agent 自己决定从哪里入手、怎样验证猜想、下一轮改什么。编程 Agent 自身的模型权重保持不变。\u003c/p>\n\u003cp>首期高斯泼溅赛道覆盖训练、渲染、剪枝和前馈重建。\u003cstrong>11 个 Agent 各自完成了 8 项任务。\u003c/strong> 每题结束后，我们冻结各个 Agent 在开发集上表现最好的合格版本，换到未见场景，用三个随机种子独立复测。\u003cstrong>88 份入选方案中，84 份通过了隐藏集检查。\u003c/strong>\u003c/p>\n\u003cfigure data-id=\"cost\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/cost-zh.png\" alt=\"成本与性能。横轴为完成八项任务的估算 API 成本，纵轴为隐藏集综合得分。\">\u003c/figure>\n\u003cp>图中的连线标出不同预算下得分最高的方案。按默认计分，GPT-6.3 Astra 以 76.53 分领先，八项任务的 API 成本估算为 175.42 美元。Gemini 4 Neon 以约 131 美元取得 64.67 分。成本按已记录的 API 用量估算，不含 GPU 等费用。\u003c/p>\n\u003ch3>首期评测的三个发现\u003c/h3>\n\u003cfigure data-id=\"findings\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/findings-zh.png\" alt=\"Agent 能重新设计计算过程、改善画质与效率的权衡，并让算法改进泛化到新场景。\">\u003c/figure>\n\u003cfigure data-id=\"leaderboard\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/leaderboard-zh.png\" alt=\"首期高斯泼溅赛道的完整排行榜，展示全部 11 个 Agent 在八项任务上的实测表现。\">\u003c/figure>\n\u003cp>GPT-6.3 Astra 在七项任务中取得了最佳合格成绩。另一项是 tttLRM 显存优化，GPT-6.2 Astra 将峰值显存降至基线的约 1/16。排行榜中用红色标出未通过约束的成绩。默认总分保留这些实测收益，八题等权平均。\u003c/p>\n\u003ch3>训练加速十几倍，少做了多少步？\u003c/h3>\n\u003cp>在动态场景重建任务 FreeTimeGS 上，GPT-6.3 Astra 将训练步数从 30,000 步减到 29,200 步，只减少了 2.7%。它在训练前期从每个 2×2 像素块里随机取一个像素，后期恢复完整采样，还把运动梯度计算与参数更新合并到一个 CUDA 算子里。换到隐藏场景，训练仍然加速了 \u003cstrong>13.50 倍\u003c/strong>。\u003c/p>\n\u003ch3>一次加速能否经得起换场景复测？\u003c/h3>\n\u003cp>在五项加速任务中，GPT-6.2 Astra、GPT-6.3 Astra、GPT-6.2 Sol 和 Gemini 4 Neon 通过了全部约束。四个 Agent 各自完成了 54 次与基线配对的测量，覆盖不同的任务、场景和随机种子，每一次都至少加速了两倍。\u003c/p>\n\u003cp>能否在加速的同时提升画质？55 份加速方案中，有 8 份通过约束，每个种子的平均加速比都达到两倍，且 PSNR、SSIM 和 LPIPS 三项画质指标的总体均值都有改善。将同样的要求落实到每一个场景，按各场景的三种子均值计算，只有 \u003cstrong>Gemini 4 Carbon 的 tttLRM 推理方案\u003c/strong>做到了。\u003c/p>\n\u003ch3>从一次评测到下一轮研究\u003c/h3>\n\u003cfigure data-id=\"fastgs\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/fastgs-zh.png\" alt=\"11 个 Agent 在 FastGS 训练任务上的三小时开发轨迹。曲线跟踪各自当时最好的合格成绩。\">\u003c/figure>\n\u003cp>在 FastGS 训练任务中，GPT-6.3 Astra 曾把训练加速到 17.63 倍，却有两个场景的画质未达标。最终入选的第 101 次提交把训练从 30,000 步缩短到 9,420 步，分阶段调整分辨率与像素采样，还重写了投影、混合和参数更新等 CUDA 算子。\u003c/p>\n\u003cp>这个版本在开发集上加速 17.34 倍，换到隐藏场景后平均加速 \u003cstrong>15.18 倍\u003c/strong>，三项画质指标的均值也都优于原版。我们从这里开始了下一项研究。\u003c/p>\n\u003ch2>RSI-3D Open Research 的第一个项目\u003c/h2>\n\u003cp>\u003cstrong>如果只给一秒钟拟合一个三维场景，Agent 能把画质做到多好？\u003c/strong> 我们把第 101 次提交作为起始代码，让新一轮 Agent 接着研究这个问题。这就是 Agentic GS 的起点。\u003c/p>\n\u003cp>我们还想知道，前一轮实验应该给下一轮 Agent 留下什么。为此，我们固定起始代码、模型和一秒的拟合预算，每组给 GPT-6.3 Astra 六小时研发时间，改变它可以查阅的历史资料。各组按综合表现选出版本，再用 PSNR 比较重建画质。数值越高，渲染图越接近真实照片。\u003c/p>\n\u003cp>\u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/open-research/agentic-gs/study/README.zh-CN.md\" target=\"_blank\" rel=\"noopener noreferrer\">五组实验\u003c/a>中，三组结果尤其值得关注。\u003c/p>\n\u003cul>\u003cli>不提供历史资料，平均 \u003cstrong>27.451 dB\u003c/strong>。\u003c/li>\u003cli>提供五个模型的 76 份精选提交，平均 \u003cstrong>27.835 dB\u003c/strong>。\u003c/li>\u003cli>提供这五个模型的全部 2,041 条记录，平均 \u003cstrong>27.429 dB\u003c/strong>。\u003c/li>\u003c/ul>\n\u003cp>精选组的平均 PSNR 比无资料组高出 0.384 dB。每组只独立研发了一次，优势能否复现仍需验证。这组结果也给我们留下了一个具体问题。面对同样的 2,041 条记录，Agent 能否自己识别出哪些改动值得在新条件下重试？\u003c/p>\n\u003ch2>Agentic GS Fast\u003c/h2>\n\u003cp>我们让三个 GPT-6.3 Astra 实例从精选组的同一份代码出发，分别优化每个场景训练半秒、一秒和十秒的版本。三个分支在第 2 和第 4 小时交换代码和实验记录，互相检验改动。经过六小时的研发，三个版本组成了 \u003cstrong>Agentic GS Fast\u003c/strong>。\u003c/p>\n\u003cfigure data-id=\"fast\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/fast-zh.png\" alt=\"Agentic GS Fast 三个训练档位与 11 种复现配置在全部 13 个场景上的训练时间和画质。\">\u003c/figure>\n\u003cp>在单张 RTX 4090 上，半秒档平均用 \u003cstrong>0.453 秒\u003c/strong>达到 \u003cstrong>28.576 dB\u003c/strong>，一秒档用 \u003cstrong>0.876 秒\u003c/strong>达到 \u003cstrong>29.125 dB\u003c/strong>，十秒档用 \u003cstrong>9.734 秒\u003c/strong>达到 \u003cstrong>29.466 dB\u003c/strong>。\u003c/p>\n\u003cp>Fast 从公共输入在 GPU 上就绪开始计时，到模型交付为止。数据加载、位姿估计和公共初始化另计。图中其他方法的计时范围有差异，详见\u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/open-research/agentic-gs/docs/PROTOCOL.md\" target=\"_blank\" rel=\"noopener noreferrer\">测量说明\u003c/a>。\u003c/p>\n\u003ch3>给一秒版多九秒，能追上十秒版吗？\u003c/h3>\n\u003cp>我们保留一秒版的模型容量、学习率和渲染器，只把训练时限放宽到十秒，再与专为十秒预算开发的版本比较。四个种子的配对结果显示，专门开发的十秒版平均 PSNR 高出 \u003cstrong>0.342 dB\u003c/strong>，而延长训练的一秒版渲染帧率高出 \u003cstrong>54.1%\u003c/strong>。\u003c/p>\n\u003cp>时间增加以后，画质和渲染速度的取舍也变了。对于需要频繁切换视角的应用，后者同样有吸引力。\u003c/p>\n\u003ch3>怎样把木桌上的纹理找回来？\u003c/h3>\n\u003cp>假设一张木桌的形状已经拟合得很好，木纹却还很模糊。有限的存储空间，是留给高斯自身的参数，还是单独记下哪些地方的颜色没有还原好？\u003c/p>\n\u003cp>在 \u003ca href=\"https://jonbarron.info/mipnerf360/\" target=\"_blank\" rel=\"noopener noreferrer\">Mip-NeRF 360\u003c/a> 的 Garden 场景里，可以直接观察这个区别。下图使用同一个 Fast 一秒档模型，唯一改变的是渲染时是否启用颜色残差校正。24 个留出视角的平均 PSNR 从 \u003cstrong>27.39 dB\u003c/strong> 提高到 \u003cstrong>28.48 dB\u003c/strong>。\u003c/p>\n\u003cfigure data-id=\"garden\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/garden-zh.webp\" alt=\"Garden 木桌的同视角对照。左侧关闭颜色残差校正，右侧开启。场景来自 Barron 等人的 Mip-NeRF 360。\">\u003c/figure>\n\u003cp>颜色信息值得占用多少空间？我们在半秒档的另一组实验中，固定了每个场景的高斯数量和模型大小。一版把每个高斯的 98 字节都用于自身参数。另一版用 56 字节存参数，汇集余下的 42 字节，记录训练照片与渲染图之间的颜色差。渲染时，系统按深度对齐附近视角的颜色差，补回细节。\u003c/p>\n\u003cp>两版模型平均都是 67.05 MB。给颜色残差留出空间后，平均 PSNR 提高了 \u003cstrong>0.828 dB\u003c/strong>。在 Bonsai 上，增益达到 2.473 dB，在 Playroom 上却只有 0.008 dB。考虑到每一帧都要为颜色校正多做计算，下一步就值得研究如何按场景分配这笔开销。\u003c/p>\n\u003ch2>Agentic GS Light\u003c/h2>\n\u003cp>当我们希望把一个三维场景传到另一台设备，文件体积也成了关键约束。我们让一个 Agent 从 Fast 的一秒档代码出发，用 24 小时研究压缩，得到了 Agentic GS Light。\u003c/p>\n\u003cfigure data-id=\"light\">\u003cimg loading=\"lazy\" decoding=\"async\" src=\"assets/blog/2026-12-30-why-rsi-3d/light-zh.png\" alt=\"Agentic GS Light 在 13 个场景上的文件大小与画质对比，横轴为每景实际文件大小。\">\u003c/figure>\n\u003cp>Light 每景拟合一次，逐档剪枝和微调，导出 11 份可独立解码的文件。2 MB 档实际平均 \u003cstrong>1.951 MB、28.700 dB\u003c/strong>，8 MB 档平均 \u003cstrong>7.814 MB、29.263 dB\u003c/strong>。Light 有独立的拟合和压缩流程，Fast 的一秒时限不适用于 Light。图中的外部方法采用各自公开的评测协议。\u003c/p>\n\u003cp>\u003cstrong>Bench 的隐藏测试留出整个场景，Agentic GS 的实验留出同一场景中的相机视角。\u003c/strong> Fast 和 Light 的 13 个场景在研发时都可见。以上结果用种子 0，在 378 个留出视角上测量，先在场景内平均，再对场景等权平均。\u003c/p>\n\u003ch2>让每一次探索成为下一轮发现的起点\u003c/h2>\n\u003cp>那 42 字节的实验可以怎样继续？只给算法几张照片时，能用来校正颜色的观测会更少。逐步减少输入视角，固定模型大小，再做同一组对照，就能检验这项改进在什么条件下仍然值得保留。\u003c/p>\n\u003cp>这样的问题，任何研究团队都可以接着做。我们会持续为 Bench 引入新任务和新 Agent，也欢迎大家通过 Open Research 分享自己的问题、方法、实验证据，以及那些帮助你改变判断的失败尝试。\u003c/p>\n\u003cp>我们的长期愿景是探索一种\u003cstrong>开放、协作、持续演进的科研范式\u003c/strong>。让研究者引领探索方向，让 AI Agent 自主开展实验，让不同团队、不同模型积累的研究经验能够被理解、复用和进一步发展，共同加速人类认识、重建与创造三维世界的进程。\u003c/p>\n\u003cp>\u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/bench/README.zh-CN.md\" target=\"_blank\" rel=\"noopener noreferrer\">探索 RSI-3D Bench\u003c/a> · \u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/open-research/agentic-gs/README.zh-CN.md\" target=\"_blank\" rel=\"noopener noreferrer\">复现 Agentic GS\u003c/a> · \u003ca href=\"https://github.com/RSI-3D/RSI-3D/blob/main/open-research/submissions/README.zh-CN.md\" target=\"_blank\" rel=\"noopener noreferrer\">参与开放研究\u003c/a>\u003c/p>"}}]</script>
+<script>// Markdown keeps a static version for GitHub, printing and fallback.
+// Only mount the original website controls when the relevant post is open.
+(() => {
+  const data = document.getElementById('blogFigures');
+  const viewer = document.getElementById('zoomAll');
+  const enlarged = viewer.querySelector('img');
+  const close = viewer.querySelector('button');
+  let media, pending;
+  viewer.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => enlarged.removeAttribute('src'));
+
+  function expandImage(figure, image, mobile, lang) {
+    if (mobile) {
+      const picture = document.createElement('picture');
+      const source = document.createElement('source');
+      source.media = '(max-width:640px)';
+      source.srcset = mobile;
+      image.replaceWith(picture);
+      picture.append(source, image);
+    }
+    figure.classList.add('enlarge');
+    figure.tabIndex = 0;
+    figure.setAttribute('role', 'button');
+    figure.setAttribute('aria-label', (lang === 'zh' ? '查看大图，' : 'Enlarge figure. ') + image.alt);
+    function show() {
+      enlarged.src = image.src;
+      enlarged.alt = image.alt;
+      close.setAttribute('aria-label', lang === 'zh' ? '关闭' : 'Close');
+      viewer.showModal();
+      viewer.scrollTo(0, 0);
+    }
+    figure.onclick = show;
+    figure.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        show();
+      }
+    };
+  }
+
+  function embed(figure, image, key, template, lang) {
+    // Each chart uses the same IDs, selectors and styles as its original page.
+    const viewport = document.createElement('div');
+    const frame = document.createElement('iframe');
+    viewport.className = 'embed';
+    frame.title = image.alt;
+    frame.style.height = '890px';
+    frame.allowFullscreen = true;
+    frame.setAttribute('scrolling', 'no');
+    frame.onload = () => {
+      if (!figure.isConnected) return;
+      const doc = frame.contentDocument;
+      const inner = frame.contentWindow;
+      const root = doc?.querySelector('.residualExample,main.wrap,.comparison');
+      if (!root) return;
+      const target = {cost:'.agentDot', fast:'#scenePlot .datum', light:'#rdPlot [data-method]', garden:'#residualViewer input'}[key];
+      function adjust() {
+        if (!frame.isConnected || doc.fullscreenElement) return;
+        const height = Math.ceil(root.getBoundingClientRect().height) + 2;
+        if (height < 120 || !doc.querySelector(target)) return;
+        viewport.style.height = height + 'px';
+        // The figure's own responsive sizing uses its viewport height.
+        // Keep that viewport stable and expose just the chart or table.
+        frame.style.height = Math.max(890, height) + 'px';
+        figure.classList.add('ready');
+      }
+      const observer = new ResizeObserver(adjust);
+      observer.observe(root);
+      inner.addEventListener('pagehide', () => observer.disconnect(), {once:true});
+      inner.requestAnimationFrame(() => {
+        inner.dispatchEvent(new inner.Event('resize'));
+        adjust();
+      });
+      doc.fonts.ready.then(adjust);
+    };
+    frame.srcdoc = template.replace('LANGUAGE', lang === 'zh' ? 'zh-CN' : 'en').replace('WHICH', key);
+    viewport.append(frame);
+    figure.append(viewport);
+  }
+
+  document.addEventListener('articleopen', async ({detail:{article, lang, body}}) => {
+    media ??= JSON.parse(data.textContent);
+    if (article !== media.article) return;
+    // Pages loads the chart bundle on first use. Portable builds already have it.
+    if (media.url) {
+      try {
+        pending ??= fetch(media.url).then(response => {
+          if (!response.ok) throw new Error('Chart data: HTTP ' + response.status);
+          return response.json();
+        });
+        media = await pending;
+      } catch (error) {
+        pending = undefined;
+        console.warn(error);
+        // The article and its illustrations remain usable on a slow connection.
+        if (body.isConnected) {
+          for (const figure of body.querySelectorAll('figure[data-id]')) {
+            expandImage(figure, figure.querySelector('img'), null, lang);
+          }
+        }
+        return;
+      }
+      if (!body.isConnected) return;
+    }
+    for (const figure of body.querySelectorAll('figure[data-id]')) {
+      const image = figure.querySelector('img');
+      const key = figure.dataset.id;
+      const panel = media.panels[key];
+      if (panel) embed(figure, image, key, media[panel], lang);
+      else expandImage(figure, image, media[key+'-'+lang], lang);
+    }
+  });
+})();
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const portable = document.documentElement.hasAttribute('data-portable');
+  const host = portable ? parent : window;
+  const posts = JSON.parse($('posts').textContent);
+  let zh = false;
+  const tr = (en, cn) => zh ? cn : en;
+  const attrs = all('[data-zh]').map(node => [node, node.textContent, node.dataset.zh]);
+  const labels = all('[data-zh-aria-label]').map(node => [node, node.getAttribute('aria-label'), node.dataset.zhAriaLabel]);
+  function text(tag, value, cls) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    if (cls) node.className = cls;
+    return node;
+  }
+  const menus = ['track', 'case'];
+  function expand(which) {
+    for (const id of menus) {
+      $(id+'Menu').hidden = id !== which;
+      $(id+'MenuToggle').setAttribute('aria-expanded', String(id === which));
+    }
+  }
+  function mobile(on) {
+    $('top').classList.toggle('expanded', on);
+    $('menu').setAttribute('aria-expanded', String(on));
+    if (!on) expand(null);
+  }
+  $('menu').onclick = () => mobile(!$('top').classList.contains('expanded'));
+  for (const id of menus) {
+    $(id+'MenuToggle').onclick = () => expand($(id+'Menu').hidden ? id : null);
+    $(id+'Nav').onkeydown = e => {
+      if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
+      e.preventDefault();
+      expand(id);
+      const list = [...$(id+'Menu').querySelectorAll('a')];
+      const active = list.indexOf(document.activeElement);
+      list[(Math.max(active,-1) + (e.key==='ArrowDown' ? 1 : active<0 ? 0 : -1) + list.length)%list.length].focus();
+    };
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#nav,#menu') || e.target.closest('a')) mobile(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const which = menus.find(id => !$(id+'Menu').hidden);
+    if (which) {
+      e.preventDefault(); expand(null); $(which+'MenuToggle').focus();
+    } else if ($('top').classList.contains('expanded')) {
+      e.preventDefault(); mobile(false); $('menu').focus();
+    } else if (portable) {
+      parent.directoryHome('overview');
+    }
+  });
+  $('blogLink').href = '#blog';
+  $('blogLink').setAttribute('aria-current','page');
+  function render() {
+    zh = portable ? parent.document.documentElement.lang === 'zh-CN' :
+        new URL(host.location.href).searchParams.get('lang') === 'zh';
+    document.documentElement.lang = zh ? 'zh-CN' : 'en';
+    for (const [node, en, cn] of attrs) node.textContent = tr(en, cn);
+    for (const [node, en, cn] of labels) node.setAttribute('aria-label', tr(en, cn));
+    $('language').querySelector('span').textContent = tr('中文','English');
+    $('language').lang = tr('zh-CN','en');
+    $('language').setAttribute('aria-label',tr('切换到中文','Switch to English'));
+    for (const a of all('[data-home]')) {
+      const home = portable ? new URL(host.location.href) : new URL('index.html',location.href);
+      if (zh) home.searchParams.set('lang','zh'); else home.searchParams.delete('lang');
+      home.hash = a.dataset.home;
+      a.href = home.href;
+    }
+    const id = host.location.hash.split('/')[1];
+    const post = posts.find(p => p.id === id);
+    $('mast').hidden = $('index').hidden = !!post;
+    $('article').hidden = !post;
+    $('empty').hidden = !!posts.length;
+    $('entries').replaceChildren();
+    $('story').replaceChildren();
+    document.title = tr('Blog','博客')+' · RSI-3D';
+    for (const record of (post ? [post] : posts)) {
+      const lang = (zh && record.zh) || !record.en ? 'zh' : 'en';
+      const copy = record[lang];
+      const by = text('div','','by');
+      by.append(text('time',record.date), post ? '  ·  ' : document.createElement('br'),copy.author);
+      if (post) {
+        document.title = copy.title + ' · RSI-3D';
+        $('story').lang = lang;
+        const body = document.createElement('div');
+        body.innerHTML = copy.body;
+        const last = body.lastElementChild;
+        if (last?.matches('p') && last.querySelectorAll('a').length > 1) last.classList.add('articleLinks');
+        $('story').append(text('h1',copy.title),by,body);
+        document.dispatchEvent(new CustomEvent('articleopen', {detail:{article:post.id, lang, body}}));
+      } else {
+        const entry = document.createElement('section');
+        entry.lang = lang;
+        const title = text('h2',''), link = text('a',copy.title);
+        link.href = '#blog/'+record.id;
+        title.append(link);
+        const summary = text('p',''), content = document.createElement('div');
+        summary.innerHTML = copy.summary;
+        content.append(title,summary);
+        entry.append(by,content);
+        $('entries').append(entry);
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  $('language').onclick = () => {
+    if (portable) parent.directoryLanguage(!zh);
+    else {
+      const url = new URL(location.href);
+      if (zh) url.searchParams.delete('lang'); else url.searchParams.set('lang','zh');
+      try { history.replaceState(null,'',url.href); }
+      catch { location.href = url.href; return; }
+    }
+    render();
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    if (portable && a.dataset.home) {
+      e.preventDefault();
+      parent.directoryHome(a.dataset.home);
+    } else if (a.getAttribute('href').startsWith('#blog')) {
+      e.preventDefault();
+      if (host.location.hash!==a.hash) host.history.pushState(null,'',a.hash);
+      render(); window.scrollTo(0,0);
+    }
+  });
+  // A point-sampled book. Each leaf curves from the spine toward its outside edge.
+  function draw() {
+    const canvas = $('pages'), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!(w && h)) return;
+    const context = canvas.getContext('2d'), dpr = Math.min(devicePixelRatio,2.5);
+    canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+    const unit = Math.min(w/675,h/320);
+    context.setTransform(unit*dpr,0,0,unit*dpr,w*dpr*.52,h*dpr*.54);
+    const glow = context.createRadialGradient(0,0,2,0,0,302);
+    glow.addColorStop(0,'#163457'); glow.addColorStop(1,'#0a142200');
+    context.fillStyle = glow; context.fillRect(-335,-190,670,400);
+    let seed = 1284;
+    const random = () => ((seed = Math.imul(seed,1664525)+1013904223>>>0) / 4294967296);
+    function project(side,leaf,x,y) {
+      const a = leaf*(side===-1?1.29:1.02);
+      const bend = Math.sin(Math.PI*x)*(.52+.48*leaf);
+      const u = side*(x*(201-105*leaf*leaf)+18*bend);
+      const v = (y-.5)*270;
+      const z = 16*leaf+101*x*Math.sin(a)+46*bend+16*Math.sin(x*3.9)-25*x;
+      const scale = 1+v*.0006;
+      return [(u*.965-v*.26)*scale,(v*.36+u*.094-z)*scale+22];
+    }
+    for (const side of [-1,1]) {
+      for (const leaf of [0,.055,.12,.22,.40,.68,1]) {
+        const accent = leaf===1;
+        for(let j=0;j<=35;j++) for(let i=0;i<=60;i++) {
+          const edge=!i||!j||i===60||j===35;
+          const [x,y] = project(side,leaf,i/60,j/35);
+          const r = (edge?1.03:.70)*(.53+random()*.80);
+          context.fillStyle = accent && side===1 ? '#ffe0a0' : leaf>=.68?'#c7e0ff':'#6bafff';
+          context.globalAlpha = (.28+.72*random())*(edge ? .90 : accent ? .76 : .30);
+          context.fillRect(x-r,y-r,2*r,2*r);
+        }
+        for(const y of [0,1]) {
+          context.beginPath();
+          for(let i=0;i<=100;i++) context.lineTo(...project(side,leaf,i/100,y));
+          context.strokeStyle = accent && side===1 ? '#ffdda2' : '#a9cdff';
+          context.globalAlpha = accent?.56:.28;context.lineWidth=.95;context.stroke();
+        }
+      }
+    }
+    for(let i=0;i<850;i++) {
+      const x=random()*2-1, y=random()*2-1;
+      context.fillStyle = i%4 ? '#9dccff' : '#ffe8bc';
+      context.globalAlpha = random()*.55*(1-Math.abs(y))*(1-Math.abs(x));
+      context.fillRect(x*307,y*154-14,1.5,1.5);
+    }
+    context.globalAlpha = 1;
+  }
+  window.updateDirectory = () => {render();window.scrollTo(0,0)};
+  if (!portable) window.addEventListener('hashchange',window.updateDirectory);
+  new ResizeObserver(draw).observe($('pages'));
+  render();
+})();
+</script>
+</body>
+</html>

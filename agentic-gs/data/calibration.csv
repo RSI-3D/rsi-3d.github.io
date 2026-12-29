@@ -1,0 +1,13 @@
+﻿study,protocol,tier,trial,seed,on_time,late,max_seconds
+separate four-seed calibration,common-ready-to-private-open-gs-v1,0.5s,trial-20011,42,13,,0.4934365190565586
+separate four-seed calibration,common-ready-to-private-open-gs-v1,0.5s,trial-20011,0,13,,0.47576265409588814
+separate four-seed calibration,common-ready-to-private-open-gs-v1,0.5s,trial-20011,1,13,,0.4874391919001937
+separate four-seed calibration,common-ready-to-private-open-gs-v1,0.5s,trial-20011,2,12,kitchen,0.593460540054366
+separate four-seed calibration,common-ready-to-private-open-gs-v1,1s,trial-20008,42,13,,0.9905633751768619
+separate four-seed calibration,common-ready-to-private-open-gs-v1,1s,trial-20008,0,12,playroom,1.0018497870769352
+separate four-seed calibration,common-ready-to-private-open-gs-v1,1s,trial-20008,1,12,bicycle,1.017471045954153
+separate four-seed calibration,common-ready-to-private-open-gs-v1,1s,trial-20008,2,13,,0.9882265909109265
+separate four-seed calibration,common-ready-to-private-open-gs-v1,10s,trial-20007,42,13,,9.906318475026637
+separate four-seed calibration,common-ready-to-private-open-gs-v1,10s,trial-20007,0,13,,9.913479703012854
+separate four-seed calibration,common-ready-to-private-open-gs-v1,10s,trial-20007,1,13,,9.907512674108148
+separate four-seed calibration,common-ready-to-private-open-gs-v1,10s,trial-20007,2,13,,9.92233758396469

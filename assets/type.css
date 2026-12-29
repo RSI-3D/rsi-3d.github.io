@@ -1,0 +1,285 @@
+/* Display faces stay local. Tables and interactive elements use tabular Inter. */
+@font-face{font-family:Newsreader;src:url("fonts/news-roman.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"RSI Title SC";src:url("fonts/titles-sc.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
+:root{--reading:Newsreader,"RSI Title SC","Noto Serif CJK SC",Georgia,"Songti SC",serif;--sc:"RSI Title SC","Noto Serif CJK SC","Songti SC",SimSun,serif}
+body{font-kerning:normal;text-rendering:optimizeLegibility}
+#orbitHelp[hidden]{display:none}
+#top .brand-link{font-size:21px;letter-spacing:-.04em;font-weight:665}
+#nav,html:lang(zh) #nav{font-size:15px;font-weight:450;letter-spacing:-.01em;gap:clamp(20px,2.3vw,34px)}
+#language{font-size:15px}
+#overview .kicker{font:460 16px/1.45 var(--sans);letter-spacing:.004em;text-transform:none;color:#b1cfff;gap:13px}
+#overview .kicker span:first-child{height:1px;width:32px}
+html:lang(zh) #overview .kicker{letter-spacing:.075em}
+#project{font:435 min(6.43vw,90px)/1.05 var(--reading);letter-spacing:-.044em;padding-top:.09em;margin:22px 0 18px;font-variant-numeric:lining-nums proportional-nums}
+#project em{font:415 italic 1.01em/.94 var(--reading);letter-spacing:-.048em;vertical-align:baseline;margin-left:.025em}
+#overview .statement{padding-block:14px}
+#overview .question{font:400 clamp(19px,1.535vw,22px)/1.54 var(--sans);letter-spacing:-.01em;max-width:475px;color:#d1dced;text-wrap:balance}
+html:lang(zh) #overview .question{font:400 clamp(19px,1.74vw,25px)/1.59 var(--reading);letter-spacing:.01em;white-space:pre-line}
+#overview .hero-links{margin-top:35px;gap:16px}
+#overview .hero-links a{font-weight:530;font-size:15px;letter-spacing:-.01em;padding:13px 20px}
+
+#overview .viewtools{gap:11px}
+#overview .viewtools #sceneMark{font-size:15px;letter-spacing:0;gap:9px}
+#overview .viewtools button{width:32px;height:32px}
+#overview .viewtools .modelname b{font-weight:520}
+#trialDetail article{padding:28px 32px}
+#trialDetail #truckTitle{font:485 31px/1.14 var(--reading);letter-spacing:-.027em}
+html:lang(zh) #trialDetail #truckTitle{font:500 25px/1.48 var(--sc);letter-spacing:0}
+#trialDetail dt b,#trialDetail article p{font-size:16px;line-height:1.6}
+#trialDetail dt span,#trialDetail header,#trialDetail .trailActions button{font-size:14px}
+#trialDetail dl>div{padding:11px 0}
+.qualityPair{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;padding:16px 0 0;font-size:15px;line-height:1.35;color:#c1cfe5}
+.qualityPair b{margin-left:auto;color:#bdd8ff}
+.qualityPair strong,.qualityPair b{font-weight:500}
+
+/* Main headings, chart and controls */
+main.wrap :where(section,#gallery)>.titleRow h2{font:490 clamp(36px,3.15vw,45px)/1.14 var(--reading);letter-spacing:-.041em;padding-top:.11em;color:#132038;font-variant-numeric:lining-nums}
+html:lang(zh) main.wrap :where(section,#gallery)>.titleRow h2{font:500 clamp(30px,2.42vw,36px)/1.3 var(--sc);letter-spacing:.025em;padding-top:0}
+main.wrap :where(section,#gallery)>.titleRow{align-items:center;margin-bottom:25px}
+#frontier .titleRow{margin-bottom:12px}
+#scatter{margin-top:16px}
+#scatter .figureBar{gap:15px;justify-content:space-between;padding:8px 0 13px;margin-top:5px}
+#scatter .downloads .textlink,main .textlink,#gLink,#gardenLink{font-size:15px}
+#splitSelector button,.segment button{padding:7px 14px;font-size:14.5px;font-weight:490;letter-spacing:-.01em}
+#costMethod summary,main #method summary,main #record summary,.readCases summary{padding-block:17px;font:530 16px/1.4 var(--sans);color:#203653}
+#costMethod .definitions p,#method dl,#method dl dd,.observation p,.process p,article p{font-size:16px;line-height:1.68}
+#priceGuide>div,#taskCosts button,#priceGuide small,#taskCosts span,#inspectCost p,#taskCosts small,#dismiss{font-size:14px}
+#priceGuide>div{padding-block:8px}
+#gallery #gTabs{gap:9px}
+#gallery #gTabs button{font-size:15px;font-weight:475;letter-spacing:-.015em}
+#gallery #gTabs button[aria-pressed=true]{font-weight:600}
+#caseTime,#caseCaption,#record #meta,#budget,.caseStats span,.caption,.gardenScene,#training figcaption,#gallery figcaption{font-size:15px;letter-spacing:0}
+#prompt{font-size:17px;line-height:1.56}
+#taskName{font-size:24px;font-weight:550;letter-spacing:-.028em}
+.readCases{border-block:1px solid var(--rule)}
+#results .observation{grid-template-columns:repeat(2,minmax(0,1fr));border:0;margin:4px 0 0;padding:0 0 24px}
+#results .observation>div{padding-right:15px}
+#record #meta,#budget{color:var(--sub)}
+#record article small,#record #count,#milestones,#people button{font-size:15px}
+#record #task{font-size:17px}
+#record article h4,#record #methodCard h4{font-size:18px}
+#method .purpose{font-size:19px;line-height:1.58;max-width:71ch;color:#354962}
+#method .process h4{font-weight:565;font-size:19px}
+#method .process h4:before{font:italic 25px/.95 var(--reading)}
+#method dl{grid-template-columns:160px 1fr;gap:17px 26px}
+#training .caption{font-size:15px}
+#training #gardenJumps{gap:6px 19px}
+#training .titleRow .row{column-gap:18px}
+#training #gardenTiles .step{font-size:14px}
+#training #gardenTiles .split{font-size:15px}
+#training #gardenTiles small{font-size:14px;font-weight:490}
+#training #gardenLegend button{font-size:15px}
+#training .track,#record .track,#gallery .track{font-size:15px}
+#gs-track>#gallery{margin-top:var(--section-gap)}
+
+@media(max-width:1180px){
+ #nav,html:lang(zh) #nav{font-size:14px;gap:18px}
+ #overview .hero-links{margin-top:26px}
+ #overview .hero-links a{font-size:14px;padding:12px 16px}
+ #gallery #gTabs button{font-size:14.5px}
+}
+@media(max-width:1060px){
+ #top .brand-link{font-size:18px}
+ #overview .kicker{font-size:14px}
+ #overview .question{font-size:18px}
+ html:lang(zh) #overview .question{font-size:clamp(17px,2.05vw,21px)}
+
+ #project{font-size:6.85vw;margin:19px 0 14px}
+ #overview .hero-links{gap:10px}
+ #overview .hero-links a{padding:11px 13px}
+ #overview .viewtools #sceneMark{font-size:14px;gap:7px}
+ #gallery #gTabs{gap:4px 12px}
+}
+@media(max-width:930px){
+
+ #overview .hero-links a{gap:8px}
+ #overview .hero-links a svg{flex-shrink:0}
+ #record .titleRow .row{flex-wrap:wrap}
+ #frontier .costActions{gap:8px}
+ .segment button{padding:7px 10px;font-size:14px}
+}
+@media(max-width:750px){
+ #project{font-size:clamp(42px,14.45vw,76px);margin:17px 0 11px}
+ #overview .statement{padding:0}
+ #overview .hero-links{margin-top:22px}
+ #overview .hero-links a{padding:11px 15px}
+ #overview .kicker{font-size:14px;gap:10px}
+ #overview .kicker span:first-child{width:24px}
+ #overview .question{font-size:clamp(17px,4.7vw,20px);max-width:470px;text-wrap:pretty}
+ html:lang(zh) #overview .question{font-size:clamp(16px,5.1vw,22px)}
+
+ #overview .viewtools{gap:8px}
+ #overview .viewtools #sceneMark{font-size:14px}
+ main.wrap :where(section,#gallery)>.titleRow{margin-bottom:18px}
+ main.wrap :where(section,#gallery)>.titleRow h2{font-size:clamp(29px,8.3vw,36px)}
+ html:lang(zh) main.wrap :where(section,#gallery)>.titleRow h2{font-size:27px}
+ #gs-track>#gallery{margin-top:36px}
+ #gallery #gTabs{gap:2px 9px}
+ #gallery #gTabs button{font-size:14px}
+ #scatter .downloads .textlink,main .textlink,#gLink,#gardenLink{font-size:14px}
+ #costMethod summary,main #method summary,main #record summary,.readCases summary{font-size:15px}
+ #method .purpose{font-size:17px}
+ #method dl{grid-template-columns:1fr;gap:6px}
+ #method dt{margin-top:14px}
+ #results .observation{grid-template-columns:1fr;gap:17px}
+ #record article small,#record #count,#milestones,#people button,#caseTime,#caseCaption,#record #meta,#budget,.caseStats span,.caption,.gardenScene,#training figcaption,#gallery figcaption,#training #gardenLegend button,#training .track,#record .track,#gallery .track{font-size:14px}
+ #training #gardenTiles .step,#training #gardenTiles .split,#training #gardenTiles small{font-size:13px}
+ #training .titleRow .row{column-gap:10px}
+ #splitSelector button{font-size:14px}
+}
+@media(max-width:540px){
+ #top .brand-link{font-size:17px}
+ #language{font-size:14px}
+ #trialDetail article{padding:20px}
+ #trialDetail #truckTitle{font-size:26px}
+ html:lang(zh) #trialDetail #truckTitle{font-size:21px}
+ #trialDetail dt b,#trialDetail article p,.qualityPair{font-size:15px}
+ .qualityPair b{margin-left:0}
+ #frontier .costActions{gap:7px}
+ .segment button{font-size:13.5px;padding:7px 8px}
+ #priceGuide>div,#taskCosts button,#priceGuide small,#taskCosts span,#inspectCost p,#taskCosts small{font-size:13px}
+ #scatter .figureBar{gap:9px}
+}
+@media(max-width:410px){
+ #overview .viewtools #sceneMark{font-size:13.5px;gap:6px}
+ .segment button{font-size:13px;padding:7px 6px}
+ #gallery #gTabs button{font-size:13.5px}
+}
+@media(max-width:359px){
+ #overview .hero-links a{font-size:13px;padding:10px}
+ #overview .kicker{font-size:13px}
+ #overview .viewtools #sceneMark{font-size:13px;gap:5px}
+ #overview .viewtools{gap:6px}
+
+ #gallery #gTabs button{font-size:13px}
+ #top .brand-link{font-size:16px}
+ #trialDetail article{padding:15px}
+}
+
+/* Keep the photographs clear. Completion and time-to-target remain visible. */
+@media (hover:hover) and (pointer:fine), (pointer:none) and (min-width:751px){
+ #gardenTiles button:not(:is(:hover,:focus-visible)) .iteration{opacity:0}
+}
+#timeText,#gardenSeconds,#mTime{font:450 14px/1.45 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.018em}
+@media(max-width:718px){
+ #chartLegend button{font-size:13px}
+ #graph .scale,#gardenGraph text{font-size:12px}
+ html:lang(en) #record .titleRow .row,html:lang(zh) #record .titleRow .row{display:contents}
+ #record .titleRow{display:grid;grid-template-columns:1fr auto;gap:12px}
+ #record .titleRow h3{grid-column:1/-1}
+ #record .titleRow #task{font-size:16px;min-width:0;max-width:100%;justify-self:start}
+}
+@media(max-width:510px){
+ #training #gardenJumps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 8px;width:100%}
+ #training #gardenJumps button{font-size:14px;padding-block:8px}
+ #training #gardenTiles .step{font-size:12px}
+ #timeText,#gardenSeconds{font-size:13px}
+}
+@media(max-width:380px){
+ #record .titleRow #task{font-size:14px}
+ #record .titleRow{gap:9px}
+ #chartLegend button{font-size:12px}
+}
+
+/* Dev measurements from the nominated revision and its paired baseline. */
+#gallery .example,#gallery figure{min-width:0}
+#gallery figure>figcaption{gap:10px 20px}
+#gallery #sceneSwitch{margin-left:auto}
+#scenePanel{border:1px solid #dbe3f0;border-radius:10px;padding:0 24px;margin-bottom:16px;--agent:#2e55cb;--reference:#a3b3cd;background:#fbfcff}
+.sceneHeader,.sceneHeader>div,.sceneHeader span,.sceneBars>div{display:flex;align-items:center}
+.sceneHeader{flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:16px;padding:20px 0}
+.sceneHeader strong,.sceneRow strong{font-weight:565}
+.sceneHeader>div{gap:17px;font-size:14px}
+.sceneHeader span{gap:8px}
+.sceneHeader span:before{content:"";width:13px;height:7px;border-radius:2px;background:var(--reference)}
+.sceneHeader span+span:before,.sceneBars div+div i{background:var(--agent)}
+#sceneList{max-height:399px;overflow-y:auto;scrollbar-width:thin;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.sceneRow{display:grid;grid-template-columns:minmax(90px,21%) minmax(0,1fr) 5.8em;gap:10px;align-items:center;padding:23px 0;font-size:15px}
+.sceneRow+.sceneRow{border-top:1px solid var(--rule)}
+.sceneRow strong{justify-self:end;color:#244eba}
+.sceneBars{display:grid;gap:6px;color:#263958}
+.sceneBars>div{display:grid;grid-template-columns:minmax(0,1fr) 4.7em;gap:8px;text-align:right}
+.sceneBars i{height:9px;min-width:1px;border-radius:0 2px 2px 0;background:var(--reference)}
+.srValue{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#people{gap:8px 19px}
+@media(max-width:570px),(min-width:871px) and (max-width:965px){
+ #scenePanel{padding:0 15px}
+ .sceneRow{grid-template-columns:1fr auto;gap:8px;padding:14px 0;font-size:14px}
+ .sceneBars{grid-area:2/1/3/3;gap:3px}
+ .sceneBars i{height:7px}
+ .sceneHeader{padding:14px 0;gap:7px}
+ #sceneList{max-height:354px}
+ .sceneHeader>div{font-size:13px}
+ #gallery figure>figcaption{font-size:14px;gap:7px 12px}
+}
+
+#nav{flex-wrap:nowrap}
+#nav a{white-space:nowrap}
+#nav .navBrief{display:none}
+@media(min-width:1020px){
+ html:lang(en) #nav .navBrief{display:inline}
+ html:lang(en) #nav .navBrief+span{display:none}
+}
+@media(min-width:1020px) and (max-width:1230px){
+ html:lang(en) #top #nav{font-size:14px;gap:16px}
+ html:lang(en) #top .headrow{gap:20px}
+}
+/* One byline, one research question, and one link to the current track. */
+:root{--failure:#bf2135}
+#top:not(.onPaper) .teamCredit{color:white}
+#top .teamCredit span,.footerIdentity .teamCredit span{font-weight:455;color:#b9d6ff;letter-spacing:-.038em}
+@media(min-width:720px){#top .brand-link img{width:34px;height:34px}}
+#top .brand-link:hover .teamCredit span{color:white}
+@media(max-width:430px){
+ #top .brand-link{gap:6px;font-size:16px}
+ #top .teamCredit{font-size:16px}
+ #top .headrow,#top .actions{gap:12px}
+ #top #language{font-size:14px}
+}
+@media(max-width:370px){
+ #top #language svg{display:none}
+ #top .headrow,#top .actions{gap:9px}
+ #top .brand-link img{width:26px;height:26px}
+ #top .teamCredit{font-size:15.5px}
+}
+
+/* The track contains the task examples, results, trajectories and protocol. */
+#gs-track>section>.titleRow h3{
+ font:490 clamp(28px,2.72vw,38px)/1.15 var(--reading);
+ letter-spacing:-.035em;padding-top:.11em;color:#132038
+}
+html:lang(zh) #gs-track>section>.titleRow h3{
+ font:500 clamp(24px,2.15vw,31px)/1.3 var(--sc);padding-top:0;
+ letter-spacing:.02em
+}
+:is(#trackNav,#caseNav){position:relative}
+:is(#trackMenuToggle,#caseMenuToggle){
+ display:flex;align-items:center;gap:7px;line-height:30px;
+ padding:0;font-size:inherit;letter-spacing:inherit;font-weight:inherit;color:inherit
+}
+:is(#trackMenuToggle,#caseMenuToggle) svg{color:#a9c5f0}
+:is(#trackMenuToggle,#caseMenuToggle)[aria-expanded=true] svg{transform:rotate(180deg)}
+:is(#trackMenuToggle,#caseMenuToggle):hover,:is(#trackMenuToggle,#caseMenuToggle)[aria-expanded=true],:is(#trackNav,#caseNav).active{color:#fff}
+:is(#trackMenu,#caseMenu){
+ display:grid;gap:2px;position:absolute;top:calc(100% + 9px);right:0;
+ min-width:208px;width:max-content;padding:7px;background:#101c30;
+ border:1px solid #b6cfff38;border-radius:12px;box-shadow:0 12px 32px #03112430;color:#cbd8ed
+}
+#nav :is(#trackMenu,#caseMenu) a{font-size:14px;line-height:1.5;padding:10px 14px;border-radius:6px}
+#nav :is(#trackMenu,#caseMenu) a:hover,#nav :is(#trackMenu,#caseMenu) a:focus-visible{background:#b1cbff15}
+#nav :is(#trackMenu,#caseMenu) a[aria-current]{background:#98bfff22}
+#nav :is(#trackMenu,#caseMenu) a[aria-current]:after{display:none}
+#top #nav :focus-visible{outline:2px solid #aacaff;outline-offset:1px}
+@media(min-width:1020px){
+ #nav,:is(#trackNav,#caseNav,#trackMenuToggle,#caseMenuToggle){height:100%}
+ :is(#trackNav,#caseNav).active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#9bbfff}
+}
+@media(max-width:1019px){
+ html:lang(en) #top.expanded #nav,html:lang(zh) #top.expanded #nav{
+  grid-template-columns:1fr;gap:0;justify-items:stretch;padding-block:10px 17px
+ }
+ #nav>a,:is(#trackMenuToggle,#caseMenuToggle){width:100%;justify-content:space-between;justify-self:stretch;font-size:15px;line-height:44px}
+ #nav>a[aria-current]:after{display:none}
+ :is(#trackMenu,#caseMenu){position:static;gap:0;width:auto;min-width:0;border:0;border-left:1px solid #adc9f441;border-radius:0;margin-left:5px;padding:0 0 0 9px;box-shadow:none}
+ #nav :is(#trackMenu,#caseMenu) a{padding:10px 12px;justify-self:stretch}
+}

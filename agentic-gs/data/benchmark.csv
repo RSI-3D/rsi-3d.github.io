@@ -1,0 +1,2 @@
+﻿Task,Agent,Nominal hours,Metric,Unit,Dev requests,Selected Dev trial,Dev result,Hidden test seed 1,Hidden test seed 2,Hidden test seed 3,Hidden test mean,Passed hidden test,Delta PSNR dB,Delta SSIM,Delta LPIPS,Missed constraints,Retest note,Agent framework,Reasoning effort
+FastGS training,GPT-6.3 Astra,3,Training speedup,x,101,101,17.343215,16.429175,12.894808,16.222304,15.1820957,1,0.132558,0.01505,-0.019936,,,Codex CLI,max

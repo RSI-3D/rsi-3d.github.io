@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="RSI-3D Team">
+<meta property="og:title" content="Agentic GS">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Explore Agentic GS Fast for 3D reconstruction and Agentic GS Light for compression, developed through experiments guided by researchers.">
+<meta property="og:image" content="assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#090f1a">
+<title>Agentic GS · RSI-3D Team</title>
+<meta name="description" content="Agentic GS explores a new research paradigm for 3D vision with Agentic GS Fast for 3D reconstruction and Agentic GS Light for compression.">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/design.css">
+<link rel="stylesheet" href="assets/training.css">
+<style id="projectLinks">
+header a.repoLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ flex:none;min-height:36px;font:500 15px/1.25 Inter,Arial,sans-serif;letter-spacing:-.015em;
+ text-decoration:none;color:#d9e5fa;white-space:nowrap}
+header a.repoLink svg{width:21px;height:21px;fill:currentColor;stroke:none}
+header a.repoLink:hover{color:white}
+#top.onPaper .repoLink{color:#314560}
+#top.onPaper .repoLink:hover{color:#2454d3}
+#top .headrow .actions{gap:20px}
+.navbar .repoTools{display:flex;align-items:center;gap:20px}
+#contribute .communityLinks{display:flex;align-items:center;gap:8px}
+#contribute a.chatLink{display:inline-flex;align-items:center;border-radius:8px}
+#contribute .chatLink img{display:block;width:108px;height:auto}
+#contribute .chatLink:hover{box-shadow:0 0 0 2px #5865f253}
+@media(max-width:1199px){header a.repoLink span{display:none}}
+@media(max-width:1019px){
+ #top .headrow .actions,.navbar .repoTools{gap:13px}
+ .navbar .repoTools #lang{padding-left:12px}
+}
+@media(max-width:925px){
+ #top .head>.repoLink{margin-left:auto}
+ #top .head #language{margin-left:0}
+}
+@media(max-width:820px){.navbar .repoTools #lang{padding-left:0}}
+@media(max-width:750px){
+ #contribute .inviteLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contribute .inviteLinks button{justify-content:center}
+ #contribute .communityLinks{grid-column:1/-1;grid-row:2}
+ #contribute .inviteLinks .guide{grid-column:2;grid-row:2;justify-self:end;width:max-content;margin:0}
+}
+@media(max-width:399px){
+ #contribute .chatLink img{width:86px}
+ #contribute .communityLinks{gap:5px}
+}
+@media(max-width:460px){
+ #top .headrow .actions,.navbar .repoTools{gap:10px}
+ #top .headrow,.navbar{column-gap:7px}
+ header a.repoLink svg{width:19px;height:19px}
+ #top .head #language svg{display:none}
+}
+@media(max-width:370px){
+ #top .headrow #language svg,.navbar .repoTools #lang svg{display:none}
+ #top .headrow .brand-link,.navbar .brand{font-size:15px;gap:5px}
+ .navbar .brand svg{width:25px;height:25px}
+ #top .head .brand{font-size:14px;gap:5px}
+ #top .head #parentProject{gap:5px}
+}
+</style>
+</head>
+<body data-rsi-site>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol id="branch" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><path d="M5 7.4v9.2M19 7.4v.5c0 7-14 1.4-14 8.7"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="handle" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8 0 5-5-5-5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<header id="top" class="night">
+<div class="wrap head">
+<div class="brand">
+ <a id="parentProject" href="#home"><img width="31" height="31" src="assets/mark.svg" alt="">RSI-3D</a>
+ <span aria-hidden="true">/</span>
+ <a href="#home">Agentic GS</a>
+</div>
+<nav id="nav" aria-label="Sections" data-label="章节">
+<a href="#paradigm" data-z="科研范式">Paradigm</a>
+<a href="#findings" data-z="主要发现">Findings</a>
+<a href="#performance" data-z="性能对比">Performance</a>
+<a href="#final" data-z="系统设计">System</a>
+<a href="#training" data-z="训练回放">Replay</a>
+<a href="#protocol" data-z="方法与数据">Methods</a>
+</nav>
+<a class="repoLink" href="https://github.com/RSI-3D/RSI-3D" aria-label="GitHub" title="RSI-3D on GitHub" target="_blank" rel="noopener noreferrer"><!-- Mark GitHub, Octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+<path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+</svg><span>GitHub</span></a>
+<button id="language"><svg><use href="#globe"/></svg><span data-z="EN">中文</span></button>
+<button id="menu" aria-label="Menu" data-label="菜单" aria-expanded="false" aria-controls="nav"><svg><path d="M2 8h20M2 16h20"/></svg></button>
+</div>
+</header>
+<main>
+<section id="home" class="night" aria-labelledby="project">
+<div class="wrap">
+ <div class="opening">
+  <div class="projectIntro">
+   <p class="overline" data-z="高斯泼溅">Gaussian Splatting</p>
+   <h1 id="project">Agentic <em>GS</em></h1>
+   <p class="heroQuestion" data-z="我们提出一种面向三维视觉的科研新范式。">We propose a new research paradigm for 3D vision.</p>
+   <p class="heroDescription" data-z="研究者设定目标，Agent 修改代码并检验假设。Fast 在训练时限内提升画质，Light 在文件体积限制下保留细节。">Researchers set the goals. An agent revises the code and tests its ideas. Fast optimizes image quality under a time limit. Light preserves detail under a file size limit.</p>
+   <div class="projectLinks">
+    <a href="#paradigm" class="primaryLink"><svg><use href="#branch"/></svg><span data-z="科研范式">How it works</span></a>
+    <a href="#performance"><span data-z="性能对比">Performance</span><svg><use href="#down"/></svg></a>
+   </div>
+  </div>
+  <div id="film">
+<figure class="viewer" id="featureFilm">
+<div class="cinema">
+<video width="1920" height="1080" poster="assets/film/poster-en.webp" autoplay muted playsinline loop disablepictureinpicture id="studyVideo" preload="auto" aria-label="Agentic GS research film" data-label="Agentic GS 研究短片"></video>
+<div class="transport">
+<button id="cinePlay" aria-label="Pause film" data-label="暂停影片"><svg><use href="#pause"/></svg></button>
+<div class="timebar"><div class="markers"><span></span><i></i><i></i></div><input id="cineTime" type="range" min="0" max="66" step=".01" value="0" aria-label="Film position" data-label="影片进度"></div>
+<span id="counter">0:00 / 1:06</span>
+<button type="button" id="cineSound" aria-controls="studyVideo" aria-label="Film sound" aria-pressed="false" title="Unmute">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 9h4l5-4.5v15L7 15H3z"/><path data-sound-indicator d="M16 9.5l5 5m0-5-5 5"/>
+  </svg>
+</button>
+<a id="filmDownload" download aria-label="Download film" data-label="下载影片" title="Download film"><svg><use href="#download"/></svg></a>
+<button class="expand" id="cineZoom" aria-label="Toggle fullscreen" data-label="切换全屏"><svg><use href="#expand"/></svg></button>
+</div>
+</div>
+</figure>
+<div id="chapters" role="group" aria-label="Film chapters" data-label="影片章节">
+<button aria-controls="studyVideo" data-part="0" data-start="0" aria-pressed="true" aria-label="Research paradigm" data-label="科研范式"><i>01</i><span class="longChapter" data-z="科研范式">Research paradigm</span><span class="shortChapter" data-z="科研范式">Paradigm</span><svg><use href="#play"/></svg></button>
+<button aria-controls="studyVideo" data-part="1" data-start="24" aria-pressed="false" aria-label="Agentic GS Fast"><i>02</i><span class="longChapter">Agentic GS Fast</span><span class="shortChapter">Fast</span><svg><use href="#play"/></svg></button>
+<button aria-controls="studyVideo" data-part="2" data-start="43" aria-pressed="false" aria-label="Agentic GS Light"><i>03</i><span class="longChapter">Agentic GS Light</span><span class="shortChapter">Light</span><svg><use href="#play"/></svg></button>
+</div>
+  </div>
+ </div>
+</div>
+</section>
+<section id="news" class="night" aria-labelledby="newsHeading">
+ <div class="wrap">
+  <h2 id="newsHeading" data-z="项目动态">News</h2>
+  <ul class="newsItems">
+   <li>
+    <time datetime="2026-12-30">2026/12/30</time>
+    <div>
+     <p><span data-z="首批发布两项成果，">Our first release pairs </span><a href="#performance">Agentic GS Fast</a><span data-z=" 用于快速重建，"> for 3D reconstruction with </span><a href="#compression">Agentic GS Light</a><span data-z=" 用于模型压缩。"> for compression.</span></p>
+     <p class="roadmap"><span data-z="后续将探索 4D 实时重建、无位姿高效重建（Unposed）和稀疏视角重建。">We plan to explore real-time 4D reconstruction, efficient unposed reconstruction and sparse-view reconstruction.</span></p>
+    </div>
+   </li>
+  </ul>
+ </div>
+</section>
+<section id="paradigm" class="wrap" aria-labelledby="paradigmHeading">
+ <div class="paradigmHead">
+  <h2 id="paradigmHeading" data-z="科研范式的转变">A shift in research practice</h2>
+  <div class="paradigmTools">
+   <div class="tabs flat" id="paradigmCases" role="group" aria-label="Research examples" data-label="研究示例">
+    <button type="button" data-case="overview" aria-pressed="true" data-z="研究流程">Overview</button>
+    <button type="button" data-case="reconstruction" aria-pressed="false">Agentic GS Fast</button>
+    <button type="button" data-case="compression" aria-pressed="false" data-z="Agentic GS Light">Agentic GS Light</button>
+   </div>
+   <button type="button" id="saveParadigm" aria-label="Download diagram as PNG" data-label="下载流程图 PNG"><svg aria-hidden="true"><use href="#download"/></svg></button>
+  </div>
+ </div>
+ <figure id="paradigmFigure">
+  <div id="researchFlow"></div>
+  <figcaption aria-live="polite"><span id="caseNote"></span><a id="caseLink" href="#performance"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+ </figure>
+</section>
+<section id="findings" class="wrap" aria-labelledby="keyTitle">
+ <div class="findHead">
+  <h2 id="keyTitle" data-z="主要发现">Key findings</h2>
+  <p data-z="13 个开发场景 · 留出视角评测">13 development scenes · Held-out views</p>
+ </div>
+ <div class="findGrid">
+  <article>
+   <div class="findingNumber">+0.828 <span>dB</span></div>
+   <h3><a href="#allocation-evidence"><span data-z="相同体积下的颜色细节">Color detail at the same size</span><svg><use href="#arrow"/></svg></a></h3>
+   <p data-z="在半秒档对照中，两个模型平均都是 67.05 MB。将部分空间分给颜色残差后，平均 PSNR 提高了 0.828 dB。">Both 0.5 s builds averaged 67.05 MB. Reserving part of that space for color residuals raised mean PSNR by 0.828 dB.</p>
+  </article>
+  <article>
+   <div class="findingNumber">+0.342 <span>dB</span></div>
+   <h3><a href="#budget-evidence"><span data-z="同样 10 秒，画质与帧率如何取舍？">Two ways to spend 10 seconds</span><svg><use href="#arrow"/></svg></a></h3>
+   <p data-z="在四个种子的配对测试中，原生 10 秒版的平均 PSNR 高出 0.342 dB。将 1 秒版延长到 10 秒训练，渲染帧率则高出 54.1%。">Across four paired seeds, the native 10 s build averaged 0.342 dB higher PSNR. The 1 s build trained for 10 s rendered 54.1% more frames per second.</p>
+  </article>
+  <article>
+   <div class="findingNumber">29.263 <span data-z="dB · 8 MB 档">dB at 8 MB</span></div>
+   <h3><a href="#rd-development"><span data-z="8 MB 能保留多少细节？">How much detail fits in 8 MB?</span><svg><use href="#arrow"/></svg></a></h3>
+   <p data-z="Agentic GS Light 在 8 MB 档的平均文件大小为 7.814 MB，平均 PSNR 为 29.263 dB。">At the 8 MB target, Agentic GS Light averaged 7.814 MB per scene and 29.263 dB PSNR.</p>
+  </article>
+ </div>
+</section>
+<section class="wrap comparison" aria-labelledby="performanceTitle">
+<figure id="performance" aria-label="Agentic GS Fast · Training time and reconstruction quality" data-label="Agentic GS Fast · 训练耗时与重建画质">
+ <div class="performanceHead">
+  <h2 id="performanceTitle" data-z="性能对比">Performance</h2>
+  <a href="#compression" data-z="查看压缩曲线 ↘">Compression curves ↘</a>
+ </div>
+ <div class="plotBar">
+   <h3 class="axisTitle">Agentic GS Fast</h3>
+   <div class="datasets" role="group" aria-label="Dataset" data-label="数据集">
+    <button data-ds="0" aria-pressed="true"><span data-z="全部 13 景">All 13 scenes</span><span class="briefDS" data-z="全部">All 13</span></button>
+    <button data-ds="1" aria-pressed="false"><span>Mip-NeRF 360</span><span class="briefDS">Mip 360</span></button>
+    <button data-ds="2" aria-pressed="false"><span>Tanks &amp; Temples</span><span class="briefDS">Tanks &amp; Temples</span></button>
+    <button data-ds="3" aria-pressed="false"><span>Deep Blending</span><span class="briefDS">Deep Blending</span></button>
+   </div>
+   <div class="actions">
+    <div class="views" role="group" aria-label="Display" data-label="视图">
+     <button id="plotMode" aria-label="Chart" data-label="图" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M2 3v14h16M5 12l4-5 4 2 4-6"/><circle cx="9" cy="7" r="1" fill="currentColor"/><circle cx="13" cy="9" r="1" fill="currentColor"/></svg><span data-z="图">Chart</span></button>
+     <button id="tableMode" aria-label="Table" data-label="表" aria-pressed="false"><svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M3 8h14M3 12h14M8 4v12"/></svg><span data-z="表">Table</span></button>
+    </div>
+    <div class="exporter">
+     <button id="savePlot" aria-label="Download chart or data" data-label="下载图表和数据" aria-expanded="false" aria-controls="exports"><svg><use href="#download"/></svg></button>
+     <div id="exports" hidden>
+      <button id="getVector"><span data-z="矢量图">Vector figure</span>SVG</button>
+      <button id="getPNG"><span data-z="高清图片">High resolution</span>PNG</button>
+      <a id="getData" href="data/performance.csv" download><span data-z="均值数据">Averages</span>CSV</a>
+      <a id="getScenes" href="data/comparison-scenes.csv" download><span data-z="逐景数据">By scene</span>CSV</a>
+     </div>
+    </div>
+   </div>
+ </div>
+ <div class="plotGuide"><div id="yAxis"><div class="qualityTabs" role="group" aria-label="Quality metric" data-label="画质指标">
+   <button data-quality="0" aria-pressed="true">PSNR <span>(dB)</span> ↑</button>
+   <button data-quality="1" aria-pressed="false">SSIM ↑</button>
+   <button data-quality="2" aria-pressed="false">LPIPS ↓</button>
+  </div></div>
+   <div class="legendList" role="group" aria-label="Visible series" data-label="图例">
+    <button data-series="ours" aria-pressed="true"><i></i>Agentic GS Fast</button>
+    <button data-series="ref" aria-pressed="true"><i></i><span data-z="复现对照">Reproduced baselines</span></button>
+   </div>
+ </div>
+ <div id="plotCanvas"><div id="scenePlot"></div><div id="plotTip" role="status" hidden></div></div>
+ <div id="timeTable" hidden></div>
+ <p id="plotFinding"></p>
+ <figcaption class="plotCaption"><span id="perfScope"></span>
+ <button id="aboutComparison" aria-expanded="false" aria-controls="basis"><span data-z="数据来源">Sources</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button></figcaption>
+ <div id="basis" hidden>
+ <p data-z="我们在相同的 13 个开发场景上复现了 11 个对照配置，与 Fast 的三个档位比较。全部使用 RTX 4090 和种子 0。先平均每个场景的留出视角，再等权平均场景。">We compared the three Fast configurations with 11 configurations reproduced on the same 13 development scenes. All used RTX 4090 GPUs and seed 0. We average held-out views within each scene, then weight scenes equally.</p>
+ <p data-z="Agentic GS Fast 与 InstantGS 两档均从 GPU 训练就绪计至模型交付完成，包含编码和独立显存复制，不含上传与初始化。其他方法沿用各自的计时口径，详见逐景 CSV。">Agentic GS Fast and both InstantGS presets use the same training clock. It includes encoding and the final copy to private GPU memory, excluding uploads and initialization. The per-scene CSV details the timing for other methods.</p>
+ <div id="refLinks"></div>
+ </div>
+</figure>
+<figure id="compression" aria-label="Agentic GS Light · Compressed size and quality" data-label="Agentic GS Light · 压缩体积与画质">
+ <div class="plotBar">
+   <h3 class="axisTitle" data-z="Agentic GS Light">Agentic GS Light</h3>
+   <div class="datasets" role="group" aria-label="Dataset" data-label="数据集">
+    <button data-rd-ds="0" aria-pressed="true"><span data-z="全部 13 景">All 13 scenes</span><span class="briefDS" data-z="全部">All 13</span></button>
+    <button data-rd-ds="1" aria-pressed="false"><span>Mip-NeRF 360</span><span class="briefDS">Mip 360</span></button>
+    <button data-rd-ds="2" aria-pressed="false"><span>Tanks &amp; Temples</span><span class="briefDS">Tanks &amp; Temples</span></button>
+    <button data-rd-ds="3" aria-pressed="false"><span>Deep Blending</span><span class="briefDS">Deep Blending</span></button>
+   </div>
+   <div class="actions">
+    <div class="views" role="group" aria-label="Display" data-label="视图">
+     <button id="rdPlotMode" aria-label="Chart" data-label="图" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M2 3v14h16M5 12l4-5 4 2 4-6"/><circle cx="9" cy="7" r="1" fill="currentColor"/><circle cx="13" cy="9" r="1" fill="currentColor"/></svg><span data-z="图">Chart</span></button>
+     <button id="rdTableMode" aria-label="Table" data-label="表" aria-pressed="false"><svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M3 8h14M3 12h14M8 4v12"/></svg><span data-z="表">Table</span></button>
+    </div>
+    <div class="exporter">
+     <button id="rdSave" aria-label="Download chart or data" data-label="下载图表和数据" aria-expanded="false" aria-controls="rdExports"><svg><use href="#download"/></svg></button>
+     <div id="rdExports" hidden>
+      <button id="rdSVG"><span data-z="矢量图">Vector figure</span>SVG</button>
+      <button id="rdPNG"><span data-z="高清图片">High resolution</span>PNG</button>
+      <a id="rdData" href="data/compression.csv" download><span data-z="均值数据">Averages</span>CSV</a>
+      <a href="data/compression-arms.csv" download><span data-z="研发分组">Research arms</span>CSV</a>
+      <a id="rdScenes" href="data/compression-scenes.csv" download><span data-z="逐景数据">By scene</span>CSV</a>
+     </div>
+    </div>
+   </div>
+ </div>
+ <div class="plotGuide">
+  <div class="qualityTabs" role="group" aria-label="Quality metric" data-label="画质指标">
+   <button data-quality="0" aria-pressed="true">PSNR <span>(dB)</span> ↑</button>
+   <button data-quality="1" aria-pressed="false">SSIM ↑</button>
+   <button data-quality="2" aria-pressed="false">LPIPS ↓</button>
+  </div>
+
+  <div id="rdLegend" class="legendList" role="group" aria-label="Compression methods" data-label="压缩方法"></div>
+ </div>
+ <div id="rdCanvas">
+   <div id="rdPlot"></div><div id="rdTip" role="status" hidden></div>
+ </div>
+ <div id="rdTable" hidden></div>
+ <p id="rdFinding"></p>
+ <div class="rdBottom">
+  <div id="rdComparison" class="tabs flat" role="group" aria-label="Comparison" data-label="对照范围">
+   <button data-cohort="published" aria-pressed="true" data-z="论文对照">Published methods</button>
+   <button data-cohort="arms" aria-pressed="false" data-z="方案对照">Design comparison</button>
+  </div>
+  <a class="rdStoryLink" href="#rd-development"><span data-z="查看压缩方法">How compression works</span><svg><use href="#arrow"/></svg></a></div>
+ <figcaption class="plotCaption"><span id="rdScope"></span>
+  <button id="rdAbout" aria-expanded="false" aria-controls="rdBasis"><span data-z="数据来源">Sources</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+ </figcaption>
+ <div id="rdBasis" hidden>
+  <p data-z="蓝线为 Agentic GS Light 在开发集上用种子 0 测得的结果。每景训练一次，导出 11 份可独立解码的文件。横轴为实际文件大小，包含解码所需的全部数据。各场景等权。">The blue curve shows Agentic GS Light on the development set with seed 0. One fit per scene yields 11 standalone files. We include every byte needed for decoding and average size and quality equally across scenes.</p>
+  <div id="rdReferenceNote">
+   <p data-z="外部方法使用论文和作者公开的实测数据，评测协议有差异。全部 13 景只汇总相同设置下覆盖全部场景的记录。PCGS 只有一档符合条件。">We use published results and the authors’ measurements. Evaluation protocols differ. The 13-scene view includes settings that cover every scene. PCGS has one such setting.</p>
+   <p data-z="KISS-GS 的 7 档取自作者公布的逐景结果。SplatTok 的 4 档取自论文表 4，使用共享解码器，文件大小从 MiB 换算为 MB。13 景均值按三组各 9、2、2 个场景加权。SpeedyGS 沿用论文标注的 MB。">KISS-GS uses seven settings from the authors’ scene data. SplatTok uses four settings from Table 4 and a shared decoder. We convert its file sizes from MiB to MB and weight the three dataset means by their scene counts (9, 2, 2). SpeedyGS retains the reported MB values.</p>
+  </div>
+  <div id="rdRefs"></div>
+ </div>
+</figure>
+</section>
+<section id="final" class="wrap" aria-labelledby="finalHeading">
+ <div class="speedOverview">
+  <div class="speedText">
+   <h2 id="finalHeading">Agentic GS Fast</h2>
+   <p class="speedIntro" data-z="最后一轮中，三档训练器与渲染器都把颜色细节从高斯中分离出来。这样能用更少的高斯保留细节，但渲染每一帧都要额外计算颜色校正。">All three final designs separated fine color detail from the Gaussians. The models needed fewer Gaussians, but the renderer had to compute an extra color correction for every frame.</p>
+   <p><strong data-z="训练时">During training</strong><span data-z="，先用多视图匹配补充稀疏点云，再根据纹理和可见性分裂或剪除高斯。高斯表示几何和基础颜色，残差场记录渲染图与训练照片之间的颜色差。">, stereo matches add points to the sparse cloud. The trainer splits and prunes Gaussians based on texture and visibility. Gaussians capture geometry and base color. A residual field stores the color differences between rendered views and training photos.</span></p>
+   <p><strong data-z="渲染新视角时">For a new view</strong><span data-z="，渲染器根据深度对齐并融合邻近视角的残差，补回木纹等细节。渲染只需交付的模型，无需训练原图。">, the renderer uses depth to align and blend corrections from nearby views. This restores details such as wood grain without loading the training photos.</span></p>
+  </div>
+  <figure class="residualExample">
+   <div id="residualViewer" class="viewer"></div>
+   <figcaption>
+    <span data-z="Garden · 1 秒版 · 24 个留出视角平均 PSNR">Garden · 1 s · PSNR over 24 held-out views</span>
+    <span class="residualMeasure">27.39 <i>→</i> <b>28.48 dB</b></span>
+   </figcaption>
+  </figure>
+ </div>
+ <div class="speedMethods">
+  <div>
+   <h3><span>0.5 s</span><span data-z="边训练边估计残差">Online residual fitting</span></h3>
+   <p data-z="每步在 2×2 块内轮换采样，边训练边估计颜色残差。最后优先刷新最早估计的残差。每个高斯的核心参数仅占 43 字节。">The trainer cycles through each 2×2 block, fitting residuals as it goes. It refreshes the oldest estimates first and packs each Gaussian into a 43-byte core.</p>
+  </div>
+  <div>
+   <h3><span>1 s</span><span data-z="双深度颜色校正">Two-depth color correction</span></h3>
+   <p data-z="每个 16×16 像素块选取五个邻近视角，在两个估计深度上分别计算颜色校正。融合时优先采纳多视角一致的结果，保留边缘细节。">Each 16×16 tile draws on five nearby views. To preserve edges, the renderer tests two estimated depths and favors corrections that agree across views.</p>
+  </div>
+  <div>
+   <h3><span>10 s</span><span data-z="视角对齐与遮挡处理">View alignment and occlusion</span></h3>
+   <p data-z="量化球谐系数，为每个视角的深度图和 8×6 位移网格腾出空间。渲染器校正局部错位，并降低被遮挡区域的权重。">Quantizing spherical harmonics makes room for a depth map and an 8×6 offset grid per view. These help align images and reduce the influence of occluded samples.</p>
+  </div>
+ </div>
+ <details id="controls">
+  <summary data-z="对照实验 · 模型容量与训练时间">Controlled comparisons · Model capacity and training time</summary>
+  <div id="controlEvidence">
+   <div class="controlTools">
+    <div class="tabs flat" id="controlTabs" role="group" aria-label="Experiment" data-label="对照实验"></div>
+    <a class="file" id="controlFile" href="data/allocation-control.csv" download><svg><use href="#download"/></svg><span data-z="逐景读数">Measurements</span> <i>CSV</i></a>
+   </div>
+   <div class="controlIntro">
+    <div id="allocationNotes">
+     <h3 data-z="同样的 98 字节，存什么更有用？">What belongs in the same 98 bytes?</h3>
+     <p data-z="半秒档的两次实验采用相同的训练步数安排，每景的高斯数量和交付字节数完全一致。第一版把每个高斯的 98 字节都用于自身参数。第二版把参数压到 56 字节，汇集余下的 42 字节，记录从不同视角看到的颜色偏差。">Both 0.5 s trials used the same training schedule, Gaussian count and model size in each scene. The first used all 98 bytes per Gaussian for its parameters. The second packed them into 56 bytes and pooled the remaining 42 to encode how color varied with the viewing direction.</p>
+     <div class="byteLedger" aria-hidden="true">
+      <div><span data-z="高斯参数 · 98 B">Gaussian parameters · 98 B</span></div>
+      <div><span data-z="高斯参数 · 56 B">Gaussians · 56 B</span><span data-z="残差场 · 42 B">Residual field · 42 B</span></div>
+     </div>
+     <p class="note" data-z="这是半秒档研发中的两次独立训练（种子 0），仅切换编码方案。两版的平均模型大小均为 67.05 MB。上方 43 字节是最终版的高斯核心参数大小。">These are two separate seed-0 fits from development. Only the encoding switch changed. Both averaged 67.05 MB. The final build above uses a later 43-byte Gaussian core.</p>
+    </div>
+    <div id="timeNotes" hidden>
+     <h3 data-z="如果只延长训练时间呢？">What if we only extend the deadline?</h3>
+     <p data-z="保留 1 秒版的模型容量、学习率和渲染器，只放宽训练截止时间。两版都从头训练，每个种子在同一张 GPU 上配对。原生 10 秒版使用约 2.6 倍的高斯，并采用不同的视角对齐与颜色校正方法。延时版的渲染帧率高出 54.1%。">We extended only the 1 s trainer’s deadline, keeping its capacity, learning rates and renderer. Both designs trained from scratch on the same GPU within each seed. The native 10 s design used about 2.6 times as many Gaussians and different view alignment and color correction. The extended model rendered 54.1% faster.</p>
+     <p class="note" data-z="种子 0、1、2、42，各测 13 景。原生版相对延时版的平均 PSNR 差为 +0.342 ± 0.008 dB，波动为四个配对差值的样本标准差。这里比较的是两套完整系统，无法把差异单独归因于高斯数量。">Seeds 0, 1, 2 and 42 each cover all 13 scenes. The native design’s mean PSNR advantage was 0.342 ± 0.008 dB, using the sample standard deviation of four paired differences. Several design choices changed together, so the comparison cannot isolate the effect of Gaussian count.</p>
+    </div>
+    <div id="controlTable"></div>
+   </div>
+   <div class="mapHeader"><strong id="controlDelta"></strong><div id="controlFields" class="tabs flat" role="group" aria-label="Metric" data-label="指标"></div></div>
+   <div id="groupMarkers" aria-hidden="true"><span data-z="Mip-NeRF 360 · 室外">Mip-NeRF 360 · Outdoor</span><span data-z="Mip-NeRF 360 · 室内">Mip-NeRF 360 · Indoor</span><span data-z="其余场景">Other scenes</span></div>
+   <div id="controlPlot"></div>
+   <p class="note" id="controlCaption"></p>
+  </div>
+ </details>
+</section>
+<section id="rd-development" class="wrap" aria-labelledby="rdHeading">
+ <div class="studyTop"><h2 id="rdHeading" data-z="Agentic GS Light">Agentic GS Light</h2>
+ <a href="#compression" class="file" id="viewArms"><span data-z="对比压缩方案">Compare designs</span><svg><use href="#up"/></svg></a></div>
+ <p class="sectionLead" data-z="同一场景只需训练一次。Light 从细节最丰富的模型出发，逐步缩小体积，导出 11 份可独立解码的文件。">Light fits each scene once. Starting with the most detailed model, it progressively reduces its size and exports 11 independently decodable files.</p>
+ <div class="rdPaths">
+  <div><h3><i>01</i><span data-z="共享训练">Fit once</span></h3><p data-z="沿用 Fast 的训练代码，先拟合高密度场景。后续档位从上一档继续优化。">Light starts with the Fast training code and fits a dense scene. Each smaller model starts from the previous one.</p></div>
+  <div><h3><i>02</i><span data-z="剪枝与微调">Prune and refine</span></h3><p data-z="根据高斯对画面的贡献逐步剪枝。每轮剪枝后，微调保留的高斯，恢复细节。">Light removes Gaussians in stages based on their contribution to the image. After each cut, it refines the remaining Gaussians to recover detail.</p></div>
+  <div><h3><i>03</i><span data-z="按档编码">Encode each size</span></h3><p data-z="按目标体积分配几何和外观精度，将量化参数、颜色码本和校正数据编码到同一文件。">Light allocates precision between geometry and appearance, then packs the quantized parameters, color codebook and corrections into one file.</p></div>
+ </div>
+ <p class="rdSynthesis" data-z="在 13 个开发场景上，2 MB 档平均为 1.951 MB、28.700 dB，8 MB 档平均为 7.814 MB、29.263 dB。">Across 13 development scenes, the 2 MB target averaged 1.951 MB and 28.700 dB. The 8 MB target averaged 7.814 MB and 29.263 dB.</p>
+</section>
+<section id="training" class="wrap" aria-labelledby="trainingTitle">
+ <div class="trainingHead">
+  <h2 id="trainingTitle" data-z="Agentic GS Fast 训练回放">Agentic GS Fast replay</h2>
+  <div class="trainingBudgets"><span>Agentic GS Fast</span>
+   <div class="budgetSwitch" aria-label="Time per scene" data-label="单场景训练预算" role="group">
+   <button data-budget="half" aria-pressed="false">0.5s</button>
+   <button data-budget="one" aria-pressed="true">1s</button>
+   <button data-budget="ten" aria-pressed="false">10s</button>
+   </div>
+  </div>
+ </div>
+ <div id="scenePlayer" role="group" aria-label="Synchronized training replay" data-label="多场景同步回放">
+  <div class="sceneClock">
+   <button id="runGrid" aria-label="Pause replay" data-label="暂停回放"><svg><use href="#pause"/></svg></button>
+   <div class="gridDigits"><span id="nowGrid">0.000</span><span id="endGrid"> / 1 s</span></div>
+   <div class="gridScale">
+    <div class="gridRail"><i></i></div>
+    <input id="gridSeek" type="range" value="0" min="0" max="120" step="1" aria-label="Elapsed training time" data-label="训练用时">
+   </div>
+   <label class="gridRates">
+    <select id="gridSpeed" aria-label="Playback speed" data-label="播放速度">
+     <option value="0.1">0.1×</option>
+     <option value="0.2" selected>0.2×</option>
+     <option value="0.5">0.5×</option>
+     <option value="1">1×</option>
+    </select>
+    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>
+   </label>
+   <button id="gridRestart" aria-label="Restart" data-label="从头播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.3 7.1M3 4.5V11h6.5"/></svg></button>
+   <button id="gridExpand" class="expand" aria-label="Toggle fullscreen" data-label="切换全屏"><svg><use href="#expand"/></svg></button>
+  </div>
+  <div id="trainingFrames" aria-busy="true">
+   <video id="atlasVideo" muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+   <div id="sceneTiles"></div>
+   <span class="waitGrid" data-z="正在载入回放">Loading replay</span>
+   <button id="gridRetry" hidden data-z="重试">Retry</button>
+  </div>
+ </div>
+ <div class="trainingNotes">
+  <span data-z="每个场景独立训练。点选画面放大，拖动时间轴查看同一时刻的重建效果。">Each scene was trained separately. Select a view to enlarge it or drag the timeline to compare the same instant.</span>
+  <button id="gridSource" aria-expanded="false" aria-controls="trainingSetup"><span data-z="录制说明">Recording details</span><svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+ </div>
+ <div id="trainingSetup" hidden>
+  <p data-z="用 Fast 三个档位的代码分别重录 13 个开发场景，每次使用一张 RTX 4090（48 GiB）和种子 0。计时始于公共准备完成后，扣除快照复制开销。蓝色标注为录制用时，正式性能见上方图表。">We reran each of the three Fast configurations on 13 development scenes, one at a time on an RTX 4090 (48 GiB), with seed 0. The clock starts after shared preparation and excludes snapshot copying. Blue labels show completion times from these recordings. The performance chart reports the original measurements.</p>
+  <p data-z="每景固定一台留出相机。中间帧显示当时最新的高斯参数快照。末帧用该次训练的完整模型和配套解码器渲染。PSNR 在裁切和视频压缩前按该视角的完整图像计算。">Each scene uses a fixed held-out camera. Intermediate frames show the latest Gaussian parameters. The last frame uses the complete model and its decoder from the same run. PSNR is measured on that single view before cropping and video compression.</p>
+  <a href="data/training-scenes.csv" download class="file"><svg><use href="#download"/></svg><span data-z="下载快照数据">Download measurements</span> <i>CSV</i></a>
+ </div>
+</section>
+<section id="protocol" class="wrap chapter">
+<div class="sectionhead"><h2 data-z="实验设置与数据">Methods and data</h2><a class="file" href="data/experiments.csv" download><svg><use href="#download"/></svg><span data-z="下载实验数据">Experiment data</span> <i>CSV</i></a></div>
+<details><summary data-z="研发设置与适用范围">Research setup and scope</summary><div class="notes3">
+<div><h3 data-z="谁在做研究">Research setup</h3><p data-z="研究者设定问题、预算和指标，GPT-6.3 Astra（max）修改训练器与渲染器。Fast 的三个档位各用一张 RTX 4090 研发 6 小时。Light 在一张 RTX 4090 上连续研发 24 小时，允许公开检索。">Researchers set the goals, budgets and metrics. GPT-6.3 Astra (max) modified the trainer and renderer. Each Fast configuration had six hours on one RTX 4090. Light had 24 continuous hours on one RTX 4090. Public web search was available.</p></div>
+<div><h3 data-z="计时边界">What the clock measures</h3><p data-z="从公共输入准备完成到同步交付模型，包含新增计算。位姿估计、数据加载、初始点云等公共准备不计时。三档用时按 13 个场景的平均值报告。">The clock runs from prepared inputs to synchronized model delivery, including all added computation. Pose estimation, loading and shared initialization are excluded. We report the mean time over all 13 scenes for each budget.</p></div>
+<div><h3 data-z="如何解读结果">Scope of the results</h3><p data-z="13 个场景全部用于开发。主评测用种子 0，在 378 个留出视角上测量。只在前序 Bench 中做了隐藏场景测试。每组只研发一次，组间差异包含研发过程本身的随机性。四种子的延时对照只重复训练，未重复研发。">All 13 scenes were available during development. The main evaluation used 378 held-out views and seed 0. Only the original Bench used hidden scenes. We ran each research condition once. The four-seed time comparison repeats training with fixed code. It does not measure variation across research runs.</p></div>
+</div>
+</details>
+<details id="reproduction"><summary data-z="开源代码复现结果">Reproducing the published results</summary>
+<div class="notes3">
+ <div><h3>Agentic GS Fast</h3>
+ <p data-z="图中为定稿成绩。用开源代码在 13 个场景分别重训三档，39 次训练均满足时限。三档重训的平均 PSNR 依次为 28.572、29.115 和 29.466 dB，与定稿最多相差 0.010 dB。">The plots show the original selected runs. All 39 fresh fits met their time budgets. Mean PSNR across 13 scenes reached 28.572, 29.115 and 29.466 dB for the three budgets, within 0.010 dB of the published means.</p>
+ <a class="file" href="data/reproduction.csv" download><svg><use href="#download"/></svg><span data-z="逐景重训">Fresh fits</span> <i>CSV</i></a></div>
+ <div><h3>Agentic GS Light</h3>
+ <p data-z="用发布代码在 Garden 重新训练一次，导出 11 档。2 MB 档重训为 27.236 dB，原始测量为 27.242 dB。上方曲线使用 13 景原始测量。">One fresh fit on Garden produced all 11 files. At the 2 MB target, the new file scored 27.236 dB against the original 27.242 dB. The chart uses the original 13-scene results.</p></div>
+ <div><h3 data-z="存档渲染核对">Archived renders</h3>
+ <p data-z="用开源渲染器读取 39 个定稿重建模型和 143 份压缩码流，5,292 帧的 RGB 值与存档逐像素相同。重新训练时，计时与 GPU 计算的波动会影响结果。">We rendered 39 archived reconstructions and 143 compressed streams with the release code. All 5,292 RGB frames matched the original pixels. Timed training can produce slightly different models across runs.</p>
+ <a class="file" href="data/replay.csv" download><svg><use href="#download"/></svg><span data-z="逐景核对">Replay checks</span> <i>CSV</i></a></div>
+</div>
+</details><details><summary data-z="Agentic GS Fast 的计分与选版">Agentic GS Fast scoring and selection</summary>
+<div class="detailGrid"><div><p data-z="先在各场景内平均留出视角，再等权平均场景。FPS 为 1,000 除以平均毫秒帧耗，N 为平均高斯数。先汇总，再计算一次综合分。">We average held-out views per scene, then weight scenes equally. FPS equals 1,000 divided by mean milliseconds per frame. N is mean Gaussian count. We apply the formula once to these averages.</p>
+<p data-z="按满足时间预算的最高未舍入综合分提名。Agentic GS Fast 使用种子 0 的 13 景完整回执，按场景等权报告平均时间。">The highest unrounded score among on-time full runs determines each nomination. For Agentic GS Fast we report seed-0 measurements over all 13 scenes, including mean training time.</p></div>
+<pre>Score = (PSNR − 27) / 0.1
+      + 0.5 × (SSIM − 0.83) / 0.002
+      + 0.5 × (0.23 − LPIPS) / 0.002
+      + 0.8 × log₂(FPS / 1000)
+      + 0.2 × log₂(1000000 / N)</pre></div>
+</details>
+<details><summary data-z="Agentic GS Light 的计分与选版">Agentic GS Light scoring and selection</summary>
+<div class="detailGrid"><div><p data-z="每景沿实际文件大小的对数轴对 11 个实测点分段线性插值，计算 0.5–8 MB 内的平均画质。0.4 和 10 MB 两个目标档位用于边界插值。以 Fast 的 1 秒档为参照，13 景等权。按完整评测的综合分选择方案。Light 的综合分为 85.64。">For each scene, we interpolate linearly in log file size across 11 measured points and average quality from 0.5 to 8 MB. The 0.4 and 10 MB targets support interpolation at the boundaries. We measure changes against the 1 s Fast model and weight all 13 scenes equally. We select by the highest score across complete evaluations. Light scored 85.64.</p>
+<a class="file" href="data/compression-development.csv" download><svg><use href="#download"/></svg><span data-z="压缩实验数据">Compression experiments</span> <i>CSV</i></a></div>
+<pre>Q = 100 + 10 × ΔPSNR
+        + 125 × ΔSSIM
+        − 50 × ΔLPIPS</pre></div></details>
+<details><summary data-z="原始读数、来源与展示素材">Measurements, provenance and media</summary>
+<div class="detailGrid"><div><p data-z="Garden 颜色校正对照使用同一份 1 秒版模型，仅切换渲染时的颜色残差。图中展示 PSNR 增益最接近 24 个留出视角平均增益的视角。短片首尾是早期 Garden 高斯模型的可视化。重建与压缩运镜来自各自的入选模型。压缩对比使用同一相机轨迹，标注体积上限及 Garden 的 24 个留出视角平均 PSNR。曲线显示 13 景均值。多场景训练回放采用入选代码独立重录，画面上的单视角 PSNR 仅用于观察训练过程。实时重建采用本地实测。Agentic GS Light 的对照数据取自论文和作者公布的结果。">The Garden comparison toggles only the color residuals in the same 1 s model at render time. The illustrated view has the PSNR change closest to the mean across all 24 held-out views. The film opens and closes with a stylized rendering of an earlier Garden model. The two studies use their own selected models. The compression comparison follows the same camera path at each size limit. Its PSNR values average the 24 held-out Garden views. The curve averages 13 scenes. The multi-scene replay shows separate recordings of their training code with single-view PSNR. The reconstruction chart uses local measurements. The Agentic GS Light chart uses comparison data from papers and their authors.</p><p data-z="场景来自 Mip-NeRF 360、Tanks and Temples 和 Deep Blending。">Scenes come from Mip-NeRF 360, Tanks and Temples, and Deep Blending.</p></div><div id="downloads"></div></div>
+</details>
+</section>
+</main>
+<footer class="night"><div class="wrap flex"><a href="#home" class="brand"><img width="28" height="28" src="assets/mark.svg" alt="">Agentic GS</a><span>RSI-3D Team</span><a id="caseDirectory" hidden data-z="开放研究">Open Research</a><a href="#home" class="back"><span data-z="回到顶部">Back to top</span><svg><use href="#up"/></svg></a></div>
+<div class="wrap dataSources">
+  <b data-z="数据来源">Datasets</b>
+  <a href="https://jonbarron.info/mipnerf360/" target="_blank" rel="noopener noreferrer">Mip-NeRF 360 <cite>Barron et al.</cite></a>
+  <a href="https://www.tanksandtemples.org/" target="_blank" rel="noopener noreferrer">Tanks and Temples <cite>Knapitsch et al.</cite></a>
+  <a href="https://repo-sam.inria.fr/fungraph/deep-blending/" target="_blank" rel="noopener noreferrer">Deep Blending <cite>Hedman et al.</cite></a>
+</div>
+</footer>
+<noscript>Enable JavaScript to explore the experiments. 请启用 JavaScript 查看实验。</noscript>
+<script src="assets/data.js"></script>
+<script src="assets/measurements.js"></script>
+<script src="assets/compression.js"></script>
+<script src="assets/figure.js"></script>
+<script src="assets/rate.js"></script>
+<script src="assets/paradigm.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/training-data.js"></script>
+<script src="assets/training.js"></script>
+</body></html>

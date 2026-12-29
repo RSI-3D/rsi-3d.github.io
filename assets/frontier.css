@@ -1,0 +1,80 @@
+/* Full-width chart. Keep the marks, labels and axes identical on export. */
+#frontier .titleRow{margin-bottom:24px}
+#scatter{margin:0}
+#priceGraph{position:relative;--axisL:46px;--axisR:40px}
+#costPlot{display:block;width:100%;overflow:visible;max-width:none;touch-action:pan-y;user-select:none}
+#costPlot .agentDot{cursor:pointer;outline:0}
+#costPlot .agentDot .halo,#costPlot .agentDot .cross{transition:opacity .18s}
+#costPlot .agentDot:is(.current,:hover,:focus-visible) .halo{opacity:.28}
+#costPlot .agentDot:is(.current,:hover,:focus-visible) .cross{opacity:.8}
+#costPlot .agentDot:is(.current,:hover,:focus-visible) .agentLabel{fill:#154ec9}
+#costPlot .agentDot:focus-visible .agentLabel{text-decoration:underline}
+#costPlot .agentDot.overBudget{opacity:.48}
+#costPlot .agentDot.overBudget:is(.current,:hover,:focus-visible){opacity:1}
+.budgetTrack{position:absolute;bottom:var(--axisB);height:0;left:var(--axisL);right:var(--axisR)}
+#budgetLimit{
+ width:calc(100% + 17px);margin:0;position:absolute;top:-16px;left:-8.5px;height:31px;
+ -webkit-appearance:none;appearance:none;cursor:ew-resize;background:none;border:0;touch-action:pan-y
+}
+#budgetLimit::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,#275bd9 var(--fill),#d2ddee var(--fill)) center/ calc(100% - 17px) 100% no-repeat}
+#budgetLimit::-moz-range-track{height:3px;background:linear-gradient(to right,#275bd9 var(--fill),#d2ddee var(--fill)) center/ calc(100% - 17px) 100% no-repeat}
+#budgetLimit::-webkit-slider-thumb{
+ appearance:none;width:17px;height:17px;background:white;border:4px solid #2258db;
+ border-radius:50%;margin-top:-7px;box-shadow:0 0 0 3px white,0 1px 6px #1c47a745
+}
+#budgetLimit::-moz-range-thumb{box-sizing:border-box;width:17px;height:17px;background:white;border:4px solid #2258db;border-radius:50%;box-shadow:0 0 0 3px white}
+#budgetLimit:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.limitRow,.budgetEditor,.budgetEntry,.priceInput,#priceProfile,#affordable,#budgetToggle{display:flex;align-items:center}
+.limitRow{background:#f2f6fd;padding:16px 22px;border-radius:10px;margin:18px 0 4px;justify-content:space-between}
+.limitRow,.budgetEditor,#priceProfile{gap:16px;color:#495d79;font-size:15px;font-weight:495;flex-wrap:wrap}
+#affordable{gap:12px;font-size:16px;font-weight:600;letter-spacing:-.03em;padding:0;color:#0e2142}
+#profileScore{font-weight:650;color:#1c52ca}
+#profileCost{font-size:14px;color:#536987;font-weight:480}
+#budgetToggle{gap:8px;font-size:14px;letter-spacing:-.012em;color:#344c6e;padding:4px 0}
+#budgetToggle:hover,#budgetToggle[aria-expanded=true],#affordable:hover{color:var(--blue)}
+#budgetToggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.budgetEntry{border:1px solid #cfdaeb;border-radius:8px;background:white}
+.budgetEntry button{width:32px;height:34px;display:grid;place-items:center;padding:0}
+.budgetEntry button:hover:not(:disabled){color:var(--blue)}
+.budgetEntry button:disabled{cursor:default}
+.budgetEntry svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+.budgetEntry svg{width:17px;height:17px}
+.priceInput{border-inline:1px solid #e3eaf5;padding:0 9px;gap:4px;color:var(--ink);justify-content:center}
+#budgetUSD{background:none;font:570 15px/24px var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.015em;min-width:0;width:6.4ch;padding:0 1px;color:inherit;border:0;text-align:right}
+.priceInput span{color:#607493}
+
+#scatter .figureBar{gap:12px;padding:10px 0 14px;margin:0;border:0;font-size:14px;line-height:1.45}
+#scatter .downloads .textlink{font-size:14px}
+#taskCosts .costBar{margin-top:9px;display:block;width:100%;height:4px;background:#dfe7f5;border-radius:3px}
+#taskCosts .costBar i{display:block;height:100%;border-radius:3px;background:#7098e9}
+#taskCosts button:hover .costBar i{background:#2259cb}
+@media(max-width:780px){
+ #frontier{scroll-margin-top:-27px}
+ .limitRow{padding:14px 17px;gap:10px}
+ #priceProfile,.budgetEditor{width:100%;font-size:14px;gap:8px;justify-content:space-between}
+ #affordable{font-size:14px;gap:8px}
+}
+@media(max-width:600px){
+ #frontier .titleRow{margin-bottom:19px}
+ #budgetToggle,#scatter .downloads .textlink{font-size:13px}
+ #scatter .downloads{gap:12px}
+ #budgetToggle{gap:6px}
+ #priceProfile{align-items:start;flex-direction:column}
+ #priceProfile,#affordable{gap:6px}
+ #budgetUSD{font-size:16px}
+ #scatter .figureBar{padding-block:10px}
+}
+
+/* Keep the active point and its guides visible while inspecting nearby marks. */
+@media(hover:hover), (pointer:none) and (min-width:751px){
+ #costPlot:has(.agentDot:hover) .agentDot:not(:hover){opacity:.32}
+ #costPlot:has(.agentDot:hover) .agentDot:hover .cross{opacity:1;stroke-width:1.45}
+}
+#costPlot:has(.agentDot:focus-visible) .agentDot:not(:focus-visible):not(:hover){opacity:.32}
+@media(prefers-reduced-motion:no-preference){
+ #costPlot .agentDot{transition:opacity var(--motion)}
+}
+@media(prefers-reduced-motion:reduce){
+ #costPlot .agentDot .halo,#costPlot .agentDot .cross{transition:none}
+}
